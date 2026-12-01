@@ -6,6 +6,7 @@ from hashlib import sha256
 import json
 import math
 from pathlib import Path
+import platform
 from random import Random
 
 
@@ -85,6 +86,7 @@ def make_fixture(out, seed):
         "kind": "fixture",
         "title": "Fixed-seed synthetic paired counts",
         "seed": seed,
+        "generator_python": platform.python_version(),
         "reference": REFERENCE,
         "target": TARGET,
         "subjects": len(SUBJECTS),
