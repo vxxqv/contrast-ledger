@@ -2,6 +2,7 @@
 
 import argparse
 import csv
+from decimal import Decimal, InvalidOperation
 from hashlib import sha256
 import io
 import json
@@ -15,6 +16,7 @@ TABLES = {
                       ("subject_id", "condition")),
     "pca_scores.tsv": ("sample_id", ("PC1", "PC2"), ("subject_id", "condition")),
 }
+EXACT_INTEGER_COLUMNS = {"raw_library_size", "retained_library_size"}
 
 
 def read_manifest(root):
@@ -61,6 +63,19 @@ def compare_table(left_root, right_root, left, right, name, key, numeric, text, 
                 if first != second:
                     errors.append((identifier, field))
                 continue
+            if field in EXACT_INTEGER_COLUMNS:
+                try:
+                    x_integer, y_integer = Decimal(first), Decimal(second)
+                except InvalidOperation as error:
+                    raise ValueError(f"invalid library size in {name}, {identifier}, {field}") from error
+                if any(not size.is_finite() or size < 0 or size >= 2**63 or size != size.to_integral_value()
+                       for size in (x_integer, y_integer)):
+                    raise ValueError(f"invalid library size in {name}, {identifier}, {field}")
+                compared += 1
+                max_absolute_delta = max(max_absolute_delta, float(abs(x_integer - y_integer)))
+                if x_integer != y_integer:
+                    errors.append((identifier, field))
+                continue
             x, y = float(first), float(second)
             if not math.isfinite(x) or not math.isfinite(y):
                 raise ValueError(f"nonfinite numeric value in {name}, {identifier}, {field}")
@@ -87,7 +102,7 @@ def compare(left_root, right_root, rtol=1e-7, atol=1e-8):
     return {
         "schema_version": 1, "status": "equivalent" if all(row["differing_fields"] == 0 for row in tables.values())
         else "different", "scientific_fingerprint_sha256": left["scientific_fingerprint_sha256"],
-        "tolerance": {"relative": rtol, "absolute": atol},
+        "tolerance": {"relative": rtol, "absolute": atol, "exact_integer_columns": sorted(EXACT_INTEGER_COLUMNS)},
         "raw_inputs_identical": left["raw_inputs"] == right["raw_inputs"],
         "same_execution_lane": left["execution"]["runner"] == right["execution"]["runner"],
         "tables": tables,
