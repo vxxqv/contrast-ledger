@@ -153,6 +153,23 @@ class DesignTests(unittest.TestCase):
             validate(self.root / "input-counts.tsv", self.root / "input-samples.tsv", "control", "treated", out)
         self.assertEqual((out / "counts.tsv").read_bytes(), before)
 
+    def test_airway_label_requires_the_original_export_even_if_a_receipt_matches_other_tables(self):
+        from hashlib import md5
+
+        _, canonical = self.design()
+        lock_path = ROOT / "data/airway/source.json"
+        receipt = json.loads(lock_path.read_text(encoding="utf-8"))
+        receipt["exported_files_md5"] = {
+            name: md5((canonical / f"{name}.tsv").read_bytes(), usedforsecurity=False).hexdigest()
+            for name in ("counts", "samples")
+        }
+        source = self.root / "source.json"
+        source.write_text(json.dumps(receipt), encoding="utf-8")
+        audit = validate(canonical / "counts.tsv", canonical / "samples.tsv", "control", "treated",
+                         self.root / "second", source)
+        self.assertEqual(audit["status"], "rejected")
+        self.assertTrue(any("locked original airway" in issue["message"] for issue in audit["issues"]))
+
 
 if __name__ == "__main__":
     unittest.main()
