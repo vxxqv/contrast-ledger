@@ -20,8 +20,8 @@ def verify_archive(data, lock):
         raise ValueError(f"SHA-256 mismatch for {lock['filename']}")
 
 
-def fetch(out):
-    lock = json.loads(SOURCE.read_text(encoding="utf-8"))["archive"]
+def fetch(out, source=SOURCE):
+    lock = json.loads(source.read_text(encoding="utf-8"))["archive"]
     out.mkdir(parents=True, exist_ok=True)
     target = out / lock["filename"]
     if target.exists():
@@ -36,7 +36,7 @@ def fetch(out):
             raise ValueError("archive download requires HTTPS")
         data = response.read(lock["bytes"] + 1)
     verify_archive(data, lock)
-    with tempfile.NamedTemporaryFile(dir=out, prefix=".airway-", delete=False) as stream:
+    with tempfile.NamedTemporaryFile(dir=out, prefix=".assay-", delete=False) as stream:
         staged = Path(stream.name)
         stream.write(data)
     try:
@@ -48,13 +48,14 @@ def fetch(out):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--out", type=Path, default=Path(".cache/airway"))
+    parser.add_argument("--case", choices=["airway", "parathyroid"], default="airway")
+    parser.add_argument("--out", type=Path, help="defaults to .cache/<case>")
     args = parser.parse_args()
     try:
-        target = fetch(args.out)
+        target = fetch(args.out or Path(".cache") / args.case, SOURCE.parents[1] / args.case / "source.json")
     except (OSError, ValueError) as error:
-        parser.exit(2, f"airway archive unavailable or invalid: {error}\n")
-    print(f"Verified airway archive: {target}")
+        parser.exit(2, f"{args.case} archive unavailable or invalid: {error}\n")
+    print(f"Verified {args.case} archive: {target}")
 
 
 if __name__ == "__main__":
