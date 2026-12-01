@@ -18,7 +18,7 @@ class ComparisonTests(unittest.TestCase):
         self.addCleanup(self.temp.cleanup)
         self.root = Path(self.temp.name)
 
-    def case(self, name, *, lfc="+1.25", adj="0.05", raw_size="40000000",
+    def case(self, name, *, gene="g1", lfc="+1.25", adj="0.05", raw_size="40000000",
              reference="control", target="treated", fingerprint="one"):
         root = self.root / name
         fit = root / "fit"
@@ -26,7 +26,7 @@ class ComparisonTests(unittest.TestCase):
         report = root / "report"
         report.mkdir()
         data = {
-            "de_results.tsv": DE_HEADER + f"g1\t30\t{lfc}\t0.4\t2\t0.04\t{adj}\n",
+            "de_results.tsv": DE_HEADER + f"{gene}\t30\t{lfc}\t0.4\t2\t0.04\t{adj}\n",
             "pca_scores.tsv": "sample_id\tsubject_id\tcondition\tPC1\tPC2\ns1\tA\tcontrol\t0.1\t-0.2\n",
             "sample_qc.tsv": "sample_id\tsubject_id\tcondition\traw_library_size\tretained_library_size\tsize_factor\n"
                              f"s1\tA\tcontrol\t{raw_size}\t15000\t1.0\n",
@@ -64,6 +64,10 @@ class ComparisonTests(unittest.TestCase):
         b = self.case("b", lfc="-1.25", reference="treated", target="control")
         with self.assertRaisesRegex(ValueError, "definition differs in contrast"):
             compare(a, b)
+
+    def test_literal_leading_quotes_are_part_of_the_gene_key(self):
+        with self.assertRaisesRegex(ValueError, "row identities differ"):
+            compare(self.case("plain"), self.case("quoted", gene='"g1"'))
 
     def test_corrupted_result_cannot_be_compared(self):
         a = self.case("a")
