@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Contrast Ledger — Paired-count input</title><style>
+:root{color-scheme:light;--page:#f3f5ef;--surface:#fff;--ink:#182b2a;--muted:#48605b;
+--line:#d7e2da;--teal:#0b6f53;--mint:#dbeee1;--red:#a13923;--blush:#fff0e9;--night:#112f2f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.55 "Segoe UI",system-ui,sans-serif}
+a{color:var(--teal);text-underline-offset:.18em}
+a:focus-visible,summary:focus-visible{outline:3px solid #168264;outline-offset:4px}
+.wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+header{background:var(--night);color:#fffdf4;padding:48px 0 35px}
+header p{max-width:720px;margin:10px 0;color:#d0e4dc}
+.kicker{font-size:.86rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:#bce9d6}
+h1{font-weight:760;letter-spacing:-.048em;font-size:clamp(2.5rem,7vw,4.55rem);line-height:1.05;margin:8px 0}
+nav{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:22px}
+nav a{color:#c9fae2;font-weight:650}
+.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;padding:1px;background:var(--line);
+border-radius:14px;overflow:hidden;margin:25px 0 34px}
+.metrics>div{background:var(--surface);padding:15px 18px}
+.metrics dt{font-size:.86rem;color:var(--muted);font-weight:660}
+.metrics dd{margin:2px 0 0;font-weight:740;font-size:clamp(1.25rem,3.5vw,2rem);overflow-wrap:anywhere}
+section{margin:33px 0}
+h2{font-size:clamp(1.45rem,3vw,2.2rem);letter-spacing:-.025em;margin:0 0 8px;line-height:1.25}
+h3{font-size:1.1rem;margin:0 0 4px}
+p{margin:.5em 0 1em}
+.lede{max-width:76ch;color:var(--muted)}
+.grids{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%, 460px),1fr));gap:16px}
+.card{padding:18px;background:var(--surface);border:1px solid var(--line);border-radius:14px;min-width:0}
+.stamp{display:inline-block;border-radius:4px;padding:2px 7px;font-size:.8rem;font-weight:720;background:var(--mint);color:var(--teal)}
+.bad{background:var(--blush);color:var(--red)}
+.tabular{max-width:100%;overflow-x:auto}
+.tabular:focus-visible{outline:3px solid #168264;outline-offset:2px}
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+caption{text-align:left;padding:.3em 0 .6em;color:var(--muted);font-size:.9rem}
+th,td{padding:8px 8px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}
+thead th{background:#ecf2ec;color:var(--ink);font-weight:700}
+.num{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.failure{background:#fff5f0}
+.pair-table th:first-child,.pair-table td:last-child,.pair-table th:last-child{white-space:nowrap;overflow-wrap:normal}
+.pair-table th:first-child{width:15%}
+.pca{margin:0 0 17px;max-width:800px}
+.pca img{display:block;width:100%;height:auto}
+.pca figcaption{font-size:.9rem;color:var(--muted);margin-top:.35rem}
+code{font: .88em Consolas,"Courier New",monospace;overflow-wrap:anywhere}
+.note{font-size:.91rem;color:var(--muted)}
+details{margin:12px 0}summary{cursor:pointer;font-weight:650}
+pre{margin:12px 0;max-height:29rem;white-space:pre-wrap;overflow-wrap:anywhere;overflow:auto;background:#f0f4ef;padding:14px}
+ul{padding-left:20px}
+footer{border-top:1px solid var(--line);padding:21px 0 35px;margin-top:35px;color:var(--muted);font-size:.88rem}
+@media(max-width:540px){.wrap{width:calc(100% - 24px)}header{padding:32px 0 22px}
+.card{padding:12px}.metrics>div{padding:9px}.metrics dt{font-size:.75rem}.metrics dd{font-size:1.22rem}
+th,td{padding:7px 5px}.grids{gap:10px}}
+@media print{body{background:white}header{background:white;color:var(--ink);padding:12px 0}
+header p,header a,.kicker{color:var(--ink)}.wrap{width:100%}.card{break-inside:avoid}nav{display:none}}
+</style></head><body><header><div class="wrap"><p class="kicker">Paired-count input</p><h1>Contrast Ledger</h1><p>The design was rejected before fitting. The receipt records the input and execution scope.</p><nav aria-label="Report sections"><a href="#design">Design</a><a href="#receipt">Run receipt</a></nav></div></header><main class="wrap"><dl class="metrics"><div><dt>Complete pairs</dt><dd>3</dd></div><div><dt>Count-table samples</dt><dd>7</dd></div><div><dt>Direction</dt><dd>treated − control</dd></div></dl><section id="design"><h2>Pairing grid</h2><p class="lede">Each subject needs one sample in each condition. The validator aligns the matrix by sample ID.</p><div class="grids"><article class="card"><h3>Submitted design</h3><span class="stamp bad">Rejected</span><div class="tabular"><table class="pair-table"><caption>3 complete pairs</caption><thead><tr><th scope="col">Subject</th><th scope="col">control</th><th scope="col">treated</th><th scope="col">Pair</th></tr></thead><tbody><tr id="submitted-pair-1"><th scope="row">pair-01</th><td><code>pair-01-control</code></td><td><code>pair-01-treated</code></td><td>complete</td></tr><tr id="submitted-pair-2"><th scope="row">pair-02</th><td><code>pair-02-control</code></td><td><code>pair-02-treated</code></td><td>complete</td></tr><tr id="submitted-pair-3"><th scope="row">pair-03</th><td><code>pair-03-control</code></td><td><code>pair-03-treated</code></td><td>complete</td></tr><tr id="submitted-pair-4" class="failure"><th scope="row">pair-04</th><td><code>pair-04-control</code></td><td>Missing</td><td>incomplete</td></tr></tbody></table></div><ul><li><code>INCOMPLETE_PAIR</code> Subject pair-04 has no treated sample. <a href="#submitted-pair-4">View pair</a></li></ul></article></div></section><section id="receipt"><h2>Run receipt</h2><div class="card"><p>Executed via Direct Python and R.</p><ul><li><a download="run_manifest.json" href="data:application/json;base64,ewogICJzY2hlbWFfdmVyc2lvbiI6IDEsCiAgInNvZnR3YXJlIjogewogICAgIm5hbWUiOiAiQ29udHJhc3QgTGVkZ2VyIiwKICAgICJ2ZXJzaW9uIjogIjAuMS4wIgogIH0sCiAgInN0YXR1cyI6ICJkZXNpZ25fcmVqZWN0ZWQiLAogICJkYXRhX2tpbmQiOiAicHJvdmlkZWQiLAogICJzb3VyY2VfcmVjZWlwdCI6IG51bGwsCiAgInJhd19pbnB1dHMiOiB7CiAgICAiY291bnRzIjogewogICAgICAiZmlsZW5hbWUiOiAibWlzc2luZ19wYWlyX2NvdW50cy50c3YiLAogICAgICAiYnl0ZXMiOiA4ODE3LAogICAgICAic2hhMjU2IjogIjM0N2M0Yjc3NmU4Mjg1MmU4MTIwYjYwMDgzZjExZWUyYTg2ZWFiNWU3NzI4OGU1ZmUwOTNhYWFjMmFiMmI4MzMiCiAgICB9LAogICAgInNhbXBsZXMiOiB7CiAgICAgICJmaWxlbmFtZSI6ICJtaXNzaW5nX3BhaXJfc2FtcGxlcy50c3YiLAogICAgICAiYnl0ZXMiOiAyNTUsCiAgICAgICJzaGEyNTYiOiAiMzI0NDU1YjhmYTVhZjFlNWExY2I3YTg1MGY4MDU1ZjBhZWJhNzI2MmVlMTJjZmMzOWU3NGQ0OGVlM2Y0MGRiYyIKICAgIH0sCiAgICAic291cmNlIjogbnVsbAogIH0sCiAgImRlc2lnbl9hdWRpdCI6IHsKICAgICJmaWxlbmFtZSI6ICJkZXNpZ25fYXVkaXQuanNvbiIsCiAgICAiYnl0ZXMiOiAyNDkyLAogICAgInNoYTI1NiI6ICI2ZDdiZjhjNGFkZjQxY2JmNDY4ZjRmN2M1NzBjYjRiZjg1ZjI1OThmMTNhYWIzZjFmMTI1ODMyNzc3MzRiMzUwIgogIH0sCiAgInJlamVjdGVkX2V4YW1wbGVfYXVkaXQiOiBudWxsLAogICJzY2llbnRpZmljX2RlZmluaXRpb24iOiBudWxsLAogICJzY2llbnRpZmljX2ZpbmdlcnByaW50X3NoYTI1NiI6IG51bGwsCiAgInJlc3VsdHMiOiB7fSwKICAiZXhlY3V0aW9uIjogewogICAgInJ1bm5lciI6ICJuYXRpdmUiLAogICAgIndvcmtmbG93X3JldmlzaW9uIjogIjA0MzY4NDU1MGY0Zjk1ZWU2MDMzMzM1YjFmZjU2ZWQyMGQ2MmE2NDMiLAogICAgIndvcmtmbG93X3NvdXJjZV9zaGEyNTYiOiAiNDc2OWQwYWM5Y2U2YTU0NzVkM2YzZWM3YjkwZWY3OTlkMzIwNjYzZjEzNzE5ZTFhY2NmNGIyNWRmYzE0OGRmYyIsCiAgICAid29ya2Zsb3dfZmlsZXMiOiB7CiAgICAgICJtYWluLm5mIjogIjQzZGY0NGVjZjlhZmQxZGU0MTdmMmI0Yjk0NTY3ZTA3OTRiNDJhY2UwOGExZTRkMmRlYTM0Mjk0YTZlMWQ0MWUiLAogICAgICAibmV4dGZsb3cuY29uZmlnIjogImM5ZDFhYTJkZmE5ZTAxZWEyNDIyODI1NmM2ODMzZmNlNjBjNjI2M2M5MTIxMzVjODRjY2QxOTk1OTliYWE2YjEiLAogICAgICAidmFsaWRhdGUubmYiOiAiZDY0OTQ5ZDJiNjk1YzU4NDk3Mzk3ZjFlMzk0YWQ4N2I2NjNmYWI4MGZhMTJiOTU5ZTU5Y2YzN2EyZDJhM2FiMSIsCiAgICAgICJmaXQubmYiOiAiYzI0NWE3MzU2ZDY3Y2IyYjJjNjYyNTIxZDRmZDlkNTUzMDQ5YzQ4ZmJlZDc1NDAyNTk5MGIzZTAyODVjMDVmNyIsCiAgICAgICJyZXBvcnQubmYiOiAiZDk3NjE4YmM0NDAzZGI5YTE0ZTYzNDkzZTU4MGI0ZmIxMWNjNjdmNmU3ODM4MTBkODc4MjY3MjMxMzcyMzc3MCIsCiAgICAgICJEb2NrZXJmaWxlIjogImYwNGNjMGZmOWFhNGQyNDhkYTA0MWZlNTkwYmI0NTA3YWUyN2FjNzExM2Y2Zjg4MjdkYmYzNTc2MDAzN2MwNTYiLAogICAgICAidmFsaWRhdGUucHkiOiAiODYyOTQ0ZWY4ZjM4YTA0YjdlMjQ2OTE5MDdjZmFlYWFiODdiMTE0YWMxMGQ5NjUxMDViNDg5ZWUwYWM5ZGE0ZCIsCiAgICAgICJmaXRfZGVzZXEyLlIiOiAiYTMyZTkyNDM3ZWI3NGM1YTg2M2JmMWJmNDlmNThjMjk0NWMxMWJkNDdmNmU4MmUwZmEyMmE5MzlhNWIyZjU2NyIsCiAgICAgICJyZXBvcnQucHkiOiAiMDE2MGMxY2I2NWJlZDE3NTJhMTQ2YzJlOGZmYTFhYTlkY2UzOTU1M2I4MGMyNDgxYmE4ZWQ0YTE0YjE2MjMzZSIsCiAgICAgICJydW5fbG9jYWwucHkiOiAiYTUzYWMwNDRjNTc0OTMwMzdjM2E4NjY3NDVhYjQ1MmM3MWZmOGI4MTY3ZGI4ZTM3OWMxMTkwY2Q3ZjhlYjIwMCIKICAgIH0sCiAgICAiaW1hZ2UiOiBudWxsLAogICAgIm5leHRmbG93X3ZlcnNpb24iOiBudWxsLAogICAgInB5dGhvbiI6ICIzLjE0LjAiLAogICAgInBsYXRmb3JtIjogIldpbmRvd3MtMTEtMTAuMC4yNjMwMC1TUDAiLAogICAgImZpdF9leGl0IjogbnVsbCwKICAgICJmaXRfZXJyb3IiOiBudWxsLAogICAgImZpdF9ydW50aW1lIjogbnVsbCwKICAgICJnZW5lcmF0ZWRfYXRfdXRjIjogIjIwMjYtMTItMDFUMjE6Mjc6NDkuOTQ4ODIxKzAwOjAwIgogIH0KfQo=">Download run manifest (JSON)</a></li><li><a download="design_audit.json" href="data:application/json;base64,ewogICJzY2hlbWFfdmVyc2lvbiI6IDEsCiAgInN0YXR1cyI6ICJyZWplY3RlZCIsCiAgImNvbnRyYXN0IjogewogICAgInJlZmVyZW5jZSI6ICJjb250cm9sIiwKICAgICJ0YXJnZXQiOiAidHJlYXRlZCIsCiAgICAiZGVzaWduIjogIn4gc3ViamVjdF9pZCArIGNvbmRpdGlvbiIKICB9LAogICJkaW1lbnNpb25zIjogewogICAgImZlYXR1cmVzX2luX2NvdW50cyI6IDI0MCwKICAgICJzYW1wbGVzX2luX2NvdW50cyI6IDcsCiAgICAic2FtcGxlc19pbl9zaGVldCI6IDcsCiAgICAic3ViamVjdHMiOiA0LAogICAgImNvbXBsZXRlX3BhaXJzIjogMwogIH0sCiAgInBhaXJfZ3JpZCI6IFsKICAgIHsKICAgICAgInN1YmplY3RfaWQiOiAicGFpci0wMSIsCiAgICAgICJyZWZlcmVuY2Vfc2FtcGxlX2lkcyI6IFsKICAgICAgICAicGFpci0wMS1jb250cm9sIgogICAgICBdLAogICAgICAidGFyZ2V0X3NhbXBsZV9pZHMiOiBbCiAgICAgICAgInBhaXItMDEtdHJlYXRlZCIKICAgICAgXSwKICAgICAgIm90aGVyX2NvbmRpdGlvbnMiOiBbXSwKICAgICAgInN0YXR1cyI6ICJjb21wbGV0ZSIKICAgIH0sCiAgICB7CiAgICAgICJzdWJqZWN0X2lkIjogInBhaXItMDIiLAogICAgICAicmVmZXJlbmNlX3NhbXBsZV9pZHMiOiBbCiAgICAgICAgInBhaXItMDItY29udHJvbCIKICAgICAgXSwKICAgICAgInRhcmdldF9zYW1wbGVfaWRzIjogWwogICAgICAgICJwYWlyLTAyLXRyZWF0ZWQiCiAgICAgIF0sCiAgICAgICJvdGhlcl9jb25kaXRpb25zIjogW10sCiAgICAgICJzdGF0dXMiOiAiY29tcGxldGUiCiAgICB9LAogICAgewogICAgICAic3ViamVjdF9pZCI6ICJwYWlyLTAzIiwKICAgICAgInJlZmVyZW5jZV9zYW1wbGVfaWRzIjogWwogICAgICAgICJwYWlyLTAzLWNvbnRyb2wiCiAgICAgIF0sCiAgICAgICJ0YXJnZXRfc2FtcGxlX2lkcyI6IFsKICAgICAgICAicGFpci0wMy10cmVhdGVkIgogICAgICBdLAogICAgICAib3RoZXJfY29uZGl0aW9ucyI6IFtdLAogICAgICAic3RhdHVzIjogImNvbXBsZXRlIgogICAgfSwKICAgIHsKICAgICAgInN1YmplY3RfaWQiOiAicGFpci0wNCIsCiAgICAgICJyZWZlcmVuY2Vfc2FtcGxlX2lkcyI6IFsKICAgICAgICAicGFpci0wNC1jb250cm9sIgogICAgICBdLAogICAgICAidGFyZ2V0X3NhbXBsZV9pZHMiOiBbXSwKICAgICAgIm90aGVyX2NvbmRpdGlvbnMiOiBbXSwKICAgICAgInN0YXR1cyI6ICJpbmNvbXBsZXRlIgogICAgfQogIF0sCiAgInNhbXBsZV9hbGlnbm1lbnQiOiB7CiAgICAiY291bnRzX29yZGVyIjogWwogICAgICAicGFpci0wMS1jb250cm9sIiwKICAgICAgInBhaXItMDEtdHJlYXRlZCIsCiAgICAgICJwYWlyLTAyLWNvbnRyb2wiLAogICAgICAicGFpci0wMi10cmVhdGVkIiwKICAgICAgInBhaXItMDMtY29udHJvbCIsCiAgICAgICJwYWlyLTAzLXRyZWF0ZWQiLAogICAgICAicGFpci0wNC1jb250cm9sIgogICAgXSwKICAgICJzaGVldF9vcmRlciI6IFsKICAgICAgInBhaXItMDEtY29udHJvbCIsCiAgICAgICJwYWlyLTAxLXRyZWF0ZWQiLAogICAgICAicGFpci0wMi1jb250cm9sIiwKICAgICAgInBhaXItMDItdHJlYXRlZCIsCiAgICAgICJwYWlyLTAzLWNvbnRyb2wiLAogICAgICAicGFpci0wMy10cmVhdGVkIiwKICAgICAgInBhaXItMDQtY29udHJvbCIKICAgIF0sCiAgICAiY291bnRzX29ubHkiOiBbXSwKICAgICJzaGVldF9vbmx5IjogW10sCiAgICAiY2Fub25pY2FsX29yZGVyIjogbnVsbCwKICAgICJyZW9yZGVyZWRfY291bnRzIjogZmFsc2UsCiAgICAicmVvcmRlcmVkX3NoZWV0IjogZmFsc2UKICB9LAogICJpbnB1dHMiOiB7CiAgICAiY291bnRzIjogewogICAgICAiZmlsZW5hbWUiOiAibWlzc2luZ19wYWlyX2NvdW50cy50c3YiLAogICAgICAiYnl0ZXMiOiA4ODE3LAogICAgICAic2hhMjU2IjogIjM0N2M0Yjc3NmU4Mjg1MmU4MTIwYjYwMDgzZjExZWUyYTg2ZWFiNWU3NzI4OGU1ZmUwOTNhYWFjMmFiMmI4MzMiCiAgICB9LAogICAgInNhbXBsZXMiOiB7CiAgICAgICJmaWxlbmFtZSI6ICJtaXNzaW5nX3BhaXJfc2FtcGxlcy50c3YiLAogICAgICAiYnl0ZXMiOiAyNTUsCiAgICAgICJzaGEyNTYiOiAiMzI0NDU1YjhmYTVhZjFlNWExY2I3YTg1MGY4MDU1ZjBhZWJhNzI2MmVlMTJjZmMzOWU3NGQ0OGVlM2Y0MGRiYyIKICAgIH0sCiAgICAic291cmNlIjogbnVsbAogIH0sCiAgInNvdXJjZSI6IG51bGwsCiAgImNhbm9uaWNhbF9pbnB1dHMiOiBudWxsLAogICJpc3N1ZV9jb3VudCI6IDEsCiAgInN1cHByZXNzZWRfaXNzdWVfY291bnQiOiAwLAogICJpc3N1ZXMiOiBbCiAgICB7CiAgICAgICJjb2RlIjogIklOQ09NUExFVEVfUEFJUiIsCiAgICAgICJtZXNzYWdlIjogIlN1YmplY3QgcGFpci0wNCBoYXMgbm8gdHJlYXRlZCBzYW1wbGUuIiwKICAgICAgInRhYmxlIjogInNhbXBsZXMiLAogICAgICAic3ViamVjdF9pZCI6ICJwYWlyLTA0IiwKICAgICAgImNvbmRpdGlvbiI6ICJ0cmVhdGVkIgogICAgfQogIF0KfQo=">Download submitted design audit (JSON)</a></li></ul><details><summary>Sources, settings, digests and runtime</summary><pre>{
+  &quot;schema_version&quot;: 1,
+  &quot;software&quot;: {
+    &quot;name&quot;: &quot;Contrast Ledger&quot;,
+    &quot;version&quot;: &quot;0.1.0&quot;
+  },
+  &quot;status&quot;: &quot;design_rejected&quot;,
+  &quot;data_kind&quot;: &quot;provided&quot;,
+  &quot;source_receipt&quot;: null,
+  &quot;raw_inputs&quot;: {
+    &quot;counts&quot;: {
+      &quot;filename&quot;: &quot;missing_pair_counts.tsv&quot;,
+      &quot;bytes&quot;: 8817,
+      &quot;sha256&quot;: &quot;347c4b776e82852e8120b60083f11ee2a86eab5e77288e5fe093aaac2ab2b833&quot;
+    },
+    &quot;samples&quot;: {
+      &quot;filename&quot;: &quot;missing_pair_samples.tsv&quot;,
+      &quot;bytes&quot;: 255,
+      &quot;sha256&quot;: &quot;324455b8fa5af1e5a1cb7a850f8055f0aeba7262ee12cfc39e74d48ee3f40dbc&quot;
+    },
+    &quot;source&quot;: null
+  },
+  &quot;design_audit&quot;: {
+    &quot;filename&quot;: &quot;design_audit.json&quot;,
+    &quot;bytes&quot;: 2492,
+    &quot;sha256&quot;: &quot;6d7bf8c4adf41cbf468f4f7c570cb4bf85f2598f13aab3f1f12583277734b350&quot;
+  },
+  &quot;rejected_example_audit&quot;: null,
+  &quot;scientific_definition&quot;: null,
+  &quot;scientific_fingerprint_sha256&quot;: null,
+  &quot;results&quot;: {},
+  &quot;execution&quot;: {
+    &quot;runner&quot;: &quot;native&quot;,
+    &quot;workflow_revision&quot;: &quot;043684550f4f95ee6033335b1ff56ed20d62a643&quot;,
+    &quot;workflow_source_sha256&quot;: &quot;4769d0ac9ce6a5475d3f3ec7b90ef799d320663f13719e1accf4b25dfc148dfc&quot;,
+    &quot;workflow_files&quot;: {
+      &quot;main.nf&quot;: &quot;43df44ecf9afd1de417f2b4b94567e0794b42ace08a1e4d2dea34294a6e1d41e&quot;,
+      &quot;nextflow.config&quot;: &quot;c9d1aa2dfa9e01ea24228256c6833fce60c6263c912135c84ccd199599baa6b1&quot;,
+      &quot;validate.nf&quot;: &quot;d64949d2b695c58497397f1e394ad87b663fab80fa12b959e59cf37a2d2a3ab1&quot;,
+      &quot;fit.nf&quot;: &quot;c245a7356d67cb2b2c662521d4fd9d553049c48fbed754025990b3e0285c05f7&quot;,
+      &quot;report.nf&quot;: &quot;d97618bc4403db9a14e63493e580b4fb11cc67f6e783810d8782672313723770&quot;,
+      &quot;Dockerfile&quot;: &quot;f04cc0ff9aa4d248da041fe590bb4507ae27ac7113f6f8827dbf35760037c056&quot;,
+      &quot;validate.py&quot;: &quot;862944ef8f38a04b7e24691907cfaeaab87b114ac10d965105b489ee0ac9da4d&quot;,
+      &quot;fit_deseq2.R&quot;: &quot;a32e92437eb74c5a863bf1bf49f58c2945c11bd47f6e82e0fa22a939a5b2f567&quot;,
+      &quot;report.py&quot;: &quot;0160c1cb65bed1752a146c2e8ffa1aa9dce39553b80c2481ba8ed4a14b16233e&quot;,
+      &quot;run_local.py&quot;: &quot;a53ac044c57493037c3a866745ab452c71ff8b8167db8e379c1190cd7f8eb200&quot;
+    },
+    &quot;image&quot;: null,
+    &quot;nextflow_version&quot;: null,
+    &quot;python&quot;: &quot;3.14.0&quot;,
+    &quot;platform&quot;: &quot;Windows-11-10.0.26300-SP0&quot;,
+    &quot;fit_exit&quot;: null,
+    &quot;fit_error&quot;: null,
+    &quot;fit_runtime&quot;: null,
+    &quot;generated_at_utc&quot;: &quot;2026-12-01T21:27:49.948821+00:00&quot;
+  }
+}</pre></details></div></section></main><footer><div class="wrap">Contrast Ledger v0.1.0 · Counts, paired design and reproducibility</div></footer></body></html>
