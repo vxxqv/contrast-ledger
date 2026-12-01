@@ -6,7 +6,7 @@ import tempfile
 import unittest
 
 from test_validate import COUNTS, ROOT, SAMPLES
-from report import write_report
+from report import read_rows, write_report
 from validate import validate
 
 
@@ -43,6 +43,11 @@ class ReportTests(unittest.TestCase):
         self.assertEqual(receipt["status"], "validated_only")
         self.assertIsNone(receipt["execution"]["fit_exit"])
         self.assertEqual(receipt["results"], {})
+
+    def test_result_table_preserves_literal_quotes_in_identifiers(self):
+        results = self.root / "result.tsv"
+        results.write_text('gene_id\tvalue\n"quoted"\t1\nquoted\t2\n', encoding="utf-8")
+        self.assertEqual([row["gene_id"] for row in read_rows(results)], ['"quoted"', "quoted"])
 
     def test_invalid_design_writes_a_report_without_starting_a_fit(self):
         self.samples.write_text(SAMPLES.replace("b1\t", "missing-in-counts\t"), encoding="utf-8")
