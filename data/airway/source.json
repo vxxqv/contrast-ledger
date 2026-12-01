@@ -37,6 +37,10 @@
     "reference": "untrt",
     "target": "trt"
   },
+  "exported_tsv_sha256": {
+    "counts": "407b9f8dfe619580b3b0bbaa0464aad7943e10deff4bae0e57c8a42f63ba5bb6",
+    "samples": "5bea63dbe158dabfa082e3e7d6c20c12b148aab4ba44e73990979e5936870715"
+  },
   "sample_mapping": [
     {"sample_id":"SRR1039508","geo_sample":"GSM1275862","subject_id":"N61311","condition":"untrt","library_size":20637971},
     {"sample_id":"SRR1039509","geo_sample":"GSM1275863","subject_id":"N61311","condition":"trt","library_size":18809481},
