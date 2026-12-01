@@ -32,7 +32,7 @@ def read_table(root, name, metadata, key, required):
     if sha256(data).hexdigest() != metadata["results"][name]["sha256"]:
         raise ValueError(f"result digest mismatch: {path}")
     with io.StringIO(data.decode("utf-8"), newline="") as file:
-        table = csv.DictReader(file, delimiter="\t")
+        table = csv.DictReader(file, delimiter="\t", quoting=csv.QUOTE_NONE)
         if not table.fieldnames or (key, *required) != tuple(table.fieldnames):
             raise ValueError(f"unexpected result columns: {path}")
         rows = {}
