@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "status": "different",
+  "scientific_fingerprint_sha256": "771bb9a97f4b5121e5ef346a367c285a78a2d686952c7e2ed00614c9ed9befb8",
+  "tolerance": {
+    "relative": 1e-07,
+    "absolute": 1e-08,
+    "exact_integer_columns": [
+      "raw_library_size",
+      "retained_library_size"
+    ]
+  },
+  "raw_inputs_identical": true,
+  "same_execution_lane": true,
+  "tables": {
+    "de_results.tsv": {
+      "rows": 17199,
+      "numeric_fields_compared": 103194,
+      "max_absolute_delta": 3.6804804552925674e-06,
+      "differing_fields": 54,
+      "first_differing_fields": [
+        [
+          "ENSG00000058063",
+          "lfcSE"
+        ],
+        [
+          "ENSG00000058063",
+          "stat"
+        ],
+        [
+          "ENSG00000059769",
+          "lfcSE"
+        ],
+        [
+          "ENSG00000059769",
+          "stat"
+        ],
+        [
+          "ENSG00000059769",
+          "pvalue"
+        ],
+        [
+          "ENSG00000059769",
+          "padj"
+        ],
+        [
+          "ENSG00000100614",
+          "lfcSE"
+        ],
+        [
+          "ENSG00000100614",
+          "stat"
+        ],
+        [
+          "ENSG00000100614",
+          "pvalue"
+        ],
+        [
+          "ENSG00000105323",
+          "lfcSE"
+        ]
+      ]
+    },
+    "sample_qc.tsv": {
+      "rows": 8,
+      "numeric_fields_compared": 24,
+      "max_absolute_delta": 0.0,
+      "differing_fields": 0,
+      "first_differing_fields": []
+    },
+    "pca_scores.tsv": {
+      "rows": 8,
+      "numeric_fields_compared": 16,
+      "max_absolute_delta": 2.5579538487363607e-13,
+      "differing_fields": 0,
+      "first_differing_fields": []
+    }
+  }
+}
