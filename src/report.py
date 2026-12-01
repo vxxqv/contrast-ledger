@@ -295,7 +295,13 @@ def fit_sections(fit, fit_dir):
     )
 
 
-def render_html(audit, companion, manifest, fit, fit_dir):
+def download_json(filename, label, content):
+    encoded = b64encode(content).decode("ascii")
+    return (f'<a download="{e(filename)}" href="data:application/json;base64,{encoded}">'
+            f'{e(label)}</a>')
+
+
+def render_html(audit, companion, manifest, fit, fit_dir, downloads):
     source = audit["source"] or {}
     kind = source.get("kind", "provided")
     badges = {"fixture": "Synthetic paired-count fixture", "airway": "Public airway RNA-seq · GSE52778",
@@ -337,6 +343,7 @@ def render_html(audit, companion, manifest, fit, fit_dir):
         '<p class="lede">Each subject needs one sample in each condition. The validator aligns the matrix by sample ID.</p>'
         f'<div class="grids">{cards}</div></section>{fit_sections(fit, fit_dir) if fit else ""}'
         f'<section id="receipt"><h2>Run receipt</h2><div class="card"><p>Executed via {runner_label}.</p>{error_note}'
+        f'<ul>{"".join(f"<li>{link}</li>" for link in downloads)}</ul>'
         '<details><summary>Sources, settings, digests and runtime</summary>'
         f'<pre>{receipt}</pre></details></div></section></main>'
         f'<footer><div class="wrap">Contrast Ledger v{VERSION} · Counts, paired design and reproducibility</div></footer>'
@@ -353,7 +360,15 @@ def write_report(audit_path, out, *, fit_dir=None, comparison_audit=None, runner
         raise ValueError("the comparison audit must show a rejected design")
     manifest, fit = manifest_for(audit, audit_path, fit_dir, runner, revision, workflow_paths,
                                  image, nextflow_version, fit_exit, fit_error, comparison_audit)
-    html = render_html(audit, companion, manifest, fit, fit_dir)
+    receipt_bytes = (json.dumps(manifest, ensure_ascii=False, indent=2, allow_nan=False) + "\n").encode("utf-8")
+    downloads = [
+        download_json("run_manifest.json", "Download run manifest (JSON)", receipt_bytes),
+        download_json("design_audit.json", "Download submitted design audit (JSON)", audit_path.read_bytes()),
+    ]
+    if companion is not None:
+        downloads.append(download_json("rejected_design_audit.json", "Download example rejection (JSON)",
+                                       comparison_audit.read_bytes()))
+    html = render_html(audit, companion, manifest, fit, fit_dir, downloads)
     out.mkdir(parents=True, exist_ok=False)
     (out / "report.html").write_text(html, encoding="utf-8", newline="\n")
     write_json(out / "run_manifest.json", manifest)
