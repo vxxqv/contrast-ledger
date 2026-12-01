@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+.cache/
+.nextflow/
+.nextflow.log*
+runs/
+work/
+data/fixture/
+data/airway/export/
+*.tar.gz
