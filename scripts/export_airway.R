@@ -67,6 +67,10 @@ main <- function(args) {
     samples_path <- file.path(out, "samples.tsv")
     write_tsv(data.frame(gene_id = rownames(counts), counts, check.names = FALSE), counts_path)
     write_tsv(samples, samples_path)
+    exported_sha256 <- list(counts = sha256(counts_path), samples = sha256(samples_path))
+    if (!identical(exported_sha256, lock$exported_tsv_sha256)) {
+        stop("The exported TSV bytes differ from the registered reference export.", call. = FALSE)
+    }
     receipt <- list(
         schema_version = 1L,
         kind = "airway",
@@ -85,7 +89,8 @@ main <- function(args) {
         member_sha256_verified = TRUE,
         contrast = lock$contrast,
         sample_mapping = lock$sample_mapping,
-        exported_files_md5 = list(counts = md5(counts_path), samples = md5(samples_path))
+        exported_files_md5 = list(counts = md5(counts_path), samples = md5(samples_path)),
+        exported_files_sha256 = exported_sha256
     )
     jsonlite::write_json(receipt, file.path(out, "source_receipt.json"), auto_unbox = TRUE, pretty = TRUE)
     cat(sprintf("Exported %d integer count rows for %d samples and %d complete pairs.\n",
