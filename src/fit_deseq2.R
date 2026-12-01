@@ -20,8 +20,13 @@ read_design <- function(design_dir) {
     if (!identical(audit$status, "accepted") || audit$schema_version != 1L || audit$issue_count != 0L) {
         stop("A passing design audit is required before fitting.", call. = FALSE)
     }
-    counts <- read_tsv(file.path(design_dir, "counts.tsv"))
-    samples <- read_tsv(file.path(design_dir, "samples.tsv"))
+    paths <- setNames(file.path(design_dir, c("counts.tsv", "samples.tsv")), c("counts", "samples"))
+    before <- tools::md5sum(unname(paths))
+    counts <- read_tsv(paths[["counts"]])
+    samples <- read_tsv(paths[["samples"]])
+    if (!identical(before, tools::md5sum(unname(paths)))) {
+        stop("The canonical inputs changed while R was loading them.", call. = FALSE)
+    }
     expected_columns <- c("sample_id", "subject_id", "condition")
     if (!identical(names(samples), expected_columns) ||
         ncol(counts) != nrow(samples) + 1L || !identical(names(counts)[[1L]], "gene_id") ||
@@ -53,7 +58,8 @@ read_design <- function(design_dir) {
         stop("The R sample table must still contain exactly one sample per subject and condition.", call. = FALSE)
     }
     rownames(samples) <- samples$sample_id
-    list(counts = counts_matrix, samples = samples, labels = labels)
+    list(counts = counts_matrix, samples = samples, labels = labels,
+         canonical_md5 = as.list(setNames(unname(before), names(paths))))
 }
 
 paired_pca <- function(dds, samples) {
@@ -130,6 +136,7 @@ main <- function(args) {
         schema_version = 1L,
         status = "fitted",
         contrast = contrast,
+        canonical_md5 = design$canonical_md5,
         model = list(formula = "~ subject_id + condition", rank = rank,
                      matrix_columns = ncol(model_matrix), residual_df = residual_df,
                      coefficients = resultsNames(dds)),
