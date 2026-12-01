@@ -63,11 +63,11 @@ workflow {
     def implementation = [
         'main.nf', 'nextflow.config', 'modules/validate.nf', 'modules/fit.nf', 'modules/report.nf',
         'containers/Dockerfile', 'src/validate.py', 'src/fit_deseq2.R', 'src/report.py', 'scripts/run_local.py',
-        'data/airway/source.json', 'scripts/export_airway.R'
+        'data/airway/source.json', 'scripts/export_airway.R', 'scripts/export_parathyroid.R'
     ].collect { item -> projectDir.resolve(item) }
 
     VALIDATE(params.counts, params.samples, source, validator, projectDir.resolve('data/airway/source.json'),
-             params.reference, params.target)
+             projectDir.resolve('data/parathyroid/source.json'), params.reference, params.target)
     FIT(VALIDATE.out.design, fitter)
     REPORT(VALIDATE.out.design, FIT.out.fit, optional_audit, [reporter, validator], implementation,
            params.container_image, params.revision, nextflow.version.toString())
