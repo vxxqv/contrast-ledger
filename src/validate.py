@@ -203,8 +203,20 @@ def read_source(path, counts_record, samples_record, counts_md5, samples_md5, is
                 raise ValueError("inputs or source metadata differ from the locked original airway assay")
             expected = source["exported_files_md5"]
             observed = {"counts": counts_md5, "samples": samples_md5}
+        elif source.get("kind") == "nfcore_differentialabundance":
+            if (source.get("upstream_pipeline") != "nf-core/differentialabundance" or
+                    source.get("supported_upstream_version") != "2.0.0" or source.get("adapter_version") != 1 or
+                    source.get("assay") != "counts" or source.get("normalized") is not False or
+                    source.get("replaced") is not False):
+                raise ValueError("expected an original integer-count assay from the supported nf-core adapter")
+            for key in ("object_sha256", "mapping_sha256"):
+                value = source.get(key)
+                if not isinstance(value, str) or len(value) != 64 or any(c not in "0123456789abcdef" for c in value):
+                    raise ValueError("the adapter receipt requires source-object and mapping SHA-256 identities")
+            expected = source["exported_files_sha256"]
+            observed = {"counts": (counts_record or {}).get("sha256"), "samples": (samples_record or {}).get("sha256")}
         else:
-            raise ValueError("expected an airway or generated fixture receipt")
+            raise ValueError("unrecognized data source receipt")
         if not all(digest and expected[key] == digest for key, digest in observed.items()):
             raise ValueError("source receipt hashes differ from the supplied TSVs")
     except (OSError, UnicodeError, ValueError, KeyError, TypeError) as error:
