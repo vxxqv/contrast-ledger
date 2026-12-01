@@ -230,4 +230,4 @@ main <- function(args) {
                 nrow(genes), nrow(design$counts), rank, residual_df, contrast[2L], contrast[3L]))
 }
 
-main(commandArgs(trailingOnly = TRUE))
+if (sys.nframe() == 0L) main(commandArgs(trailingOnly = TRUE))
