@@ -193,6 +193,14 @@ def read_source(path, counts_record, samples_record, counts_md5, samples_md5, is
             observed = {"counts.tsv": (counts_record or {}).get("sha256"),
                         "samples.tsv": (samples_record or {}).get("sha256")}
         elif source.get("kind") == "airway":
+            lock_path = Path(__file__).resolve().parents[1] / "data/airway/source.json"
+            lock = json.loads(lock_path.read_text(encoding="utf-8"))
+            pinned = lock["exported_tsv_sha256"]
+            raw_sha = {"counts": (counts_record or {}).get("sha256"), "samples": (samples_record or {}).get("sha256")}
+            if (raw_sha != pinned or source.get("exported_files_sha256", pinned) != pinned or
+                    source.get("accession") != lock["accession"] or source.get("archive") != lock["archive"] or
+                    source.get("assay") != lock["assay"] or source.get("sample_mapping") != lock["sample_mapping"]):
+                raise ValueError("inputs or source metadata differ from the locked original airway assay")
             expected = source["exported_files_md5"]
             observed = {"counts": counts_md5, "samples": samples_md5}
         else:
