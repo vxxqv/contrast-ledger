@@ -31,19 +31,21 @@
   "results": {},
   "execution": {
     "runner": "native",
-    "workflow_revision": "043684550f4f95ee6033335b1ff56ed20d62a643",
-    "workflow_source_sha256": "4769d0ac9ce6a5475d3f3ec7b90ef799d320663f13719e1accf4b25dfc148dfc",
+    "workflow_revision": "c071add6663e94b10ccc2c184c69584381a6da64",
+    "workflow_source_sha256": "1f252ca36f72de19970af6747d9af041d09c29d97903860f859acd5cbd27e45e",
     "workflow_files": {
-      "main.nf": "43df44ecf9afd1de417f2b4b94567e0794b42ace08a1e4d2dea34294a6e1d41e",
+      "main.nf": "df6d0bff814693699eba2011844d7fb0a45181e2c75310bc27d535bdd00a84af",
       "nextflow.config": "c9d1aa2dfa9e01ea24228256c6833fce60c6263c912135c84ccd199599baa6b1",
-      "validate.nf": "d64949d2b695c58497397f1e394ad87b663fab80fa12b959e59cf37a2d2a3ab1",
+      "validate.nf": "60531696a577cd0f946ccfe225e2ac568fc5b8541fa2e505dc2fd7ed1f1194f9",
       "fit.nf": "c245a7356d67cb2b2c662521d4fd9d553049c48fbed754025990b3e0285c05f7",
       "report.nf": "d97618bc4403db9a14e63493e580b4fb11cc67f6e783810d8782672313723770",
       "Dockerfile": "f04cc0ff9aa4d248da041fe590bb4507ae27ac7113f6f8827dbf35760037c056",
-      "validate.py": "862944ef8f38a04b7e24691907cfaeaab87b114ac10d965105b489ee0ac9da4d",
+      "validate.py": "b66aa46fc998121ae5f08812ef30f78446d09251ffaeaab745b5515b9148a470",
       "fit_deseq2.R": "a32e92437eb74c5a863bf1bf49f58c2945c11bd47f6e82e0fa22a939a5b2f567",
-      "report.py": "0160c1cb65bed1752a146c2e8ffa1aa9dce39553b80c2481ba8ed4a14b16233e",
-      "run_local.py": "a53ac044c57493037c3a866745ab452c71ff8b8167db8e379c1190cd7f8eb200"
+      "report.py": "57df87720f0761785d24712c1749a08b9eb757fcb919aa0d0941ff0192b9ef4b",
+      "run_local.py": "a53ac044c57493037c3a866745ab452c71ff8b8167db8e379c1190cd7f8eb200",
+      "source.json": "45830f9f14e725c16944de3bde356ae2b5e9565d0664fe4b72c290b2d73b4088",
+      "export_airway.R": "7fab2e4dab89854c63ede643e537cac9d1cd9d10b0ca6af38a88a2b29531c262"
     },
     "image": null,
     "nextflow_version": null,
@@ -52,6 +54,6 @@
     "fit_exit": null,
     "fit_error": null,
     "fit_runtime": null,
-    "generated_at_utc": "2026-12-01T21:27:49.948821+00:00"
+    "generated_at_utc": "2026-12-01T21:32:32.138959+00:00"
   }
 }
