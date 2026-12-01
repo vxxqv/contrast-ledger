@@ -1,0 +1,119 @@
+"""Reproduce the fixture through direct Python and R runs in a fresh directory."""
+
+import argparse
+import csv
+from datetime import datetime, timezone
+import json
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+from time import monotonic
+
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def tables_in_reverse_order(source, target):
+    target.mkdir()
+    with (source / "counts.tsv").open(newline="", encoding="utf-8") as stream:
+        counts = list(csv.reader(stream, delimiter="\t"))
+    columns = [0, *range(len(counts[0]) - 1, 0, -1)]
+    with (target / "counts.tsv").open("x", newline="", encoding="utf-8") as stream:
+        writer = csv.writer(stream, delimiter="\t", lineterminator="\n")
+        writer.writerows([row[index] for index in columns] for row in (counts[0], *reversed(counts[1:])))
+    with (source / "samples.tsv").open(newline="", encoding="utf-8") as stream:
+        samples = list(csv.reader(stream, delimiter="\t"))
+    with (target / "samples.tsv").open("x", newline="", encoding="utf-8") as stream:
+        writer = csv.writer(stream, delimiter="\t", lineterminator="\n")
+        writer.writerows((samples[0], *reversed(samples[1:])))
+
+
+def signed_effects(path):
+    with path.open(newline="", encoding="utf-8") as stream:
+        rows = csv.DictReader(stream, delimiter="\t")
+        return {row["gene_id"]: float(row["log2FoldChange"]) for row in rows if row["log2FoldChange"] != "NA"}
+
+
+def verify(out, rscript):
+    out.mkdir(parents=True, exist_ok=False)
+    started = datetime.now(timezone.utc).isoformat()
+    checks = []
+    status = "failed"
+    fixture = out / "fixture"
+
+    def run(name, command, *, expect=0):
+        log = out / f"{name}.log"
+        start = monotonic()
+        with log.open("xb") as sink:
+            try:
+                completed = subprocess.run(
+                    [str(arg) for arg in command], cwd=ROOT, stdout=sink, stderr=subprocess.STDOUT,
+                    timeout=360, check=False,
+                )
+                exit_code = completed.returncode
+            except subprocess.TimeoutExpired:
+                exit_code = 124
+        checks.append({"check": name, "actual_exit": exit_code, "expected_exit": expect,
+                       "elapsed_seconds": round(monotonic() - start, 3), "log": log.name})
+        if exit_code != expect:
+            raise RuntimeError(f"{name} exited {exit_code}, expected {expect}. See {log}")
+
+    def local(name, folder, *, reference="control", target="treated", source=None, rejection=False):
+        counts = folder / ("missing_pair_counts.tsv" if rejection else "counts.tsv")
+        samples = folder / ("missing_pair_samples.tsv" if rejection else "samples.tsv")
+        command = [sys.executable, ROOT / "scripts/run_local.py", "--counts", counts,
+                   "--samples", samples, "--reference", reference, "--target", target,
+                   "--outdir", out / name, "--rscript", rscript]
+        if source:
+            command += ["--source", source]
+        if not rejection:
+            command += ["--comparison-audit", out / "broken/design/design_audit.json"]
+        run(name, command, expect=2 if rejection else 0)
+
+    try:
+        run("generate", [sys.executable, ROOT / "scripts/make_fixture.py", "--out", fixture])
+        local("broken", fixture, rejection=True)
+        if (out / "broken/fit.log").exists() or (out / "broken/fit").exists():
+            raise RuntimeError("the rejected design reached the R stage")
+        local("first", fixture, source=fixture / "source_receipt.json")
+        local("repeat", fixture, source=fixture / "source_receipt.json")
+        reordered = out / "reordered-input"
+        tables_in_reverse_order(fixture, reordered)
+        local("reordered", reordered)
+        compare = [sys.executable, ROOT / "scripts/compare_runs.py", out / "first"]
+        run("repeat-parity", [*compare, out / "repeat"])
+        run("reordered-parity", [*compare, out / "reordered"])
+        run("direct-baseline", [rscript, "--vanilla", ROOT / "tests/check_fit.R", fixture / "counts.tsv",
+                                fixture / "samples.tsv", out / "first/fit/de_results.tsv",
+                                "control", "treated", fixture / "truth.tsv"])
+        local("reverse", fixture, reference="treated", target="control", source=fixture / "source_receipt.json")
+        run("opposite-estimand", [*compare, out / "reverse"], expect=2)
+        normal = signed_effects(out / "first/fit/de_results.tsv")
+        reverse = signed_effects(out / "reverse/fit/de_results.tsv")
+        if any(normal[name] * reverse[name] >= 0 for name in (f"fixture-{i:03d}" for i in range(1, 49))):
+            raise RuntimeError("a planted effect did not change sign when the contrast was reversed")
+        status = "passed"
+    finally:
+        receipt = {"schema_version": 1, "execution": "native Python and R", "status": status,
+                   "started_at_utc": started, "checks": checks}
+        (out / "verification.json").write_text(json.dumps(receipt, indent=2) + "\n", encoding="utf-8")
+    print(f"Verified native clean, repeated, reversed-input and direct fits. Evidence: {out / 'verification.json'}")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--out", required=True, type=Path)
+    parser.add_argument("--rscript", default="Rscript")
+    args = parser.parse_args()
+    rscript = shutil.which(args.rscript)
+    if not rscript:
+        parser.error("Rscript is unavailable. Install R 4.6 and DESeq2 1.54.0 or supply --rscript.")
+    try:
+        verify(args.out.resolve(), rscript)
+    except (OSError, RuntimeError) as error:
+        parser.exit(1, f"native verification failed: {error}\n")
+
+
+if __name__ == "__main__":
+    main()
