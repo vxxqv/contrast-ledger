@@ -28,10 +28,16 @@ read_design <- function(design_dir) {
         stop("A passing design audit is required before fitting.", call. = FALSE)
     }
     paths <- setNames(file.path(design_dir, c("counts.tsv", "samples.tsv")), c("counts", "samples"))
-    before <- tools::md5sum(unname(paths))
+    recorded <- vapply(names(paths), function(name) audit$canonical_inputs[[name]]$sha256,
+                       character(1L), USE.NAMES = FALSE)
+    before <- unname(tools::sha256sum(unname(paths)))
+    if (anyNA(before) || !identical(before, recorded)) {
+        stop("A canonical input failed SHA-256 verification against the design audit.", call. = FALSE)
+    }
+    canonical_md5 <- tools::md5sum(unname(paths))
     counts <- read_tsv(paths[["counts"]])
     samples <- read_tsv(paths[["samples"]])
-    if (!identical(before, tools::md5sum(unname(paths)))) {
+    if (!identical(before, unname(tools::sha256sum(unname(paths))))) {
         stop("The canonical inputs changed while R was loading them.", call. = FALSE)
     }
     expected_columns <- c("sample_id", "subject_id", "condition")
@@ -71,7 +77,8 @@ read_design <- function(design_dir) {
     list(counts = counts_matrix, samples = samples, labels = labels,
          observed_labels = observed_labels,
          subject_levels = as.list(setNames(subject_levels, subject_names)),
-         canonical_md5 = as.list(setNames(unname(before), names(paths))))
+         canonical_md5 = as.list(setNames(unname(canonical_md5), names(paths))),
+         canonical_sha256 = as.list(setNames(before, names(paths))))
 }
 
 paired_pca <- function(dds, samples) {
@@ -177,6 +184,7 @@ main <- function(args) {
         status = "fitted",
         contrast = contrast,
         canonical_md5 = design$canonical_md5,
+        canonical_sha256 = design$canonical_sha256,
         model = list(formula = "~ subject_id + condition", rank = rank,
                      matrix_columns = ncol(model_matrix), residual_df = residual_df,
                      coefficients = resultsNames(dds), engine_contrast = engine_contrast,
