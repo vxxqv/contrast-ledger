@@ -48,17 +48,22 @@ read_design <- function(design_dir) {
                             dimnames = list(counts$gene_id, samples$sample_id))
     if (any(colSums(counts_matrix) == 0)) stop("A sample has an empty library.", call. = FALSE)
     labels <- c(audit$contrast$reference, audit$contrast$target)
-    if (length(labels) != 2L || anyNA(labels) || anyDuplicated(make.names(labels))) {
-        stop("The requested contrast labels do not resolve to distinct R coefficient names.", call. = FALSE)
+    if (length(labels) != 2L || !is_usable_id(labels)) {
+        stop("Two distinct condition labels are required.", call. = FALSE)
     }
-    samples$condition <- factor(samples$condition, levels = labels)
-    samples$subject_id <- factor(samples$subject_id, levels = unique(samples$subject_id))
+    observed_labels <- samples
+    subject_levels <- unique(samples$subject_id)
+    subject_names <- sprintf("subject_%04d", seq_along(subject_levels))
+    samples$subject_id <- factor(samples$subject_id, levels = subject_levels, labels = subject_names)
+    samples$condition <- factor(samples$condition, levels = labels, labels = c("reference", "target"))
     if (anyNA(samples$condition) || nlevels(samples$subject_id) < 2L ||
         !all(table(samples$subject_id, samples$condition) == 1L)) {
         stop("The R sample table must still contain exactly one sample per subject and condition.", call. = FALSE)
     }
     rownames(samples) <- samples$sample_id
     list(counts = counts_matrix, samples = samples, labels = labels,
+         observed_labels = observed_labels,
+         subject_levels = as.list(setNames(subject_levels, subject_names)),
          canonical_md5 = as.list(setNames(unname(before), names(paths))))
 }
 
@@ -142,8 +147,9 @@ main <- function(args) {
     dds <- DESeq(dds, test = "Wald", fitType = "parametric", sfType = "ratio",
                  minReplicatesForReplace = Inf, parallel = FALSE, quiet = TRUE)
     contrast <- c("condition", design$labels[[2L]], design$labels[[1L]])
+    engine_contrast <- c("condition", "target", "reference")
     cooks <- qf(0.99, rank, residual_df)
-    result <- results(dds, contrast = contrast, alpha = alpha, cooksCutoff = cooks,
+    result <- results(dds, contrast = engine_contrast, alpha = alpha, cooksCutoff = cooks,
                       independentFiltering = TRUE, pAdjustMethod = "BH", lfcThreshold = 0)
     genes <- as.data.frame(result)[order(rownames(result), method = "radix"), , drop = FALSE]
     genes <- data.frame(gene_id = rownames(genes), genes, check.names = FALSE)
@@ -152,13 +158,13 @@ main <- function(args) {
     }
     qc <- data.frame(
         sample_id = design$samples$sample_id,
-        subject_id = as.character(design$samples$subject_id),
-        condition = as.character(design$samples$condition),
+        subject_id = design$observed_labels$subject_id,
+        condition = design$observed_labels$condition,
         raw_library_size = unname(colSums(design$counts)),
         retained_library_size = unname(colSums(counts(dds))),
         size_factor = unname(sizeFactors(dds))
     )
-    pca <- paired_pca(dds, design$samples)
+    pca <- paired_pca(dds, design$observed_labels)
     summary <- list(
         schema_version = 1L,
         status = "fitted",
@@ -166,7 +172,9 @@ main <- function(args) {
         canonical_md5 = design$canonical_md5,
         model = list(formula = "~ subject_id + condition", rank = rank,
                      matrix_columns = ncol(model_matrix), residual_df = residual_df,
-                     coefficients = resultsNames(dds)),
+                     coefficients = resultsNames(dds), engine_contrast = engine_contrast,
+                     condition_levels = as.list(setNames(design$labels, c("reference", "target"))),
+                     subject_levels = design$subject_levels),
         settings = list(
             count_filter = list(min_count = min_count, min_samples = min_samples),
             test = "Wald", normalization = "median of ratios",
