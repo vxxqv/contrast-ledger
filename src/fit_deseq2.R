@@ -2,13 +2,20 @@
 
 read_tsv <- function(path) {
     read.delim(path, check.names = FALSE, quote = "", comment.char = "", colClasses = "character",
-               na.strings = character(), fileEncoding = "UTF-8", fill = FALSE)
+               na.strings = character(), encoding = "UTF-8", fill = FALSE)
 }
 
 write_tsv <- function(table, path) {
+    fields <- lapply(table, function(column) {
+        values <- if (is.numeric(column)) sprintf("%.17g", column) else as.character(column)
+        values[is.na(column)] <- "NA"
+        enc2utf8(values)
+    })
+    header <- paste(names(table), collapse = "\t")
+    lines <- do.call(paste, c(unname(fields), list(sep = "\t")))
     stream <- file(path, "wb")
     on.exit(close(stream))
-    write.table(table, stream, row.names = FALSE, sep = "\t", quote = FALSE, na = "NA")
+    writeLines(c(header, lines), stream, useBytes = TRUE)
 }
 
 is_usable_id <- function(values) {
