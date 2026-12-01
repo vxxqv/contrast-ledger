@@ -7,6 +7,7 @@ process VALIDATE {
     path source_receipt, stageAs: 'source-receipt.json', arity: '0..1'
     path validator, stageAs: 'tools/validate.py'
     path airway_lock, stageAs: 'data/airway/source.json'
+    path parathyroid_lock, stageAs: 'data/parathyroid/source.json'
     val reference
     val target
 
