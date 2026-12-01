@@ -18,21 +18,21 @@ ROOT = Path(__file__).resolve().parents[1]
 def tables_in_reverse_order(source, target):
     target.mkdir()
     with (source / "counts.tsv").open(newline="", encoding="utf-8") as stream:
-        counts = list(csv.reader(stream, delimiter="\t"))
+        counts = list(csv.reader(stream, delimiter="\t", quoting=csv.QUOTE_NONE))
     columns = [0, *range(len(counts[0]) - 1, 0, -1)]
     with (target / "counts.tsv").open("x", newline="", encoding="utf-8") as stream:
-        writer = csv.writer(stream, delimiter="\t", lineterminator="\n")
+        writer = csv.writer(stream, delimiter="\t", lineterminator="\n", quoting=csv.QUOTE_NONE, quotechar=None)
         writer.writerows([row[index] for index in columns] for row in (counts[0], *reversed(counts[1:])))
     with (source / "samples.tsv").open(newline="", encoding="utf-8") as stream:
-        samples = list(csv.reader(stream, delimiter="\t"))
+        samples = list(csv.reader(stream, delimiter="\t", quoting=csv.QUOTE_NONE))
     with (target / "samples.tsv").open("x", newline="", encoding="utf-8") as stream:
-        writer = csv.writer(stream, delimiter="\t", lineterminator="\n")
+        writer = csv.writer(stream, delimiter="\t", lineterminator="\n", quoting=csv.QUOTE_NONE, quotechar=None)
         writer.writerows((samples[0], *reversed(samples[1:])))
 
 
 def signed_effects(path):
     with path.open(newline="", encoding="utf-8") as stream:
-        rows = csv.DictReader(stream, delimiter="\t")
+        rows = csv.DictReader(stream, delimiter="\t", quoting=csv.QUOTE_NONE)
         return {row["gene_id"]: float(row["log2FoldChange"]) for row in rows if row["log2FoldChange"] != "NA"}
 
 
@@ -97,8 +97,8 @@ def verify(out, rscript):
 
         label_case = out / "label-roundtrip-input"
         label_case.mkdir()
-        old_sample, new_sample = "pair-03-control", "échantillon-β"
-        old_gene, new_gene = "fixture-001", "gène-α"
+        old_sample, new_sample = "pair-03-control", '"échantillon-β"'
+        old_gene, new_gene = "fixture-001", '"gène-α"'
         counts_text = (fixture / "counts.tsv").read_text(encoding="utf-8")
         (label_case / "counts.tsv").write_text(
             counts_text.replace(old_sample, new_sample).replace(old_gene, new_gene),
