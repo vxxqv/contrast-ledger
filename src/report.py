@@ -21,7 +21,8 @@ VERSION = "0.1.0"
 RESULT_FILES = ("de_results.tsv", "pca_scores.tsv", "sample_qc.tsv", "fit_summary.json", "session_info.txt")
 WORKFLOW_FILES = ("main.nf", "nextflow.config", "modules/validate.nf", "modules/fit.nf", "modules/report.nf",
                   "containers/Dockerfile", "src/validate.py", "src/fit_deseq2.R", "src/report.py",
-                  "scripts/run_local.py", "data/airway/source.json", "scripts/export_airway.R")
+                  "scripts/run_local.py", "data/airway/source.json", "scripts/export_airway.R",
+                  "scripts/export_parathyroid.R")
 
 STYLE = """
 :root{color-scheme:light;--page:#f3f5ef;--surface:#fff;--ink:#182b2a;--muted:#48605b;
@@ -305,6 +306,7 @@ def render_html(audit, companion, manifest, fit, fit_dir, downloads):
     source = audit["source"] or {}
     kind = source.get("kind", "provided")
     badges = {"fixture": "Synthetic paired-count fixture", "airway": "Public airway RNA-seq · GSE52778",
+              "parathyroid": "Public parathyroid RNA-seq · GSE37211",
               "nfcore_differentialabundance": "nf-core/differentialabundance 2.0.0 · original counts",
               "provided": "Paired-count input"}
     brief = {
@@ -315,9 +317,12 @@ def render_html(audit, companion, manifest, fit, fit_dir, downloads):
     }[manifest["status"]]
     insight = ("Counts and effects here are simulated." if kind == "fixture" else
                "The experimental unit is the airway smooth-muscle cell line."
-               if kind == "airway" else "The receipt records the input and execution scope.")
+               if kind == "airway" else "Each patient contributes one control and one DPN-treated culture at 48 hours."
+               if kind == "parathyroid" else "The receipt records the input and execution scope.")
     source_link = (' <a href="https://bioconductor.org/packages/3.24/data/experiment/html/airway.html">'
                    'Bioconductor airway source</a>.' if kind == "airway" else "")
+    if kind == "parathyroid":
+        source_link = ' <a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE37211">GEO study GSE37211</a>.'
     cards = pair_card(audit, "Submitted design", "submitted-pair")
     if companion is not None:
         cards += pair_card(companion, "Controlled missing-pair example", "rejected-pair")
