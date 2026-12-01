@@ -84,6 +84,33 @@ paired_pca <- function(dds, samples) {
     list(scores = scores, features = length(genes), variance_percent = variance_percent)
 }
 
+write_pca_plot <- function(pca, path, labels) {
+    coordinates <- pca$scores
+    if (!all(is.finite(coordinates$PC1)) || !all(is.finite(coordinates$PC2)) ||
+        !all(is.finite(pca$variance_percent)) || !capabilities("png")) return(NULL)
+    grDevices::png(path, width = 950L, height = 560L, res = 130, bg = "white")
+    on.exit(grDevices::dev.off())
+    par(mar = c(4.2, 4.6, 1.6, 0.9), family = "sans", col.axis = "#35514B",
+        col.lab = "#203C36", col = "#203C36", bty = "l")
+    plot(coordinates$PC1, coordinates$PC2, type = "n", axes = FALSE,
+         xlab = sprintf("PC1 (%.1f%%)", pca$variance_percent[[1L]]),
+         ylab = sprintf("PC2 (%.1f%%)", pca$variance_percent[[2L]]))
+    abline(v = axTicks(1), h = axTicks(2), col = "#E2EBE4", lwd = 0.8)
+    axis(1, col = "#A4B6AF", col.ticks = "#A4B6AF")
+    axis(2, col = "#A4B6AF", col.ticks = "#A4B6AF", las = 1)
+    for (subject in unique(coordinates$subject_id)) {
+        pair <- coordinates[coordinates$subject_id == subject, , drop = FALSE]
+        segments(pair$PC1[[1L]], pair$PC2[[1L]], pair$PC1[[2L]], pair$PC2[[2L]],
+                 col = "#9AB4A8", lwd = 1.6)
+    }
+    for (level in seq_along(labels)) {
+        match <- coordinates$condition == labels[[level]]
+        points(coordinates$PC1[match], coordinates$PC2[match], pch = 21, cex = 1.25,
+               lwd = 1.6, col = "#12654F", bg = c("white", "#12654F")[[level]])
+    }
+    basename(path)
+}
+
 main <- function(args) {
     if (length(args) != 2L) {
         stop("Usage: Rscript --vanilla src/fit_deseq2.R DESIGN_DIR OUT_DIR", call. = FALSE)
@@ -161,6 +188,15 @@ main <- function(args) {
                        elapsed_seconds = unname((proc.time() - start)[["elapsed"]]))
     )
     if (!dir.create(out, recursive = TRUE)) stop("Cannot create output directory: ", out, call. = FALSE)
+    plot_path <- file.path(out, "pca_scores.png")
+    summary$pca["image"] <- list(tryCatch(
+        write_pca_plot(pca, plot_path, design$labels),
+        error = function(problem) {
+            unlink(plot_path)
+            warning("PCA plot unavailable: ", conditionMessage(problem), call. = FALSE)
+            NULL
+        }
+    ))
     write_tsv(genes, file.path(out, "de_results.tsv"))
     write_tsv(qc, file.path(out, "sample_qc.tsv"))
     write_tsv(pca$scores, file.path(out, "pca_scores.tsv"))
