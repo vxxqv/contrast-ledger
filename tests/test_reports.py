@@ -1,3 +1,5 @@
+from base64 import b64decode
+from html.parser import HTMLParser
 import json
 from pathlib import Path
 import subprocess
@@ -8,6 +10,20 @@ import unittest
 from test_validate import COUNTS, ROOT, SAMPLES
 from report import read_rows, write_report
 from validate import validate
+
+
+class ReportDownloads(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.files = {}
+
+    def handle_starttag(self, tag, attrs):
+        values = dict(attrs)
+        if tag == "a" and "download" in values:
+            prefix, encoded = values["href"].split(",", 1)
+            if prefix != "data:application/json;base64":
+                raise AssertionError("receipt download must be a standalone JSON file")
+            self.files[values["download"]] = b64decode(encoded, validate=True)
 
 
 class ReportTests(unittest.TestCase):
@@ -48,6 +64,22 @@ class ReportTests(unittest.TestCase):
         results = self.root / "result.tsv"
         results.write_text('gene_id\tvalue\n"quoted"\t1\nquoted\t2\n', encoding="utf-8")
         self.assertEqual([row["gene_id"] for row in read_rows(results)], ['"quoted"', "quoted"])
+
+    def test_report_downloads_match_the_exact_saved_receipts(self):
+        good = self.root / "accepted"
+        bad = self.root / "rejected"
+        validate(self.counts, self.samples, "control", "treated", good)
+        self.samples.write_text(SAMPLES.replace("a1\t", "mismatch\t"), encoding="utf-8")
+        validate(self.counts, self.samples, "control", "treated", bad)
+        output = self.root / "report"
+        write_report(good / "design_audit.json", output, comparison_audit=bad / "design_audit.json")
+        downloads = ReportDownloads()
+        downloads.feed((output / "report.html").read_text(encoding="utf-8"))
+        self.assertEqual(downloads.files, {
+            "run_manifest.json": (output / "run_manifest.json").read_bytes(),
+            "design_audit.json": (good / "design_audit.json").read_bytes(),
+            "rejected_design_audit.json": (bad / "design_audit.json").read_bytes(),
+        })
 
     def test_invalid_design_writes_a_report_without_starting_a_fit(self):
         self.samples.write_text(SAMPLES.replace("b1\t", "missing-in-counts\t"), encoding="utf-8")
