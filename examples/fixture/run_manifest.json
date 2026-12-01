@@ -131,7 +131,7 @@
     "fit_summary.json": {
       "filename": "fit_summary.json",
       "bytes": 2071,
-      "sha256": "6505fdf0f0ba90046966d71dec7ad60468e55f59d45579c30e333be1e3b0444c"
+      "sha256": "bdbc33d786fecab3d8d4af237d4854388f375ef103daf2ca966a880e22ee4235"
     },
     "session_info.txt": {
       "filename": "session_info.txt",
@@ -146,21 +146,22 @@
   },
   "execution": {
     "runner": "native",
-    "workflow_revision": "c071add6663e94b10ccc2c184c69584381a6da64",
-    "workflow_source_sha256": "1f252ca36f72de19970af6747d9af041d09c29d97903860f859acd5cbd27e45e",
+    "workflow_revision": "02197333bbc00e2a9f0d38c4cf75e19b12af2d0c",
+    "workflow_source_sha256": "92c514ee06224aeb4caca0d5e1c05f36d2016f8ee3ec6cc1f729dc2b5ddd07e7",
     "workflow_files": {
-      "main.nf": "df6d0bff814693699eba2011844d7fb0a45181e2c75310bc27d535bdd00a84af",
+      "main.nf": "c07bcaea4d859af9acf2e0ec0d4a202735958e66180711e701c0b4dd6d96bf5f",
       "nextflow.config": "c9d1aa2dfa9e01ea24228256c6833fce60c6263c912135c84ccd199599baa6b1",
-      "validate.nf": "60531696a577cd0f946ccfe225e2ac568fc5b8541fa2e505dc2fd7ed1f1194f9",
+      "validate.nf": "875478e9ecd1c1549add13f41af6c017bcef907aad5f81995c56a100eafc000f",
       "fit.nf": "c245a7356d67cb2b2c662521d4fd9d553049c48fbed754025990b3e0285c05f7",
       "report.nf": "d97618bc4403db9a14e63493e580b4fb11cc67f6e783810d8782672313723770",
       "Dockerfile": "f04cc0ff9aa4d248da041fe590bb4507ae27ac7113f6f8827dbf35760037c056",
-      "validate.py": "b66aa46fc998121ae5f08812ef30f78446d09251ffaeaab745b5515b9148a470",
-      "fit_deseq2.R": "a32e92437eb74c5a863bf1bf49f58c2945c11bd47f6e82e0fa22a939a5b2f567",
-      "report.py": "57df87720f0761785d24712c1749a08b9eb757fcb919aa0d0941ff0192b9ef4b",
+      "validate.py": "940a769e4cd8d0b1d9b5ef104c5465e4cb9913de2c8b6721e773c35a3901f157",
+      "fit_deseq2.R": "f08af476703d54594c81082158dab10758ac4201890c22ebc3c87692dabd5225",
+      "report.py": "24b2eac5abbf7a9be243b5768cdc2fc8cffa22ac1a2e923b873bd947602c436c",
       "run_local.py": "a53ac044c57493037c3a866745ab452c71ff8b8167db8e379c1190cd7f8eb200",
       "source.json": "45830f9f14e725c16944de3bde356ae2b5e9565d0664fe4b72c290b2d73b4088",
-      "export_airway.R": "7fab2e4dab89854c63ede643e537cac9d1cd9d10b0ca6af38a88a2b29531c262"
+      "export_airway.R": "7fab2e4dab89854c63ede643e537cac9d1cd9d10b0ca6af38a88a2b29531c262",
+      "export_parathyroid.R": "1022772c9df5cbf55d571c0d77ccd0438816ba42961afac00c7a54d85d7f7417"
     },
     "image": null,
     "nextflow_version": null,
@@ -173,8 +174,8 @@
       "platform": "x86_64-w64-mingw32",
       "deseq2": "1.54.0",
       "bioconductor": "3.24.0",
-      "elapsed_seconds": 11.94
+      "elapsed_seconds": 10.72
     },
-    "generated_at_utc": "2026-12-01T21:32:45.370851+00:00"
+    "generated_at_utc": "2026-12-01T23:13:44.523973+00:00"
   }
 }
