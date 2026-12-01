@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Contrast Ledger — Synthetic paired-count fixture</title><style>
+:root{color-scheme:light;--page:#f3f5ef;--surface:#fff;--ink:#182b2a;--muted:#48605b;
+--line:#d7e2da;--teal:#0b6f53;--mint:#dbeee1;--red:#a13923;--blush:#fff0e9;--night:#112f2f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.55 "Segoe UI",system-ui,sans-serif}
+a{color:var(--teal);text-underline-offset:.18em}
+a:focus-visible,summary:focus-visible{outline:3px solid #168264;outline-offset:4px}
+.wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+header{background:var(--night);color:#fffdf4;padding:48px 0 35px}
+header p{max-width:720px;margin:10px 0;color:#d0e4dc}
+.kicker{font-size:.86rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:#bce9d6}
+h1{font-weight:760;letter-spacing:-.048em;font-size:clamp(2.5rem,7vw,4.55rem);line-height:1.05;margin:8px 0}
+nav{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:22px}
+nav a{color:#c9fae2;font-weight:650}
+.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;padding:1px;background:var(--line);
+border-radius:14px;overflow:hidden;margin:25px 0 34px}
+.metrics>div{background:var(--surface);padding:15px 18px}
+.metrics dt{font-size:.86rem;color:var(--muted);font-weight:660}
+.metrics dd{margin:2px 0 0;font-weight:740;font-size:clamp(1.25rem,3.5vw,2rem);overflow-wrap:anywhere}
+section{margin:33px 0}
+h2{font-size:clamp(1.45rem,3vw,2.2rem);letter-spacing:-.025em;margin:0 0 8px;line-height:1.25}
+h3{font-size:1.1rem;margin:0 0 4px}
+p{margin:.5em 0 1em}
+.lede{max-width:76ch;color:var(--muted)}
+.grids{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%, 460px),1fr));gap:16px}
+.card{padding:18px;background:var(--surface);border:1px solid var(--line);border-radius:14px;min-width:0}
+.stamp{display:inline-block;border-radius:4px;padding:2px 7px;font-size:.8rem;font-weight:720;background:var(--mint);color:var(--teal)}
+.bad{background:var(--blush);color:var(--red)}
+.tabular{max-width:100%;overflow-x:auto}
+.tabular:focus-visible{outline:3px solid #168264;outline-offset:2px}
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+caption{text-align:left;padding:.3em 0 .6em;color:var(--muted);font-size:.9rem}
+th,td{padding:8px 8px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}
+thead th{background:#ecf2ec;color:var(--ink);font-weight:700}
+.num{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.failure{background:#fff5f0}
+.pair-table th:first-child,.pair-table td:last-child,.pair-table th:last-child{white-space:nowrap;overflow-wrap:normal}
+.pair-table th:first-child{width:15%}
+.pca{margin:0 0 17px;max-width:800px}
+.pca img{display:block;width:100%;height:auto}
+.pca figcaption{font-size:.9rem;color:var(--muted);margin-top:.35rem}
+code{font: .88em Consolas,"Courier New",monospace;overflow-wrap:anywhere}
+.note{font-size:.91rem;color:var(--muted)}
+details{margin:12px 0}summary{cursor:pointer;font-weight:650}
+pre{margin:12px 0;max-height:29rem;white-space:pre-wrap;overflow-wrap:anywhere;overflow:auto;background:#f0f4ef;padding:14px}
+ul{padding-left:20px}
+footer{border-top:1px solid var(--line);padding:21px 0 35px;margin-top:35px;color:var(--muted);font-size:.88rem}
+@media(max-width:540px){.wrap{width:calc(100% - 24px)}header{padding:32px 0 22px}
+.card{padding:12px}.metrics>div{padding:9px}.metrics dt{font-size:.75rem}.metrics dd{font-size:1.22rem}
+th,td{padding:7px 5px}.grids{gap:10px}}
+@media print{body{background:white}header{background:white;color:var(--ink);padding:12px 0}
+header p,header a,.kicker{color:var(--ink)}.wrap{width:100%}.card{break-inside:avoid}nav{display:none}}
+</style></head><body><header><div class="wrap"><p class="kicker">Synthetic paired-count fixture</p><h1>Contrast Ledger</h1><p>The design passed and the paired contrast was fitted. Counts and effects here are simulated.</p><nav aria-label="Report sections"><a href="#design">Design</a><a href="#fit">DESeq2 fit</a><a href="#qc">Sample QC</a><a href="#receipt">Run receipt</a></nav></div></header><main class="wrap"><dl class="metrics"><div><dt>Complete pairs</dt><dd>4</dd></div><div><dt>Count-table samples</dt><dd>8</dd></div><div><dt>Direction</dt><dd>treated − control</dd></div></dl><section id="design"><h2>Pairing grid</h2><p class="lede">Each subject needs one sample in each condition. The validator aligns the matrix by sample ID.</p><div class="grids"><article class="card"><h3>Submitted design</h3><span class="stamp">Accepted</span><div class="tabular"><table class="pair-table"><caption>4 complete pairs</caption><thead><tr><th scope="col">Subject</th><th scope="col">control</th><th scope="col">treated</th><th scope="col">Pair</th></tr></thead><tbody><tr id="submitted-pair-1"><th scope="row">pair-01</th><td><code>pair-01-control</code></td><td><code>pair-01-treated</code></td><td>complete</td></tr><tr id="submitted-pair-2"><th scope="row">pair-02</th><td><code>pair-02-control</code></td><td><code>pair-02-treated</code></td><td>complete</td></tr><tr id="submitted-pair-3"><th scope="row">pair-03</th><td><code>pair-03-control</code></td><td><code>pair-03-treated</code></td><td>complete</td></tr><tr id="submitted-pair-4"><th scope="row">pair-04</th><td><code>pair-04-control</code></td><td><code>pair-04-treated</code></td><td>complete</td></tr></tbody></table></div></article><article class="card"><h3>Controlled missing-pair example</h3><span class="stamp bad">Rejected</span><div class="tabular"><table class="pair-table"><caption>3 complete pairs</caption><thead><tr><th scope="col">Subject</th><th scope="col">control</th><th scope="col">treated</th><th scope="col">Pair</th></tr></thead><tbody><tr id="rejected-pair-1"><th scope="row">pair-01</th><td><code>pair-01-control</code></td><td><code>pair-01-treated</code></td><td>complete</td></tr><tr id="rejected-pair-2"><th scope="row">pair-02</th><td><code>pair-02-control</code></td><td><code>pair-02-treated</code></td><td>complete</td></tr><tr id="rejected-pair-3"><th scope="row">pair-03</th><td><code>pair-03-control</code></td><td><code>pair-03-treated</code></td><td>complete</td></tr><tr id="rejected-pair-4" class="failure"><th scope="row">pair-04</th><td><code>pair-04-control</code></td><td>Missing</td><td>incomplete</td></tr></tbody></table></div><ul><li><code>INCOMPLETE_PAIR</code> Subject pair-04 has no treated sample. <a href="#rejected-pair-4">View pair</a></li></ul></article></div></section><section id="fit"><h2>Paired DESeq2 fit</h2><p class="lede">Model <code>~ subject_id + condition</code> · matrix rank 5/5 · 3 residual degrees of freedom.</p><div class="card"><p>216 of 240 genes had at least 10 counts in at least 2 samples. 50 had BH-adjusted p ≤ 0.05. 0 retained genes have an adjusted p-value recorded as NA.</p><div class="tabular" role="region" aria-label="Ranked gene effects" tabindex="0"><table><caption>First 12 genes by adjusted p-value, p-value and absolute effect</caption><thead><tr><th scope="col">Gene ID</th><th class="num" scope="col">log₂ fold change</th><th class="num" scope="col">Base mean</th><th class="num" scope="col">Adjusted p</th></tr></thead><tbody><tr><th scope="row"><code>fixture-007</code></th><td class="num">+2.809</td><td class="num">306.5</td><td class="num">4.94e-38</td></tr><tr><th scope="row"><code>fixture-024</code></th><td class="num">+2.290</td><td class="num">605.4</td><td class="num">6.56e-32</td></tr><tr><th scope="row"><code>fixture-002</code></th><td class="num">+2.486</td><td class="num">224.4</td><td class="num">9.53e-32</td></tr><tr><th scope="row"><code>fixture-003</code></th><td class="num">+2.173</td><td class="num">481.5</td><td class="num">1.09e-31</td></tr><tr><th scope="row"><code>fixture-019</code></th><td class="num">+2.263</td><td class="num">448.8</td><td class="num">1.09e-31</td></tr><tr><th scope="row"><code>fixture-006</code></th><td class="num">+2.398</td><td class="num">687.6</td><td class="num">4.94e-29</td></tr><tr><th scope="row"><code>fixture-001</code></th><td class="num">+2.723</td><td class="num">312.7</td><td class="num">3e-27</td></tr><tr><th scope="row"><code>fixture-043</code></th><td class="num">-2.813</td><td class="num">132.7</td><td class="num">1.03e-26</td></tr><tr><th scope="row"><code>fixture-005</code></th><td class="num">+2.187</td><td class="num">499.2</td><td class="num">1.42e-26</td></tr><tr><th scope="row"><code>fixture-009</code></th><td class="num">+1.937</td><td class="num">642.4</td><td class="num">5.69e-25</td></tr><tr><th scope="row"><code>fixture-011</code></th><td class="num">+1.993</td><td class="num">384.2</td><td class="num">6.7e-25</td></tr><tr><th scope="row"><code>fixture-022</code></th><td class="num">+2.532</td><td class="num">163.2</td><td class="num">1.29e-24</td></tr></tbody></table></div></div></section><section id="qc"><h2>Sample QC</h2><div class="card"><figure class="pca"><img width="950" height="560" alt="PC1 and PC2 sample scores. A line connects the reference and target samples for each subject." src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAA7YAAAIwCAMAAACFugfbAAAAFVBMVEUSZU8gPDY1UUuatKiktq/i6+T///9tUTutAAAACXBIWXMAABP+AAAT/gEHlDmEAAAXa0lEQVR4nO2d7WLa1hYFbZrk/R/53iS2w9eS2HAknT2e+VE7qQOeLk1xQMDbLxFpxtvR34CIVDFbkXaYrUg7zFakHWYr0g6zFWmH2Yq0w2xF2mG2Iu0wW5F2mK1IO8xWpB1mK9IOsxVph9mKtMNsRdphtiLtMFuRdpitSDvMVqQdZivSDrMVaYfZirTDbEXaYbYi7TBbkXaYrUg7zFakHWYr0g6zFWmH2Yq0w2xF2mG2Iu0wW5F2mK1IO8xWpB1mK9IOsxVph9mKtMNsy/w8+hvYFrgew89syyB2z8D1GH5mWwaxewaux/Az2zKI3TNwPYaf2ZZB7J6B6zH8zLYMYvcMXI/hZ7ZlELtn4HoMP7Mtg9g9A9dj+JltGcTuGbgeww+S7dtvdrouxO4ZuB7DD5Ht2xd7XBti9wxcj+FntmUQu2fgegw/sy2D2D0D12P4EbJ9e9u1W8TuGbgew89syyB2z8D1GH60bP97lfWrQ+yegesx/Mx2C47+L/IKiMN6AYQfIduRd0kdHfw5A/7LPAHisF4A4We2ZdZ3P7r3czbQ6w3Cz2zL7LX70cGfs5PyHkyV7bMHLSJbT26MHN37BUf/x/jDRPM9f3MDyXZPJtp9C+7pHd37OVv4HcRnr2a7AxPtvgXb6R0d/DmbSVb4zNVsd8Bsj+To3s95UeVfreVuzbbM5Mf1q8D1/vodHfwfzHZP4Mc1XG+gn9l2An5cw/Um8jPbPZln902A683k511SOzLR7lsA15vJzweAdmSi3bcArjeTn6db7MhEu28BXG8uv29+cuOeTLX7eOB6DD+zLYPYPQPXY/iZbRnE7hm4HsPPbMsgds/A9Rh+ZlsGsXsGrsfwM9syiN0zcD2Gn9mWQeyegesx/My2DGL3DFyP4Tc+29Mfhl/sPCB2z8D1GH7Dsz2d6N0ids/A9Q73G/KyZ6Oz/QiW3O3Ru28MXO9gv0EvMjo+28uPQODHNVzv+Gw/Pr52MSO+lzuYbVfgeodne/nx2YsZ8K3cw2y7Atc71u+FF7S4vJzXv5W7mG1X4Hpmu8BNtT/O+SnSmhGv+vbYNe2Z7fJt7Y9NrnM34DdHcL0vv1dfd/HlbF+R2CTblZ+QzXZm+ugdEt4Hz37PE98ltfb3WrOdmV31Opb3EvM+ALR6b5TZzkxRr114Rz8ANOXpFo/ch2y2U3FkeAfc5B0935QnNz7yyM9Ctnu+T+2zHL37Hb5XeK8x4Xx1NjgnefW5BDHbfd8V/lk22X2e8BCH9QIIP7Mtk3afp7xN9Cgg/I4IZNpsIeG9BuKwXgDhN1O2b2+vd2t5r4I4rBdA+M2a7cThIXbPwPUYfrhst//2Ebtn4HoMv1mz3fUbqoHYPQPXY/jNlO3hd0k9BmL3DFyP4We2ZRC7Z+B6DD+zLYPYPQPXY/hNla0nN04AXI/hN1m2HUDsnoHrMfzMtgxi9wxcj+FntmUQu2fgegw/sy2D2D0D12P4mW0ZxO4ZuB7Dz2zLIHbPwPUYfmZbBrF7Bq7H8DPbMojdM3A9hp/ZlkHsnoHrMfzMtgxi9wxcj+FntmUQu2fgegw/sy2D2D0D12P4mW0ZxO4ZuB7Dz2zLIHbPwPUYfmZbBrF7Bq7H8DPbMojdM3A9hp/ZlkHsnoHrMfzMtgxi9wxcj+FntmUQu2fgegw/sy2D2D0D12P4mW0ZxO4ZuB7Dz2zLIHbPwPUYfmZbBrF7Bq7H8DPbMojdM3A9hp/ZlkHsnoHrMfzMtgxi9wxcj+FntmUQu2fgegw/sy2D2D0D12P4mW0ZxO4ZuB7Dz2zLIHbPwPUYfmZbBrF7Bq7H8DPbMojdM3A9hp/ZlkHsnoHrMfzMtgxi9wxcj+FntmUQu2fgegw/sy2D2D0D12P4mW0ZxO4ZuB7Dz2zLIHbPwPUYfmZbBrF7Bq7H8DPbMojdM3A9hp/ZlkHsnoHrMfzMtgxi9wxcj+FntmUQu2fgerv6vf1mkwve4kJXMNuZgevt6Pf2xfiLHn6J65jtzMD19s324+P4ix5+ieuY7czA9XbN9vLjyIsefonrmO3MwPX28/tX6/huzbYM/LiG65nts5jtzMD1Rvv9FzHbqYAf13C9ql/Ocg2znQr4cQ3Xu/Z7PssP8jV5l9RMwI9rlt7LVS5kuYYPAM0E67i+oZfekVmu4ekWM9HruC4zl974Kj258UnMdmb21dv/xhIxn9mWQeyeGau3f5ZrIOYz2zKI3TM1vfmyXAMxn9mWQeyeudTrl+UaiPnMtgxi9w9ernK+LNdAzGe2ZTrt/g2zXKPTfBGzLTPT7htUOZPeFiD8zLbMnrsfcGOJOKwXQPiZbZmRux+Q5RqIw3oBhF/jbDc7BWWFyu4TZrkG4rBeAOHXNtsNT/hc4Xz3hlmugTisF0D4me0SL1c5YZZrIA7rBRB+3zvb75jlGojDegGEX9ds394e6XaTKhG7Z+B6DD9CtjvfWCJ2z8D1GH7wbAdc0w2I3TNwPYYfIdsBF1cBsXsGrsfw65rtJA8AAYHrMfzMtgxi9wxcj+G3wUF/+j+LX2C2MwPXY/iNP+hPf1n4im90cmND4HoMv+HH/d9g98j2KBC7Z+B6DD+zLYPYPQPXY/iNzvaz16VuzXZm4HoMP7Mtg9g9A9dj+JltGcTuGbgew2+vbH+c81NEHuLYbC8SHnydO4P433UGrsfwM9syiN0zcD2Gn9mWQeyegesx/My2DGL3DFyP4efpFmUQu2fgegw/sy2D2D0D12P4bfVUgqWvMNuZgesx/Bayff+gepH7PHHvOBC7Z+B6DL+Y7fsZg6/TbGcGrsfwC9mexzo8XLOdGbgew+9+ttedju3WbGcGrsfwu5vtnUhHdmu2MwPXY/i1fQm440DsnoHrMfzMtgxi9wxcj+G3nO0W9yOb7dzA9Rh+i9lu8/iP2U4NXI/ht5TtR7A+bnsJYvcMXI/ht3RP8vvlL4dhtjMD12P43c/27w2st7Z3Qeyegesx/NLpFh/d+nfbWxC7Z+B6DL/0d9u/tXpP8h0Qu2fgegy/xacSbHSdZjszcD2G3/IT97a5TrOdGbgew2/tcdstrtNsZwaux/BbP0tq/HWa7czA9Rh+C8+3/bwzefh1mu3MwPUYfvEBoK8bWl/d4grE7hm4HsMvnG5x58M4zHZm4HoMv8WnyXtP8j0Qu2fgegy/B25th2O2MwPXY/it/912PGY7M3A9ht/aPclbYLYzA9dj+PmiNGUQu2fgegw/sy2D2D0D12P4rWS7yU/KZjszcD2Gn9mWQeyegesx/NKrW1ww+DrNdmbgegw/sy2D2D0D12P4Lb4ojT8k3wOxewaux/Bbecc9s70FsXsGrsfwW3lRGrO9BbF7Bq7H8Ft5URqzvQWxewaux/BbfleCbc5wNNuZgesx/FZflGaD6zTbmYHrMfw8ubEMYvcMXI/hZ7ZlELtn4HoMP7Mtg9g9A9dj+D2QrWdJXYLYPQPXY/iZbRnE7hm4HsPPH5LLIHbPwPUYfmZbBrF7Bq7H8DPbMojdM3A9ht/iOcmeJXUPxO4ZuB7Db+mVG7cK12xnBq7H8EvPt/365wbdmu3MwPUYfkvvSvBro/fcM9uZgesx/Jaz3eap8mY7M3A9hp/ZlkHsnoHrMfzMtgxi9wxcj+G3fJfUNvdJme3MwPUYfovvuOc9yfdA7J6B6zH80ukWX4/Y+rjtNYjdM3A9hp8nN5ZB7J6B6zH8zLYMYvcMXI/hd/+e5Id+62nMdmbgegy/pXuS869fw2xnBq7H8Ft5M5Hrz4dgtjMD12P4rT5xz3fcuwaxewaux/BbfjMRn7h3B8TuGbgew897kssgds/A9Rh+ZlsGsXsGrsfwM9syiN0zcD2Gn9mWQeyegesx/My2DGL3DFyP4We2ZRC7Z+B6DD+zLYPYPQPXY/iZbRnE7hm4HsNv6XWSvz4ffJ1mOzNwPYbf4qtbfP5i8HWa7czA9Rh+4SXgzl/YwmwvQeyegesx/HzlxjKI3TNwPYbfYrafbycy+DrNdmbgegy/5Wz/fGa2lyB2z8D1GH4r2f7+1GwvQeyegesx/Jbukvr83GwvQOyegesx/OIDQHc/H4PZzgxcj+EXT7e4//kQzHZm4HoMP09uLIPYPQPXY/iZbRnE7hm4HsMvv3LjxYehmO3MwPUYfvmpBFefDMRsZwaux/BbvSe53O3pD0tfYbYzA9dj+K2/mUgx29NptVuznRm4HsNv7Sypm1+t8BHsYrdmOzNwPYbf+GwvP97DbGcGrsfwG53tJ2bbFbgew89syyB2z8D1GH57ZfvjnJ8i8hCFbK/uSX4iW+9Jbgtcj+E3/AGgP/i4bV/gegy/UWdJXTxYu1yt2U4NXI/hl85Jrr6V/Hm2K9Wa7dTA9Rh++RlAT7+V/Fq1Zjs1cD2G3/gn7q1Wa7ZTA9dj+A3Pdr1as50auB7Db+nvts9c3um0/lwCs50ZuB7Db/E9gJ566MdsewPXY/gtPW67wTPk/2C2MwPXY/g98B5AwzHbmYHrMfzMtgxi9wxcj+FntmUQu2fgegw/sy2D2D0D12P4mW0ZxO4ZuB7Dz2zLIHbPwPUYfmZbBrF7Bq7H8EtvlHnB4Os025mB6zH8zLYMYvcMXI/h51t3lUHsnoHrMfzMtgxi9wxcj+FntmUQu2fgegw/sy2D2D0D12P4mW0ZxO4ZuB7Dz2zLIHbPwPUYfmZbBrF7Bq7H8DPbMojdM3A9hp/ZlkHsnoHrMfzMtgxi9wxcj+FntmUQu2fgegw/sy2D2D0D12P4mW0ZxO4ZuB7Dz2zLIHbPwPUYfmZbBrF7Bq7H8DPbMojdM3A9hp/ZlkHsnoHrMfzMtgxi9wxcj+FntmUQu2fgegw/sy2D2D0D12P4mW0ZxO4ZuB7Dz2zLIHbPwPUYfmZbBrF7Bq7H8DPbMojdM3A9hp/ZlkHsnoHrMfzMtgxi9wxcj+FntmUQu2fgegw/sy2D2D0D12P4mW0ZxO4ZuB7Dz2zLIHbPwPUYfmZbBrF7Bq7H8DPbMojdM3A9hp/ZlkHsnoHrMfzMtgxi9wxcj+FntmUQu2fgegw/sy2D2D0D12P4mW0ZxO4ZuB7Dz2zLIHbPwPUYfmZbBrF7Bq7H8DPbMojdM3A9hp/ZlkHsnoHrMfzMtgxi9wxcj+FntmUQu2fgegw/sy2D2D0D12P4mW0ZxO4ZuB7Dz2zLIHbPwPUYfmZbBrF7Bq7H8DPbMojdM3A9hp/ZlkHsnoHrMfzMtgxi9wxcj+FntmUQu2fgegw/sy2D2D0D12P4mW0ZxO4ZuB7Dz2zLIHbPwPUYfmZbBrF7Bq7H8DPbMojdM3A9hp/ZlkHsnoHrMfzMtgxi9wxcj+FntmUQu2fgegw/sy2D2D0D12P4mW0ZxO4ZuB7Dz2zLIHbPwPUYfmZbBrF7Bq7H8DPbMojdM3A9hp/ZlkHsnoHrMfzMtgxi9wxcj+FntmUQu2fgegw/sy2D2D0D12P4mW0ZxO4ZuB7Dz2zLIHbPwPUYfmZbBrF7Bq7H8DPbMojdM3A9ht822Z5OS//WbGcGrsfw2yTbk9n2Ba7H8Nsi25PZNgaux/Az2zKI3TNwPYbfBtn+v1mz7Qtcj+FntmUQu2fgegy/8dn+TvY22x/n/BSRh9gp29P9bEEg/nedgesx/DbI9pfZdgaux/Able3pdDq7nTXbvsD1GH7js/1k0AXPB2L3DFyP4Tf6h2Sz7Q5cj+F3xDnJzUHsnoHrMfzMtgxi9wxcj+FntmUQu2fgegw/sy2D2D0D12P4HfE0+eYgds/A9Rh+ZlsGsXsGrsfwM9syiN0zcD2Gn9mWQeyegesx/My2DGL3DFyP4We2ZRC7Z+B6DD+zLYPYPQPXY/iZbRnE7hm4HsPPbMsgds/A9Rh+3bJ9+82x3wJi9wxcj+HXK9u3Lw78JhC7Z+B6DD+zLYPYPQPXY/iZbRnE7hm4HsOvVbZvbzN0i9g9A9dj+JltGcTuGbgew69ttv9dsd93gdg9A9dj+GGyvcsm3wVi9wxcj+HXKtuFu6QeqnhMy4jdM3A9hh8l27sUWi7EjNg9A9dj+KGzvcvLLSN2z8D1GH69st3u5MZCy4jdM3A9hl+3bHdlk5+xZwdxWC+A8DPbKvSWEYf1Agg/sy1zb3dQy4jDegGEn9mWeXj3QssTxYw4rBdA+Jltmdd2n75lxGG9AMLPbMtssftELSMO6wUQfmZbZrfdj2kZcVgvgPAz2zLH7r55y4jDegGEn9mWmXD3kS1PqDcUhJ/Zlumy+5Mtd9F7FoSf2ZZpvXuh5YkelBpJ6/k+MdsyiN0v+FYtI+Yz2zKI3TNfetCWEfOZbRnE7pllvf4tI+Yz2zKI3TNP6LVqGTGf2ZZB7J4ZpTdry4j5zLYMYvfMpnoTtIyYz2zLIHbP7K9XaHlAzIj5zLYMYvfMJHqbtTyJ32uYbRnE7pmp9Qa0PLXfo5htGcTumX56tZb7+d3BbMsgds9A9Lb6Gftphr7mqNmWgRzXCbLecS0Pfs85sy1DPq5/4fVu/QotPx/zZ69mexTw4xqu96Df6JY/czXbo4Af13C9l/yebvlfrWO6Ndsy8OMarjfe75GIzfZw4Mc1XG8nP7OdDfhxDdc7xs9sDwd+XMP1DvLzLqmjgR/XcL3DsvUBoGOBH9dwveOy9XSLQ4Ef13C9w/w8ufFY4Mc1XI/hZ7ZlELtn4HoMP7Mtg9g9A9dj+JltGcTuGbgew89syyB2z8D1GH5mWwaxewaux/Az2zKI3TNwPYaf2ZZB7J6B6zH8zLYMYvcMXI/hZ7ZlELtn4HoMP7Mt80Nac/TxMwKzLYPYPQPXY/iZbRnE7hm4HsPPbMsgds/A9Rh+ZlsGsXsGrsfwM9syiN0zcD2Gn9mWQeyegesx/My2DGL3DFyP4We2ZRC7Z+B6DD+zLYPYPQPXY/iZbRnE7hm4HsPPbMsgds/A9Rh+ZlsGsXsGrsfwM1uRdpitSDvMVqQdZivSDrMVaYfZirTDbEXaYbYi7TBbkXaYrUg7zFakHWYr0g6zFWmH2Yq0w2xF2mG2Iu0wW5F2mG2Z01+O/ja2gWv2B8p2ZluGMv09yG6/ofiZbRXA6JG/blxDjJnZVsFMfwezbYLZVsFMf8unGlYRI2a2VSB/O7rHN8gWsp3ZFjmdKHdr3ELPlrOd2Rb52Bww/S38bM8/dMZsnwSw/Q30bD/p72e2D3L901X/6W8x2y6Y7YOYLYf+fmb7JP2nv8Vsu2C2RdCHNvx0C852ZlvkRD60yW6/SNuZbRXMY3/3AKv9BrOd2ZZhDB8gu/3ibGe2Iu0wW5F2mK1IO8xWpB1mK9IOsxVph9mKtMNsRdphtiLtMFuRdpitSDvMVqQdZivSDrMVaYfZirTDbEXaYbYi7TBbkXaYrUg7zFakHWYr0g6zFWmH2Yq0w2xF2mG2Iu0wW5F2mK1IO8xWpB1mK9IOsxVph9mKtMNsRdphtiLtMFuRdpgtiPdPrn7r4kuu/8zNl139icvfOft3H59dX6DsgNmCeH+/Cve245siz7/u7PPbi/384/8u++IiZE/MFsTZbeLHh8uPFzeWZ1/4+c/3q9+5+Zqzr7i5MtkRswVx9QPs7c+zNz//vl/+61+PZ3t+Cz5MQB7EbEHEbD9//X5103jb6KPZ3n6B7IjZgrjM9u69T2aLwGxBrGR7+SX/fvH3iy/vxrr8M5+/81XsvfplP8wWxOW9RIVsy/ckf5R+70JlB8wWxOUDQJVs/31Y/CH5/IvuPRYkO2G2IK5vNu9+ye0vzuu7LfFOm19fuHRNsiFmC+KBv3GaLQKzBXH3XIrLT0dke3N/stnujdmCiNne++yX2fbFbEFc53N7cuPdbC/udFq5S+ry12Z7EGYL4vYEi5WnElw9AnT7+fXv/Lpo3WqPwmxB3PZz8yBsuNfq/eIG+frn4vvh33yZ7IbZfmuGBGe1u2O235oRN5Te2O6P2X5vRmT7+kVIEbP95rwcndUegNmKtMNsRdphtiLtMFuRdpitSDvMVqQd/wPm8C/a8YXlBwAAAABJRU5ErkJggg=="><figcaption>Open points show control. Filled points show treated. Lines connect matched samples.</figcaption></figure><div class="tabular" role="region" aria-label="Sample QC scores" tabindex="0"><table><caption>Principal component scores from 216 variable genes. PC1 explains 68.8%, PC2 explains 9.4%.</caption><thead><tr><th scope="col">Sample</th><th scope="col">Condition</th><th class="num" scope="col">Raw gene counts</th><th class="num" scope="col">Size factor</th><th class="num" scope="col">PC1</th><th class="num" scope="col">PC2</th></tr></thead><tbody><tr><th scope="row"><code>pair-01-control</code></th><td>control</td><td class="num">17,714</td><td class="num">0.576</td><td class="num">+8.22</td><td class="num">+2.43</td></tr><tr><th scope="row"><code>pair-01-treated</code></th><td>treated</td><td class="num">28,089</td><td class="num">0.749</td><td class="num">-7.34</td><td class="num">+2.62</td></tr><tr><th scope="row"><code>pair-02-control</code></th><td>control</td><td class="num">47,717</td><td class="num">1.630</td><td class="num">+7.75</td><td class="num">-5.18</td></tr><tr><th scope="row"><code>pair-02-treated</code></th><td>treated</td><td class="num">48,236</td><td class="num">1.248</td><td class="num">-7.86</td><td class="num">-4.50</td></tr><tr><th scope="row"><code>pair-03-control</code></th><td>control</td><td class="num">25,618</td><td class="num">0.849</td><td class="num">+7.94</td><td class="num">+2.00</td></tr><tr><th scope="row"><code>pair-03-treated</code></th><td>treated</td><td class="num">41,985</td><td class="num">1.072</td><td class="num">-8.58</td><td class="num">+1.75</td></tr><tr><th scope="row"><code>pair-04-control</code></th><td>control</td><td class="num">38,872</td><td class="num">1.350</td><td class="num">+7.49</td><td class="num">+0.65</td></tr><tr><th scope="row"><code>pair-04-treated</code></th><td>treated</td><td class="num">37,418</td><td class="num">1.012</td><td class="num">-7.61</td><td class="num">+0.23</td></tr></tbody></table></div></div></section><section id="receipt"><h2>Run receipt</h2><div class="card"><p>Executed via Direct Python and R.</p><ul><li><a download="run_manifest.json" href="data:application/json;base64,ewogICJzY2hlbWFfdmVyc2lvbiI6IDEsCiAgInNvZnR3YXJlIjogewogICAgIm5hbWUiOiAiQ29udHJhc3QgTGVkZ2VyIiwKICAgICJ2ZXJzaW9uIjogIjAuMS4wIgogIH0sCiAgInN0YXR1cyI6ICJmaXR0ZWQiLAogICJkYXRhX2tpbmQiOiAiZml4dHVyZSIsCiAgInNvdXJjZV9yZWNlaXB0IjogewogICAgInNjaGVtYV92ZXJzaW9uIjogMSwKICAgICJraW5kIjogImZpeHR1cmUiLAogICAgInRpdGxlIjogIkZpeGVkLXNlZWQgc3ludGhldGljIHBhaXJlZCBjb3VudHMiLAogICAgInNlZWQiOiA0MTA3LAogICAgImdlbmVyYXRvcl9weXRob24iOiAiMy4xNC4wIiwKICAgICJyZWZlcmVuY2UiOiAiY29udHJvbCIsCiAgICAidGFyZ2V0IjogInRyZWF0ZWQiLAogICAgInN1YmplY3RzIjogNCwKICAgICJnZW5lcyI6IDI0MCwKICAgICJwbGFudGVkX2RpcmVjdGlvbnMiOiB7CiAgICAgICJ1cCI6IDI0LAogICAgICAiZG93biI6IDI0LAogICAgICAic3RhYmxlIjogMTY4LAogICAgICAibG93IjogMjQKICAgIH0sCiAgICAiZmlsZXNfc2hhMjU2IjogewogICAgICAiY291bnRzLnRzdiI6ICIxNjY4NjY5OGQ2ZGNkMWJmMGM2OWYxMzYxYWZiOTFhNTQ2ZGQ0NmE3N2JiMjg3YzU1ZDZiNzU3OTAxYTQ1MzIwIiwKICAgICAgInNhbXBsZXMudHN2IjogImRhYzMwNGJhODMzNWVjOTY5ODM2ZTRkZGM3NmFhOTdjZmM5MzE1YWQ4ZjJmNjhlMWU3ZjQ2YjQ0N2ZmMzNkNjciLAogICAgICAidHJ1dGgudHN2IjogIjc3ZDZmYTI4YWUzMWYzM2YwZTRlM2ZhMTAzZGY2YTYyYThkZmQ4OTc5Y2FhODBjNWE3ZDA0NzE4OTQwYWUyMTYiCiAgICB9CiAgfSwKICAicmF3X2lucHV0cyI6IHsKICAgICJjb3VudHMiOiB7CiAgICAgICJmaWxlbmFtZSI6ICJjb3VudHMudHN2IiwKICAgICAgImJ5dGVzIjogOTY2NSwKICAgICAgInNoYTI1NiI6ICIxNjY4NjY5OGQ2ZGNkMWJmMGM2OWYxMzYxYWZiOTFhNTQ2ZGQ0NmE3N2JiMjg3YzU1ZDZiNzU3OTAxYTQ1MzIwIgogICAgfSwKICAgICJzYW1wbGVzIjogewogICAgICAiZmlsZW5hbWUiOiAic2FtcGxlcy50c3YiLAogICAgICAiYnl0ZXMiOiAyODcsCiAgICAgICJzaGEyNTYiOiAiZGFjMzA0YmE4MzM1ZWM5Njk4MzZlNGRkYzc2YWE5N2NmYzkzMTVhZDhmMmY2OGUxZTdmNDZiNDQ3ZmYzM2Q2NyIKICAgIH0sCiAgICAic291cmNlIjogewogICAgICAiZmlsZW5hbWUiOiAic291cmNlX3JlY2VpcHQuanNvbiIsCiAgICAgICJieXRlcyI6IDYyNCwKICAgICAgInNoYTI1NiI6ICI0ODk1NDM2ODBkNDM2NzNhOTJkMDU3Zjc3M2U5YWJjMjA4OTJjYmFlMzM0YjhjMGRhMTM2MzFiMjRkODZhNWU5IgogICAgfQogIH0sCiAgImRlc2lnbl9hdWRpdCI6IHsKICAgICJmaWxlbmFtZSI6ICJkZXNpZ25fYXVkaXQuanNvbiIsCiAgICAiYnl0ZXMiOiAzNjYxLAogICAgInNoYTI1NiI6ICI3MDY4NjMxMDc4MzM3YzcwODM5ODQyNjUyYmUyMGFjNWEyNjQzM2UwYmIzODBmZTllZWM5OGY5ZDc5YTYyNDU5IgogIH0sCiAgInJlamVjdGVkX2V4YW1wbGVfYXVkaXQiOiB7CiAgICAiZmlsZW5hbWUiOiAiZGVzaWduX2F1ZGl0Lmpzb24iLAogICAgImJ5dGVzIjogMjQ5MiwKICAgICJzaGEyNTYiOiAiNmQ3YmY4YzRhZGY0MWNiZjQ2OGY0ZjdjNTcwY2I0YmY4NWYyNTk4ZjEzYWFiM2YxZjEyNTgzMjc3NzM0YjM1MCIKICB9LAogICJzY2llbnRpZmljX2RlZmluaXRpb24iOiB7CiAgICAiY2Fub25pY2FsX3NoYTI1NiI6IHsKICAgICAgImNvdW50cyI6ICIxNjY4NjY5OGQ2ZGNkMWJmMGM2OWYxMzYxYWZiOTFhNTQ2ZGQ0NmE3N2JiMjg3YzU1ZDZiNzU3OTAxYTQ1MzIwIiwKICAgICAgInNhbXBsZXMiOiAiZGFjMzA0YmE4MzM1ZWM5Njk4MzZlNGRkYzc2YWE5N2NmYzkzMTVhZDhmMmY2OGUxZTdmNDZiNDQ3ZmYzM2Q2NyIKICAgIH0sCiAgICAiY29udHJhc3QiOiB7CiAgICAgICJyZWZlcmVuY2UiOiAiY29udHJvbCIsCiAgICAgICJ0YXJnZXQiOiAidHJlYXRlZCIsCiAgICAgICJkZXNpZ24iOiAifiBzdWJqZWN0X2lkICsgY29uZGl0aW9uIgogICAgfSwKICAgICJtb2RlbCI6IHsKICAgICAgImZvcm11bGEiOiAifiBzdWJqZWN0X2lkICsgY29uZGl0aW9uIiwKICAgICAgInJhbmsiOiA1LAogICAgICAibWF0cml4X2NvbHVtbnMiOiA1LAogICAgICAicmVzaWR1YWxfZGYiOiAzLAogICAgICAiY29lZmZpY2llbnRzIjogWwogICAgICAgICJJbnRlcmNlcHQiLAogICAgICAgICJzdWJqZWN0X2lkX3N1YmplY3RfMDAwMl92c19zdWJqZWN0XzAwMDEiLAogICAgICAgICJzdWJqZWN0X2lkX3N1YmplY3RfMDAwM192c19zdWJqZWN0XzAwMDEiLAogICAgICAgICJzdWJqZWN0X2lkX3N1YmplY3RfMDAwNF92c19zdWJqZWN0XzAwMDEiLAogICAgICAgICJjb25kaXRpb25fdGFyZ2V0X3ZzX3JlZmVyZW5jZSIKICAgICAgXSwKICAgICAgImVuZ2luZV9jb250cmFzdCI6IFsKICAgICAgICAiY29uZGl0aW9uIiwKICAgICAgICAidGFyZ2V0IiwKICAgICAgICAicmVmZXJlbmNlIgogICAgICBdLAogICAgICAiY29uZGl0aW9uX2xldmVscyI6IHsKICAgICAgICAicmVmZXJlbmNlIjogImNvbnRyb2wiLAogICAgICAgICJ0YXJnZXQiOiAidHJlYXRlZCIKICAgICAgfSwKICAgICAgInN1YmplY3RfbGV2ZWxzIjogewogICAgICAgICJzdWJqZWN0XzAwMDEiOiAicGFpci0wMSIsCiAgICAgICAgInN1YmplY3RfMDAwMiI6ICJwYWlyLTAyIiwKICAgICAgICAic3ViamVjdF8wMDAzIjogInBhaXItMDMiLAogICAgICAgICJzdWJqZWN0XzAwMDQiOiAicGFpci0wNCIKICAgICAgfQogICAgfSwKICAgICJzZXR0aW5ncyI6IHsKICAgICAgImNvdW50X2ZpbHRlciI6IHsKICAgICAgICAibWluX2NvdW50IjogMTAsCiAgICAgICAgIm1pbl9zYW1wbGVzIjogMgogICAgICB9LAogICAgICAidGVzdCI6ICJXYWxkIiwKICAgICAgIm5vcm1hbGl6YXRpb24iOiAibWVkaWFuIG9mIHJhdGlvcyIsCiAgICAgICJkaXNwZXJzaW9uX3JlcXVlc3RlZCI6ICJwYXJhbWV0cmljIiwKICAgICAgImRpc3BlcnNpb25fdXNlZCI6ICJwYXJhbWV0cmljIiwKICAgICAgImNvb2tzX2N1dG9mZiI6IDI4LjIzNzA4MDgzNzc1NSwKICAgICAgImluZGVwZW5kZW50X2ZpbHRlcmluZyI6IHRydWUsCiAgICAgICJwX2FkanVzdG1lbnQiOiAiQkgiLAogICAgICAiYWxwaGEiOiAwLjA1LAogICAgICAibGZjX3RocmVzaG9sZCI6IDAsCiAgICAgICJvdXRsaWVyX2NvdW50X3JlcGxhY2VtZW50IjogZmFsc2UsCiAgICAgICJzaHJpbmthZ2UiOiBmYWxzZQogICAgfQogIH0sCiAgInNjaWVudGlmaWNfZmluZ2VycHJpbnRfc2hhMjU2IjogImE4ZjFkNmZiNTU4YWRiYzY5OTU1MDk1NzdkMjViMDg4OThlMjA3YzQ0MGU0MjExZWU5MTRmMmQ0NDI4NzkwNTUiLAogICJyZXN1bHRzIjogewogICAgImRlX3Jlc3VsdHMudHN2IjogewogICAgICAiZmlsZW5hbWUiOiAiZGVfcmVzdWx0cy50c3YiLAogICAgICAiYnl0ZXMiOiAyODY5OSwKICAgICAgInNoYTI1NiI6ICIwYzY2MGIzMGZjYmZkYjMzOTAzNTdlY2VmMmIxNTdjOTE4YTgzZmE4YWEzMDZmMjVlY2UyZTBjZDZiODlkNTI1IgogICAgfSwKICAgICJwY2Ffc2NvcmVzLnRzdiI6IHsKICAgICAgImZpbGVuYW1lIjogInBjYV9zY29yZXMudHN2IiwKICAgICAgImJ5dGVzIjogNjA2LAogICAgICAic2hhMjU2IjogImJjMmIxMzY1ZmQzM2NmNDU1NDY4YmVhMWQxNDE4MjY2OWI5MzE5MWZiMzBlOWFmNDQ4NTQ3N2I0NTJiMDhmMDEiCiAgICB9LAogICAgInNhbXBsZV9xYy50c3YiOiB7CiAgICAgICJmaWxlbmFtZSI6ICJzYW1wbGVfcWMudHN2IiwKICAgICAgImJ5dGVzIjogNTg4LAogICAgICAic2hhMjU2IjogIjBmYmVmYTJmOGZjYmZhNzgwOTMyMDdiMTMyNDM0MmY2YjRkOTcxYjNhMDI3NWU4OWRkZjM4YWMxYmFkYWI3OTEiCiAgICB9LAogICAgImZpdF9zdW1tYXJ5Lmpzb24iOiB7CiAgICAgICJmaWxlbmFtZSI6ICJmaXRfc3VtbWFyeS5qc29uIiwKICAgICAgImJ5dGVzIjogMjA3MSwKICAgICAgInNoYTI1NiI6ICJjODhkMDUzNmUzOWRmYWUzMDg1Y2Y1OTY1YzBjZTE5NjUzNGIyOTk4ODQ5MjBlOGJjN2UxMThhOTM0MjBlYjI0IgogICAgfSwKICAgICJzZXNzaW9uX2luZm8udHh0IjogewogICAgICAiZmlsZW5hbWUiOiAic2Vzc2lvbl9pbmZvLnR4dCIsCiAgICAgICJieXRlcyI6IDE0MzUsCiAgICAgICJzaGEyNTYiOiAiNzZiOTUzNGViYjA4NmQ1Njc0NmU5NzI2Nzc4YTRhMDdlODU3YmI5NzhhNTQyZTg4MzA3YzQ3NzY4N2RkODU4MCIKICAgIH0sCiAgICAicGNhX3Njb3Jlcy5wbmciOiB7CiAgICAgICJmaWxlbmFtZSI6ICJwY2Ffc2NvcmVzLnBuZyIsCiAgICAgICJieXRlcyI6IDYxMDYsCiAgICAgICJzaGEyNTYiOiAiZTYyMTRjNjQ4NDNhY2ZmMmFkNDk1MWNiNGUyZTczOWY3YTAyODRiMWI4MjBhYzM5ZjIzOTdkM2I5MDIzNzgwYSIKICAgIH0KICB9LAogICJleGVjdXRpb24iOiB7CiAgICAicnVubmVyIjogIm5hdGl2ZSIsCiAgICAid29ya2Zsb3dfcmV2aXNpb24iOiAiMDQzNjg0NTUwZjRmOTVlZTYwMzMzMzViMWZmNTZlZDIwZDYyYTY0MyIsCiAgICAid29ya2Zsb3dfc291cmNlX3NoYTI1NiI6ICI0NzY5ZDBhYzljZTZhNTQ3NWQzZjNlYzdiOTBlZjc5OWQzMjA2NjNmMTM3MTllMWFjY2Y0YjI1ZGZjMTQ4ZGZjIiwKICAgICJ3b3JrZmxvd19maWxlcyI6IHsKICAgICAgIm1haW4ubmYiOiAiNDNkZjQ0ZWNmOWFmZDFkZTQxN2YyYjRiOTQ1NjdlMDc5NGI0MmFjZTA4YTFlNGQyZGVhMzQyOTRhNmUxZDQxZSIsCiAgICAgICJuZXh0Zmxvdy5jb25maWciOiAiYzlkMWFhMmRmYTllMDFlYTI0MjI4MjU2YzY4MzNmY2U2MGM2MjYzYzkxMjEzNWM4NGNjZDE5OTU5OWJhYTZiMSIsCiAgICAgICJ2YWxpZGF0ZS5uZiI6ICJkNjQ5NDlkMmI2OTVjNTg0OTczOTdmMWUzOTRhZDg3YjY2M2ZhYjgwZmExMmI5NTllNTljZjM3YTJkMmEzYWIxIiwKICAgICAgImZpdC5uZiI6ICJjMjQ1YTczNTZkNjdjYjJiMmM2NjI1MjFkNGZkOWQ1NTMwNDljNDhmYmVkNzU0MDI1OTkwYjNlMDI4NWMwNWY3IiwKICAgICAgInJlcG9ydC5uZiI6ICJkOTc2MThiYzQ0MDNkYjlhMTRlNjM0OTNlNTgwYjRmYjExY2M2N2Y2ZTc4MzgxMGQ4NzgyNjcyMzEzNzIzNzcwIiwKICAgICAgIkRvY2tlcmZpbGUiOiAiZjA0Y2MwZmY5YWE0ZDI0OGRhMDQxZmU1OTBiYjQ1MDdhZTI3YWM3MTEzZjZmODgyN2RiZjM1NzYwMDM3YzA1NiIsCiAgICAgICJ2YWxpZGF0ZS5weSI6ICI4NjI5NDRlZjhmMzhhMDRiN2UyNDY5MTkwN2NmYWVhYWI4N2IxMTRhYzEwZDk2NTEwNWI0ODllZTBhYzlkYTRkIiwKICAgICAgImZpdF9kZXNlcTIuUiI6ICJhMzJlOTI0MzdlYjc0YzVhODYzYmYxYmY0OWY1OGMyOTQ1YzExYmQ0N2Y2ZTgyZTBmYTIyYTkzOWE1YjJmNTY3IiwKICAgICAgInJlcG9ydC5weSI6ICIwMTYwYzFjYjY1YmVkMTc1MmExNDZjMmU4ZmZhMWFhOWRjZTM5NTUzYjgwYzI0ODFiYThlZDRhMTRiMTYyMzNlIiwKICAgICAgInJ1bl9sb2NhbC5weSI6ICJhNTNhYzA0NGM1NzQ5MzAzN2MzYTg2Njc0NWFiNDUyYzcxZmY4YjgxNjdkYjhlMzc5YzExOTBjZDdmOGViMjAwIgogICAgfSwKICAgICJpbWFnZSI6IG51bGwsCiAgICAibmV4dGZsb3dfdmVyc2lvbiI6IG51bGwsCiAgICAicHl0aG9uIjogIjMuMTQuMCIsCiAgICAicGxhdGZvcm0iOiAiV2luZG93cy0xMS0xMC4wLjI2MzAwLVNQMCIsCiAgICAiZml0X2V4aXQiOiAwLAogICAgImZpdF9lcnJvciI6IG51bGwsCiAgICAiZml0X3J1bnRpbWUiOiB7CiAgICAgICJyIjogIjQuNi4yIiwKICAgICAgInBsYXRmb3JtIjogIng4Nl82NC13NjQtbWluZ3czMiIsCiAgICAgICJkZXNlcTIiOiAiMS41NC4wIiwKICAgICAgImJpb2NvbmR1Y3RvciI6ICIzLjI0LjAiLAogICAgICAiZWxhcHNlZF9zZWNvbmRzIjogMTAuNDUKICAgIH0sCiAgICAiZ2VuZXJhdGVkX2F0X3V0YyI6ICIyMDI2LTEyLTAxVDIxOjI4OjAxLjI5MjY5NSswMDowMCIKICB9Cn0K">Download run manifest (JSON)</a></li><li><a download="design_audit.json" href="data:application/json;base64,ewogICJzY2hlbWFfdmVyc2lvbiI6IDEsCiAgInN0YXR1cyI6ICJhY2NlcHRlZCIsCiAgImNvbnRyYXN0IjogewogICAgInJlZmVyZW5jZSI6ICJjb250cm9sIiwKICAgICJ0YXJnZXQiOiAidHJlYXRlZCIsCiAgICAiZGVzaWduIjogIn4gc3ViamVjdF9pZCArIGNvbmRpdGlvbiIKICB9LAogICJkaW1lbnNpb25zIjogewogICAgImZlYXR1cmVzX2luX2NvdW50cyI6IDI0MCwKICAgICJzYW1wbGVzX2luX2NvdW50cyI6IDgsCiAgICAic2FtcGxlc19pbl9zaGVldCI6IDgsCiAgICAic3ViamVjdHMiOiA0LAogICAgImNvbXBsZXRlX3BhaXJzIjogNAogIH0sCiAgInBhaXJfZ3JpZCI6IFsKICAgIHsKICAgICAgInN1YmplY3RfaWQiOiAicGFpci0wMSIsCiAgICAgICJyZWZlcmVuY2Vfc2FtcGxlX2lkcyI6IFsKICAgICAgICAicGFpci0wMS1jb250cm9sIgogICAgICBdLAogICAgICAidGFyZ2V0X3NhbXBsZV9pZHMiOiBbCiAgICAgICAgInBhaXItMDEtdHJlYXRlZCIKICAgICAgXSwKICAgICAgIm90aGVyX2NvbmRpdGlvbnMiOiBbXSwKICAgICAgInN0YXR1cyI6ICJjb21wbGV0ZSIKICAgIH0sCiAgICB7CiAgICAgICJzdWJqZWN0X2lkIjogInBhaXItMDIiLAogICAgICAicmVmZXJlbmNlX3NhbXBsZV9pZHMiOiBbCiAgICAgICAgInBhaXItMDItY29udHJvbCIKICAgICAgXSwKICAgICAgInRhcmdldF9zYW1wbGVfaWRzIjogWwogICAgICAgICJwYWlyLTAyLXRyZWF0ZWQiCiAgICAgIF0sCiAgICAgICJvdGhlcl9jb25kaXRpb25zIjogW10sCiAgICAgICJzdGF0dXMiOiAiY29tcGxldGUiCiAgICB9LAogICAgewogICAgICAic3ViamVjdF9pZCI6ICJwYWlyLTAzIiwKICAgICAgInJlZmVyZW5jZV9zYW1wbGVfaWRzIjogWwogICAgICAgICJwYWlyLTAzLWNvbnRyb2wiCiAgICAgIF0sCiAgICAgICJ0YXJnZXRfc2FtcGxlX2lkcyI6IFsKICAgICAgICAicGFpci0wMy10cmVhdGVkIgogICAgICBdLAogICAgICAib3RoZXJfY29uZGl0aW9ucyI6IFtdLAogICAgICAic3RhdHVzIjogImNvbXBsZXRlIgogICAgfSwKICAgIHsKICAgICAgInN1YmplY3RfaWQiOiAicGFpci0wNCIsCiAgICAgICJyZWZlcmVuY2Vfc2FtcGxlX2lkcyI6IFsKICAgICAgICAicGFpci0wNC1jb250cm9sIgogICAgICBdLAogICAgICAidGFyZ2V0X3NhbXBsZV9pZHMiOiBbCiAgICAgICAgInBhaXItMDQtdHJlYXRlZCIKICAgICAgXSwKICAgICAgIm90aGVyX2NvbmRpdGlvbnMiOiBbXSwKICAgICAgInN0YXR1cyI6ICJjb21wbGV0ZSIKICAgIH0KICBdLAogICJzYW1wbGVfYWxpZ25tZW50IjogewogICAgImNvdW50c19vcmRlciI6IFsKICAgICAgInBhaXItMDEtY29udHJvbCIsCiAgICAgICJwYWlyLTAxLXRyZWF0ZWQiLAogICAgICAicGFpci0wMi1jb250cm9sIiwKICAgICAgInBhaXItMDItdHJlYXRlZCIsCiAgICAgICJwYWlyLTAzLWNvbnRyb2wiLAogICAgICAicGFpci0wMy10cmVhdGVkIiwKICAgICAgInBhaXItMDQtY29udHJvbCIsCiAgICAgICJwYWlyLTA0LXRyZWF0ZWQiCiAgICBdLAogICAgInNoZWV0X29yZGVyIjogWwogICAgICAicGFpci0wMS1jb250cm9sIiwKICAgICAgInBhaXItMDEtdHJlYXRlZCIsCiAgICAgICJwYWlyLTAyLWNvbnRyb2wiLAogICAgICAicGFpci0wMi10cmVhdGVkIiwKICAgICAgInBhaXItMDMtY29udHJvbCIsCiAgICAgICJwYWlyLTAzLXRyZWF0ZWQiLAogICAgICAicGFpci0wNC1jb250cm9sIiwKICAgICAgInBhaXItMDQtdHJlYXRlZCIKICAgIF0sCiAgICAiY291bnRzX29ubHkiOiBbXSwKICAgICJzaGVldF9vbmx5IjogW10sCiAgICAiY2Fub25pY2FsX29yZGVyIjogWwogICAgICAicGFpci0wMS1jb250cm9sIiwKICAgICAgInBhaXItMDEtdHJlYXRlZCIsCiAgICAgICJwYWlyLTAyLWNvbnRyb2wiLAogICAgICAicGFpci0wMi10cmVhdGVkIiwKICAgICAgInBhaXItMDMtY29udHJvbCIsCiAgICAgICJwYWlyLTAzLXRyZWF0ZWQiLAogICAgICAicGFpci0wNC1jb250cm9sIiwKICAgICAgInBhaXItMDQtdHJlYXRlZCIKICAgIF0sCiAgICAicmVvcmRlcmVkX2NvdW50cyI6IGZhbHNlLAogICAgInJlb3JkZXJlZF9zaGVldCI6IGZhbHNlCiAgfSwKICAiaW5wdXRzIjogewogICAgImNvdW50cyI6IHsKICAgICAgImZpbGVuYW1lIjogImNvdW50cy50c3YiLAogICAgICAiYnl0ZXMiOiA5NjY1LAogICAgICAic2hhMjU2IjogIjE2Njg2Njk4ZDZkY2QxYmYwYzY5ZjEzNjFhZmI5MWE1NDZkZDQ2YTc3YmIyODdjNTVkNmI3NTc5MDFhNDUzMjAiCiAgICB9LAogICAgInNhbXBsZXMiOiB7CiAgICAgICJmaWxlbmFtZSI6ICJzYW1wbGVzLnRzdiIsCiAgICAgICJieXRlcyI6IDI4NywKICAgICAgInNoYTI1NiI6ICJkYWMzMDRiYTgzMzVlYzk2OTgzNmU0ZGRjNzZhYTk3Y2ZjOTMxNWFkOGYyZjY4ZTFlN2Y0NmI0NDdmZjMzZDY3IgogICAgfSwKICAgICJzb3VyY2UiOiB7CiAgICAgICJmaWxlbmFtZSI6ICJzb3VyY2VfcmVjZWlwdC5qc29uIiwKICAgICAgImJ5dGVzIjogNjI0LAogICAgICAic2hhMjU2IjogIjQ4OTU0MzY4MGQ0MzY3M2E5MmQwNTdmNzczZTlhYmMyMDg5MmNiYWUzMzRiOGMwZGExMzYzMWIyNGQ4NmE1ZTkiCiAgICB9CiAgfSwKICAic291cmNlIjogewogICAgInNjaGVtYV92ZXJzaW9uIjogMSwKICAgICJraW5kIjogImZpeHR1cmUiLAogICAgInRpdGxlIjogIkZpeGVkLXNlZWQgc3ludGhldGljIHBhaXJlZCBjb3VudHMiLAogICAgInNlZWQiOiA0MTA3LAogICAgImdlbmVyYXRvcl9weXRob24iOiAiMy4xNC4wIiwKICAgICJyZWZlcmVuY2UiOiAiY29udHJvbCIsCiAgICAidGFyZ2V0IjogInRyZWF0ZWQiLAogICAgInN1YmplY3RzIjogNCwKICAgICJnZW5lcyI6IDI0MCwKICAgICJwbGFudGVkX2RpcmVjdGlvbnMiOiB7CiAgICAgICJ1cCI6IDI0LAogICAgICAiZG93biI6IDI0LAogICAgICAic3RhYmxlIjogMTY4LAogICAgICAibG93IjogMjQKICAgIH0sCiAgICAiZmlsZXNfc2hhMjU2IjogewogICAgICAiY291bnRzLnRzdiI6ICIxNjY4NjY5OGQ2ZGNkMWJmMGM2OWYxMzYxYWZiOTFhNTQ2ZGQ0NmE3N2JiMjg3YzU1ZDZiNzU3OTAxYTQ1MzIwIiwKICAgICAgInNhbXBsZXMudHN2IjogImRhYzMwNGJhODMzNWVjOTY5ODM2ZTRkZGM3NmFhOTdjZmM5MzE1YWQ4ZjJmNjhlMWU3ZjQ2YjQ0N2ZmMzNkNjciLAogICAgICAidHJ1dGgudHN2IjogIjc3ZDZmYTI4YWUzMWYzM2YwZTRlM2ZhMTAzZGY2YTYyYThkZmQ4OTc5Y2FhODBjNWE3ZDA0NzE4OTQwYWUyMTYiCiAgICB9CiAgfSwKICAiY2Fub25pY2FsX2lucHV0cyI6IHsKICAgICJjb3VudHMiOiB7CiAgICAgICJmaWxlbmFtZSI6ICJjb3VudHMudHN2IiwKICAgICAgImJ5dGVzIjogOTY2NSwKICAgICAgInNoYTI1NiI6ICIxNjY4NjY5OGQ2ZGNkMWJmMGM2OWYxMzYxYWZiOTFhNTQ2ZGQ0NmE3N2JiMjg3YzU1ZDZiNzU3OTAxYTQ1MzIwIgogICAgfSwKICAgICJzYW1wbGVzIjogewogICAgICAiZmlsZW5hbWUiOiAic2FtcGxlcy50c3YiLAogICAgICAiYnl0ZXMiOiAyODcsCiAgICAgICJzaGEyNTYiOiAiZGFjMzA0YmE4MzM1ZWM5Njk4MzZlNGRkYzc2YWE5N2NmYzkzMTVhZDhmMmY2OGUxZTdmNDZiNDQ3ZmYzM2Q2NyIKICAgIH0KICB9LAogICJpc3N1ZV9jb3VudCI6IDAsCiAgInN1cHByZXNzZWRfaXNzdWVfY291bnQiOiAwLAogICJpc3N1ZXMiOiBbXQp9Cg==">Download submitted design audit (JSON)</a></li><li><a download="rejected_design_audit.json" href="data:application/json;base64,ewogICJzY2hlbWFfdmVyc2lvbiI6IDEsCiAgInN0YXR1cyI6ICJyZWplY3RlZCIsCiAgImNvbnRyYXN0IjogewogICAgInJlZmVyZW5jZSI6ICJjb250cm9sIiwKICAgICJ0YXJnZXQiOiAidHJlYXRlZCIsCiAgICAiZGVzaWduIjogIn4gc3ViamVjdF9pZCArIGNvbmRpdGlvbiIKICB9LAogICJkaW1lbnNpb25zIjogewogICAgImZlYXR1cmVzX2luX2NvdW50cyI6IDI0MCwKICAgICJzYW1wbGVzX2luX2NvdW50cyI6IDcsCiAgICAic2FtcGxlc19pbl9zaGVldCI6IDcsCiAgICAic3ViamVjdHMiOiA0LAogICAgImNvbXBsZXRlX3BhaXJzIjogMwogIH0sCiAgInBhaXJfZ3JpZCI6IFsKICAgIHsKICAgICAgInN1YmplY3RfaWQiOiAicGFpci0wMSIsCiAgICAgICJyZWZlcmVuY2Vfc2FtcGxlX2lkcyI6IFsKICAgICAgICAicGFpci0wMS1jb250cm9sIgogICAgICBdLAogICAgICAidGFyZ2V0X3NhbXBsZV9pZHMiOiBbCiAgICAgICAgInBhaXItMDEtdHJlYXRlZCIKICAgICAgXSwKICAgICAgIm90aGVyX2NvbmRpdGlvbnMiOiBbXSwKICAgICAgInN0YXR1cyI6ICJjb21wbGV0ZSIKICAgIH0sCiAgICB7CiAgICAgICJzdWJqZWN0X2lkIjogInBhaXItMDIiLAogICAgICAicmVmZXJlbmNlX3NhbXBsZV9pZHMiOiBbCiAgICAgICAgInBhaXItMDItY29udHJvbCIKICAgICAgXSwKICAgICAgInRhcmdldF9zYW1wbGVfaWRzIjogWwogICAgICAgICJwYWlyLTAyLXRyZWF0ZWQiCiAgICAgIF0sCiAgICAgICJvdGhlcl9jb25kaXRpb25zIjogW10sCiAgICAgICJzdGF0dXMiOiAiY29tcGxldGUiCiAgICB9LAogICAgewogICAgICAic3ViamVjdF9pZCI6ICJwYWlyLTAzIiwKICAgICAgInJlZmVyZW5jZV9zYW1wbGVfaWRzIjogWwogICAgICAgICJwYWlyLTAzLWNvbnRyb2wiCiAgICAgIF0sCiAgICAgICJ0YXJnZXRfc2FtcGxlX2lkcyI6IFsKICAgICAgICAicGFpci0wMy10cmVhdGVkIgogICAgICBdLAogICAgICAib3RoZXJfY29uZGl0aW9ucyI6IFtdLAogICAgICAic3RhdHVzIjogImNvbXBsZXRlIgogICAgfSwKICAgIHsKICAgICAgInN1YmplY3RfaWQiOiAicGFpci0wNCIsCiAgICAgICJyZWZlcmVuY2Vfc2FtcGxlX2lkcyI6IFsKICAgICAgICAicGFpci0wNC1jb250cm9sIgogICAgICBdLAogICAgICAidGFyZ2V0X3NhbXBsZV9pZHMiOiBbXSwKICAgICAgIm90aGVyX2NvbmRpdGlvbnMiOiBbXSwKICAgICAgInN0YXR1cyI6ICJpbmNvbXBsZXRlIgogICAgfQogIF0sCiAgInNhbXBsZV9hbGlnbm1lbnQiOiB7CiAgICAiY291bnRzX29yZGVyIjogWwogICAgICAicGFpci0wMS1jb250cm9sIiwKICAgICAgInBhaXItMDEtdHJlYXRlZCIsCiAgICAgICJwYWlyLTAyLWNvbnRyb2wiLAogICAgICAicGFpci0wMi10cmVhdGVkIiwKICAgICAgInBhaXItMDMtY29udHJvbCIsCiAgICAgICJwYWlyLTAzLXRyZWF0ZWQiLAogICAgICAicGFpci0wNC1jb250cm9sIgogICAgXSwKICAgICJzaGVldF9vcmRlciI6IFsKICAgICAgInBhaXItMDEtY29udHJvbCIsCiAgICAgICJwYWlyLTAxLXRyZWF0ZWQiLAogICAgICAicGFpci0wMi1jb250cm9sIiwKICAgICAgInBhaXItMDItdHJlYXRlZCIsCiAgICAgICJwYWlyLTAzLWNvbnRyb2wiLAogICAgICAicGFpci0wMy10cmVhdGVkIiwKICAgICAgInBhaXItMDQtY29udHJvbCIKICAgIF0sCiAgICAiY291bnRzX29ubHkiOiBbXSwKICAgICJzaGVldF9vbmx5IjogW10sCiAgICAiY2Fub25pY2FsX29yZGVyIjogbnVsbCwKICAgICJyZW9yZGVyZWRfY291bnRzIjogZmFsc2UsCiAgICAicmVvcmRlcmVkX3NoZWV0IjogZmFsc2UKICB9LAogICJpbnB1dHMiOiB7CiAgICAiY291bnRzIjogewogICAgICAiZmlsZW5hbWUiOiAibWlzc2luZ19wYWlyX2NvdW50cy50c3YiLAogICAgICAiYnl0ZXMiOiA4ODE3LAogICAgICAic2hhMjU2IjogIjM0N2M0Yjc3NmU4Mjg1MmU4MTIwYjYwMDgzZjExZWUyYTg2ZWFiNWU3NzI4OGU1ZmUwOTNhYWFjMmFiMmI4MzMiCiAgICB9LAogICAgInNhbXBsZXMiOiB7CiAgICAgICJmaWxlbmFtZSI6ICJtaXNzaW5nX3BhaXJfc2FtcGxlcy50c3YiLAogICAgICAiYnl0ZXMiOiAyNTUsCiAgICAgICJzaGEyNTYiOiAiMzI0NDU1YjhmYTVhZjFlNWExY2I3YTg1MGY4MDU1ZjBhZWJhNzI2MmVlMTJjZmMzOWU3NGQ0OGVlM2Y0MGRiYyIKICAgIH0sCiAgICAic291cmNlIjogbnVsbAogIH0sCiAgInNvdXJjZSI6IG51bGwsCiAgImNhbm9uaWNhbF9pbnB1dHMiOiBudWxsLAogICJpc3N1ZV9jb3VudCI6IDEsCiAgInN1cHByZXNzZWRfaXNzdWVfY291bnQiOiAwLAogICJpc3N1ZXMiOiBbCiAgICB7CiAgICAgICJjb2RlIjogIklOQ09NUExFVEVfUEFJUiIsCiAgICAgICJtZXNzYWdlIjogIlN1YmplY3QgcGFpci0wNCBoYXMgbm8gdHJlYXRlZCBzYW1wbGUuIiwKICAgICAgInRhYmxlIjogInNhbXBsZXMiLAogICAgICAic3ViamVjdF9pZCI6ICJwYWlyLTA0IiwKICAgICAgImNvbmRpdGlvbiI6ICJ0cmVhdGVkIgogICAgfQogIF0KfQo=">Download example rejection (JSON)</a></li></ul><details><summary>Sources, settings, digests and runtime</summary><pre>{
+  &quot;schema_version&quot;: 1,
+  &quot;software&quot;: {
+    &quot;name&quot;: &quot;Contrast Ledger&quot;,
+    &quot;version&quot;: &quot;0.1.0&quot;
+  },
+  &quot;status&quot;: &quot;fitted&quot;,
+  &quot;data_kind&quot;: &quot;fixture&quot;,
+  &quot;source_receipt&quot;: {
+    &quot;schema_version&quot;: 1,
+    &quot;kind&quot;: &quot;fixture&quot;,
+    &quot;title&quot;: &quot;Fixed-seed synthetic paired counts&quot;,
+    &quot;seed&quot;: 4107,
+    &quot;generator_python&quot;: &quot;3.14.0&quot;,
+    &quot;reference&quot;: &quot;control&quot;,
+    &quot;target&quot;: &quot;treated&quot;,
+    &quot;subjects&quot;: 4,
+    &quot;genes&quot;: 240,
+    &quot;planted_directions&quot;: {
+      &quot;up&quot;: 24,
+      &quot;down&quot;: 24,
+      &quot;stable&quot;: 168,
+      &quot;low&quot;: 24
+    },
+    &quot;files_sha256&quot;: {
+      &quot;counts.tsv&quot;: &quot;16686698d6dcd1bf0c69f1361afb91a546dd46a77bb287c55d6b757901a45320&quot;,
+      &quot;samples.tsv&quot;: &quot;dac304ba8335ec969836e4ddc76aa97cfc9315ad8f2f68e1e7f46b447ff33d67&quot;,
+      &quot;truth.tsv&quot;: &quot;77d6fa28ae31f33f0e4e3fa103df6a62a8dfd8979caa80c5a7d04718940ae216&quot;
+    }
+  },
+  &quot;raw_inputs&quot;: {
+    &quot;counts&quot;: {
+      &quot;filename&quot;: &quot;counts.tsv&quot;,
+      &quot;bytes&quot;: 9665,
+      &quot;sha256&quot;: &quot;16686698d6dcd1bf0c69f1361afb91a546dd46a77bb287c55d6b757901a45320&quot;
+    },
+    &quot;samples&quot;: {
+      &quot;filename&quot;: &quot;samples.tsv&quot;,
+      &quot;bytes&quot;: 287,
+      &quot;sha256&quot;: &quot;dac304ba8335ec969836e4ddc76aa97cfc9315ad8f2f68e1e7f46b447ff33d67&quot;
+    },
+    &quot;source&quot;: {
+      &quot;filename&quot;: &quot;source_receipt.json&quot;,
+      &quot;bytes&quot;: 624,
+      &quot;sha256&quot;: &quot;489543680d43673a92d057f773e9abc20892cbae334b8c0da13631b24d86a5e9&quot;
+    }
+  },
+  &quot;design_audit&quot;: {
+    &quot;filename&quot;: &quot;design_audit.json&quot;,
+    &quot;bytes&quot;: 3661,
+    &quot;sha256&quot;: &quot;7068631078337c70839842652be20ac5a26433e0bb380fe9eec98f9d79a62459&quot;
+  },
+  &quot;rejected_example_audit&quot;: {
+    &quot;filename&quot;: &quot;design_audit.json&quot;,
+    &quot;bytes&quot;: 2492,
+    &quot;sha256&quot;: &quot;6d7bf8c4adf41cbf468f4f7c570cb4bf85f2598f13aab3f1f12583277734b350&quot;
+  },
+  &quot;scientific_definition&quot;: {
+    &quot;canonical_sha256&quot;: {
+      &quot;counts&quot;: &quot;16686698d6dcd1bf0c69f1361afb91a546dd46a77bb287c55d6b757901a45320&quot;,
+      &quot;samples&quot;: &quot;dac304ba8335ec969836e4ddc76aa97cfc9315ad8f2f68e1e7f46b447ff33d67&quot;
+    },
+    &quot;contrast&quot;: {
+      &quot;reference&quot;: &quot;control&quot;,
+      &quot;target&quot;: &quot;treated&quot;,
+      &quot;design&quot;: &quot;~ subject_id + condition&quot;
+    },
+    &quot;model&quot;: {
+      &quot;formula&quot;: &quot;~ subject_id + condition&quot;,
+      &quot;rank&quot;: 5,
+      &quot;matrix_columns&quot;: 5,
+      &quot;residual_df&quot;: 3,
+      &quot;coefficients&quot;: [
+        &quot;Intercept&quot;,
+        &quot;subject_id_subject_0002_vs_subject_0001&quot;,
+        &quot;subject_id_subject_0003_vs_subject_0001&quot;,
+        &quot;subject_id_subject_0004_vs_subject_0001&quot;,
+        &quot;condition_target_vs_reference&quot;
+      ],
+      &quot;engine_contrast&quot;: [
+        &quot;condition&quot;,
+        &quot;target&quot;,
+        &quot;reference&quot;
+      ],
+      &quot;condition_levels&quot;: {
+        &quot;reference&quot;: &quot;control&quot;,
+        &quot;target&quot;: &quot;treated&quot;
+      },
+      &quot;subject_levels&quot;: {
+        &quot;subject_0001&quot;: &quot;pair-01&quot;,
+        &quot;subject_0002&quot;: &quot;pair-02&quot;,
+        &quot;subject_0003&quot;: &quot;pair-03&quot;,
+        &quot;subject_0004&quot;: &quot;pair-04&quot;
+      }
+    },
+    &quot;settings&quot;: {
+      &quot;count_filter&quot;: {
+        &quot;min_count&quot;: 10,
+        &quot;min_samples&quot;: 2
+      },
+      &quot;test&quot;: &quot;Wald&quot;,
+      &quot;normalization&quot;: &quot;median of ratios&quot;,
+      &quot;dispersion_requested&quot;: &quot;parametric&quot;,
+      &quot;dispersion_used&quot;: &quot;parametric&quot;,
+      &quot;cooks_cutoff&quot;: 28.237080837755,
+      &quot;independent_filtering&quot;: true,
+      &quot;p_adjustment&quot;: &quot;BH&quot;,
+      &quot;alpha&quot;: 0.05,
+      &quot;lfc_threshold&quot;: 0,
+      &quot;outlier_count_replacement&quot;: false,
+      &quot;shrinkage&quot;: false
+    }
+  },
+  &quot;scientific_fingerprint_sha256&quot;: &quot;a8f1d6fb558adbc6995509577d25b08898e207c440e4211ee914f2d442879055&quot;,
+  &quot;results&quot;: {
+    &quot;de_results.tsv&quot;: {
+      &quot;filename&quot;: &quot;de_results.tsv&quot;,
+      &quot;bytes&quot;: 28699,
+      &quot;sha256&quot;: &quot;0c660b30fcbfdb3390357ecef2b157c918a83fa8aa306f25ece2e0cd6b89d525&quot;
+    },
+    &quot;pca_scores.tsv&quot;: {
+      &quot;filename&quot;: &quot;pca_scores.tsv&quot;,
+      &quot;bytes&quot;: 606,
+      &quot;sha256&quot;: &quot;bc2b1365fd33cf455468bea1d14182669b93191fb30e9af4485477b452b08f01&quot;
+    },
+    &quot;sample_qc.tsv&quot;: {
+      &quot;filename&quot;: &quot;sample_qc.tsv&quot;,
+      &quot;bytes&quot;: 588,
+      &quot;sha256&quot;: &quot;0fbefa2f8fcbfa78093207b1324342f6b4d971b3a0275e89ddf38ac1badab791&quot;
+    },
+    &quot;fit_summary.json&quot;: {
+      &quot;filename&quot;: &quot;fit_summary.json&quot;,
+      &quot;bytes&quot;: 2071,
+      &quot;sha256&quot;: &quot;c88d0536e39dfae3085cf5965c0ce196534b299884920e8bc7e118a93420eb24&quot;
+    },
+    &quot;session_info.txt&quot;: {
+      &quot;filename&quot;: &quot;session_info.txt&quot;,
+      &quot;bytes&quot;: 1435,
+      &quot;sha256&quot;: &quot;76b9534ebb086d56746e9726778a4a07e857bb978a542e88307c477687dd8580&quot;
+    },
+    &quot;pca_scores.png&quot;: {
+      &quot;filename&quot;: &quot;pca_scores.png&quot;,
+      &quot;bytes&quot;: 6106,
+      &quot;sha256&quot;: &quot;e6214c64843acff2ad4951cb4e2e739f7a0284b1b820ac39f2397d3b9023780a&quot;
+    }
+  },
+  &quot;execution&quot;: {
+    &quot;runner&quot;: &quot;native&quot;,
+    &quot;workflow_revision&quot;: &quot;043684550f4f95ee6033335b1ff56ed20d62a643&quot;,
+    &quot;workflow_source_sha256&quot;: &quot;4769d0ac9ce6a5475d3f3ec7b90ef799d320663f13719e1accf4b25dfc148dfc&quot;,
+    &quot;workflow_files&quot;: {
+      &quot;main.nf&quot;: &quot;43df44ecf9afd1de417f2b4b94567e0794b42ace08a1e4d2dea34294a6e1d41e&quot;,
+      &quot;nextflow.config&quot;: &quot;c9d1aa2dfa9e01ea24228256c6833fce60c6263c912135c84ccd199599baa6b1&quot;,
+      &quot;validate.nf&quot;: &quot;d64949d2b695c58497397f1e394ad87b663fab80fa12b959e59cf37a2d2a3ab1&quot;,
+      &quot;fit.nf&quot;: &quot;c245a7356d67cb2b2c662521d4fd9d553049c48fbed754025990b3e0285c05f7&quot;,
+      &quot;report.nf&quot;: &quot;d97618bc4403db9a14e63493e580b4fb11cc67f6e783810d8782672313723770&quot;,
+      &quot;Dockerfile&quot;: &quot;f04cc0ff9aa4d248da041fe590bb4507ae27ac7113f6f8827dbf35760037c056&quot;,
+      &quot;validate.py&quot;: &quot;862944ef8f38a04b7e24691907cfaeaab87b114ac10d965105b489ee0ac9da4d&quot;,
+      &quot;fit_deseq2.R&quot;: &quot;a32e92437eb74c5a863bf1bf49f58c2945c11bd47f6e82e0fa22a939a5b2f567&quot;,
+      &quot;report.py&quot;: &quot;0160c1cb65bed1752a146c2e8ffa1aa9dce39553b80c2481ba8ed4a14b16233e&quot;,
+      &quot;run_local.py&quot;: &quot;a53ac044c57493037c3a866745ab452c71ff8b8167db8e379c1190cd7f8eb200&quot;
+    },
+    &quot;image&quot;: null,
+    &quot;nextflow_version&quot;: null,
+    &quot;python&quot;: &quot;3.14.0&quot;,
+    &quot;platform&quot;: &quot;Windows-11-10.0.26300-SP0&quot;,
+    &quot;fit_exit&quot;: 0,
+    &quot;fit_error&quot;: null,
+    &quot;fit_runtime&quot;: {
+      &quot;r&quot;: &quot;4.6.2&quot;,
+      &quot;platform&quot;: &quot;x86_64-w64-mingw32&quot;,
+      &quot;deseq2&quot;: &quot;1.54.0&quot;,
+      &quot;bioconductor&quot;: &quot;3.24.0&quot;,
+      &quot;elapsed_seconds&quot;: 10.45
+    },
+    &quot;generated_at_utc&quot;: &quot;2026-12-01T21:28:01.292695+00:00&quot;
+  }
+}</pre></details></div></section></main><footer><div class="wrap">Contrast Ledger v0.1.0 · Counts, paired design and reproducibility</div></footer></body></html>
