@@ -2,6 +2,8 @@
 
 Check a paired RNA-seq design before fitting it. Contrast Ledger shows the sample in each subject–condition cell, identifies incomplete pairs, and carries the exact contrast and input hashes through a DESeq2 result.
 
+In the seeded example, removing the treated sample for `pair-04` stops the fit and identifies the missing cell. Restoring it lets DESeq2 recover the direction of all 48 planted effects. The complete fixture fit and report took 13.2 seconds with the dependencies installed on the Windows reference machine. [Fixture execution record](release/native-fixture-checks.json)
+
 ## Open a report
 
 These HTML files open directly in a browser after downloading or cloning the project. Each report includes a downloadable run manifest and its original design audit.
