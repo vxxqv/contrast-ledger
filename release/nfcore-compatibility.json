@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "upstream_version": "2.0.0",
+  "revision": "30ed7741fc392127156c2fb10cfa3d69d216b54b",
+  "input_rows": 52636,
+  "object_rows": 31317,
+  "samples": 24,
+  "integer_values_compared": 751608,
+  "integer_mismatches": 0,
+  "distinct_source_animals": 24,
+  "paired_design_exit": 2,
+  "issue_codes": [
+    "INCOMPLETE_PAIR"
+  ],
+  "fitted": false,
+  "inputs_sha256": {
+    "public-run.rds": "0b670ef1d7e4b88e095aa0b424e463f257304dd60854a0a3c858bb0849a33d18",
+    "upstream-counts.tsv": "6447dfb1df95ab69c2214be7c38059cefdb8ba693f9808df866320624d3bf6b4",
+    "upstream-samples.tsv": "4fb405c431492dc93223e550c91ca76871c3613b39eff4d2a37f8cbd9c263161"
+  }
+}
