@@ -87,6 +87,20 @@ class ReportTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "canonical samples changed"):
             write_report(design / "design_audit.json", self.root / "report")
 
+    def test_report_checks_sha256_in_a_current_fit(self):
+        design = self.root / "design"
+        audit = validate(self.counts, self.samples, "control", "treated", design)
+        fit = self.root / "fit"
+        fit.mkdir()
+        (fit / "fit_summary.json").write_text(json.dumps({
+            "status": "fitted", "contrast": ["condition", "treated", "control"],
+            "feature_counts": {"raw": 2},
+            "canonical_sha256": {"counts": audit["canonical_inputs"]["counts"]["sha256"],
+                                 "samples": "0" * 64},
+        }), encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "different canonical samples"):
+            write_report(design / "design_audit.json", self.root / "report", fit_dir=fit)
+
 
 if __name__ == "__main__":
     unittest.main()
