@@ -126,8 +126,14 @@ def manifest_for(audit, audit_path, fit_dir, runner, revision, workflow_paths,
                 fit["feature_counts"]["raw"] != audit["dimensions"]["features_in_counts"]):
             raise ValueError("fit summary disagrees with the design audit")
         for table in ("counts", "samples"):
-            expected = md5((audit_path.parent / f"{table}.tsv").read_bytes(), usedforsecurity=False).hexdigest()
-            if fit["canonical_md5"][table] != expected:
+            if "canonical_sha256" in fit:
+                observed = fit["canonical_sha256"][table]
+                expected = audit["canonical_inputs"][table]["sha256"]
+            else:
+                observed = fit["canonical_md5"][table]
+                canonical = audit_path.parent / f"{table}.tsv"
+                expected = md5(canonical.read_bytes(), usedforsecurity=False).hexdigest()
+            if observed != expected:
                 raise ValueError(f"the fit was produced with different canonical {table}")
         results = {name: file_record(fit_dir / name) for name in RESULT_FILES}
         if fit["pca"].get("image") == "pca_scores.png":
