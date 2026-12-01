@@ -1,0 +1,265 @@
+{
+  "schema_version": 1,
+  "software": {
+    "name": "Contrast Ledger",
+    "version": "0.1.0"
+  },
+  "status": "fitted",
+  "data_kind": "parathyroid",
+  "source_receipt": {
+    "schema_version": 1,
+    "kind": "parathyroid",
+    "title": "Paired 48-hour DPN response in primary parathyroid cultures",
+    "accession": "GSE37211",
+    "study_doi": "10.1210/jc.2012-2484",
+    "package": "parathyroidSE",
+    "package_version": "1.42.0",
+    "package_license": "LGPL",
+    "time": "48h",
+    "contrast": {
+      "reference": "Control",
+      "target": "DPN"
+    },
+    "archive": {
+      "filename": "parathyroidSE_1.42.0.tar.gz",
+      "url": "https://bioconductor.posit.co/packages/3.19/data/experiment/src/contrib/parathyroidSE_1.42.0.tar.gz",
+      "bytes": 22274689,
+      "md5": "93362237b20d3720298e83f1f4fe9ab9",
+      "sha256": "25db86879db8e5df256c0ac17d1fff39332bf2e7ab72a9ae4557441083f56ca0"
+    },
+    "assay": {
+      "object": "parathyroidGenesSE",
+      "assay": "counts",
+      "member": "parathyroidSE/data/parathyroidGenesSE.RData",
+      "sha256": "ca4ebf41aa1ca7385a68b0287505f928780a8d66713dd93791e62371df77912f",
+      "features": 63193,
+      "runs": 27
+    },
+    "sample_mapping": [
+      {
+        "sample_id": "GSM913874",
+        "experiment": "SRX140504",
+        "subject_id": "1",
+        "condition": "Control",
+        "runs": [
+          "SRR479053"
+        ]
+      },
+      {
+        "sample_id": "GSM913876",
+        "experiment": "SRX140506",
+        "subject_id": "1",
+        "condition": "DPN",
+        "runs": [
+          "SRR479055"
+        ]
+      },
+      {
+        "sample_id": "GSM913880",
+        "experiment": "SRX140510",
+        "subject_id": "2",
+        "condition": "Control",
+        "runs": [
+          "SRR479059"
+        ]
+      },
+      {
+        "sample_id": "GSM913882",
+        "experiment": "SRX140512",
+        "subject_id": "2",
+        "condition": "DPN",
+        "runs": [
+          "SRR479062"
+        ]
+      },
+      {
+        "sample_id": "GSM913886",
+        "experiment": "SRX140516",
+        "subject_id": "3",
+        "condition": "Control",
+        "runs": [
+          "SRR479067"
+        ]
+      },
+      {
+        "sample_id": "GSM913888",
+        "experiment": "SRX140518",
+        "subject_id": "3",
+        "condition": "DPN",
+        "runs": [
+          "SRR479069"
+        ]
+      },
+      {
+        "sample_id": "GSM913891",
+        "experiment": "SRX140521",
+        "subject_id": "4",
+        "condition": "Control",
+        "runs": [
+          "SRR479072"
+        ]
+      },
+      {
+        "sample_id": "GSM913893",
+        "experiment": "SRX140523",
+        "subject_id": "4",
+        "condition": "DPN",
+        "runs": [
+          "SRR479074",
+          "SRR479075"
+        ]
+      }
+    ],
+    "technical_run_rule": "Sum integer counts within the same registered SRX biological sample.",
+    "exported_files_sha256": {
+      "counts": "d8845691cae198d8423d3b89ed4431d72a3500903d1a411bb878e9195e29bc74",
+      "samples": "492c024a4057d98fc022ab8fb0016565c7d3bda013fc4394f019fabc6269de99"
+    }
+  },
+  "raw_inputs": {
+    "counts": {
+      "filename": "counts.tsv",
+      "bytes": 2241746,
+      "sha256": "d8845691cae198d8423d3b89ed4431d72a3500903d1a411bb878e9195e29bc74"
+    },
+    "samples": {
+      "filename": "samples.tsv",
+      "bytes": 175,
+      "sha256": "492c024a4057d98fc022ab8fb0016565c7d3bda013fc4394f019fabc6269de99"
+    },
+    "source": {
+      "filename": "source_receipt.json",
+      "bytes": 2808,
+      "sha256": "67b72bb07a35491cd5b1a24ad4631e70647ac2c2db4bb348b1601f5830aa542f"
+    }
+  },
+  "design_audit": {
+    "filename": "design_audit.json",
+    "bytes": 5722,
+    "sha256": "bc75f321eddd4daa004e4afafa2bbb084892170b0cc523c96e832482aaa278d4"
+  },
+  "rejected_example_audit": null,
+  "scientific_definition": {
+    "canonical_sha256": {
+      "counts": "d8845691cae198d8423d3b89ed4431d72a3500903d1a411bb878e9195e29bc74",
+      "samples": "492c024a4057d98fc022ab8fb0016565c7d3bda013fc4394f019fabc6269de99"
+    },
+    "contrast": {
+      "reference": "Control",
+      "target": "DPN",
+      "design": "~ subject_id + condition"
+    },
+    "model": {
+      "formula": "~ subject_id + condition",
+      "rank": 5,
+      "matrix_columns": 5,
+      "residual_df": 3,
+      "coefficients": [
+        "Intercept",
+        "subject_id_subject_0002_vs_subject_0001",
+        "subject_id_subject_0003_vs_subject_0001",
+        "subject_id_subject_0004_vs_subject_0001",
+        "condition_target_vs_reference"
+      ],
+      "engine_contrast": [
+        "condition",
+        "target",
+        "reference"
+      ],
+      "condition_levels": {
+        "reference": "Control",
+        "target": "DPN"
+      },
+      "subject_levels": {
+        "subject_0001": "1",
+        "subject_0002": "2",
+        "subject_0003": "3",
+        "subject_0004": "4"
+      }
+    },
+    "settings": {
+      "count_filter": {
+        "min_count": 10,
+        "min_samples": 2
+      },
+      "test": "Wald",
+      "normalization": "median of ratios",
+      "dispersion_requested": "parametric",
+      "dispersion_used": "parametric",
+      "cooks_cutoff": 28.237080837755,
+      "independent_filtering": true,
+      "p_adjustment": "BH",
+      "alpha": 0.05,
+      "lfc_threshold": 0,
+      "outlier_count_replacement": false,
+      "shrinkage": false
+    }
+  },
+  "scientific_fingerprint_sha256": "563efa50d30b0afd3f805fff92f9c63416223a81e90b9b7099e7284e9449ccf9",
+  "results": {
+    "de_results.tsv": {
+      "filename": "de_results.tsv",
+      "bytes": 2168334,
+      "sha256": "39c72bf50e3b9a470e0d3fa14ac0b54724b75769fc7d341073aac378dd140916"
+    },
+    "pca_scores.tsv": {
+      "filename": "pca_scores.tsv",
+      "bytes": 495,
+      "sha256": "8e45117b44fe9af9065859d49632e813edf0ffadf698bceb5fb3889a988904e7"
+    },
+    "sample_qc.tsv": {
+      "filename": "sample_qc.tsv",
+      "bytes": 516,
+      "sha256": "8eb39deb4dd16d1c67b0b716d15f22a3aaa8574b3f5709d8039feb3dac7d913f"
+    },
+    "fit_summary.json": {
+      "filename": "fit_summary.json",
+      "bytes": 2049,
+      "sha256": "9e9b0d7c9b347cb1d9608587d80f2156558d7f3787a156046c7daa548c03f8cb"
+    },
+    "session_info.txt": {
+      "filename": "session_info.txt",
+      "bytes": 1435,
+      "sha256": "76b9534ebb086d56746e9726778a4a07e857bb978a542e88307c477687dd8580"
+    },
+    "pca_scores.png": {
+      "filename": "pca_scores.png",
+      "bytes": 6743,
+      "sha256": "978c0872db44534abd6e631b76845e97c50b6c7da43fd1101d7f690e60bc9ea7"
+    }
+  },
+  "execution": {
+    "runner": "native",
+    "workflow_revision": "02197333bbc00e2a9f0d38c4cf75e19b12af2d0c",
+    "workflow_source_sha256": "92c514ee06224aeb4caca0d5e1c05f36d2016f8ee3ec6cc1f729dc2b5ddd07e7",
+    "workflow_files": {
+      "main.nf": "c07bcaea4d859af9acf2e0ec0d4a202735958e66180711e701c0b4dd6d96bf5f",
+      "nextflow.config": "c9d1aa2dfa9e01ea24228256c6833fce60c6263c912135c84ccd199599baa6b1",
+      "validate.nf": "875478e9ecd1c1549add13f41af6c017bcef907aad5f81995c56a100eafc000f",
+      "fit.nf": "c245a7356d67cb2b2c662521d4fd9d553049c48fbed754025990b3e0285c05f7",
+      "report.nf": "d97618bc4403db9a14e63493e580b4fb11cc67f6e783810d8782672313723770",
+      "Dockerfile": "f04cc0ff9aa4d248da041fe590bb4507ae27ac7113f6f8827dbf35760037c056",
+      "validate.py": "940a769e4cd8d0b1d9b5ef104c5465e4cb9913de2c8b6721e773c35a3901f157",
+      "fit_deseq2.R": "f08af476703d54594c81082158dab10758ac4201890c22ebc3c87692dabd5225",
+      "report.py": "24b2eac5abbf7a9be243b5768cdc2fc8cffa22ac1a2e923b873bd947602c436c",
+      "run_local.py": "a53ac044c57493037c3a866745ab452c71ff8b8167db8e379c1190cd7f8eb200",
+      "source.json": "45830f9f14e725c16944de3bde356ae2b5e9565d0664fe4b72c290b2d73b4088",
+      "export_airway.R": "7fab2e4dab89854c63ede643e537cac9d1cd9d10b0ca6af38a88a2b29531c262",
+      "export_parathyroid.R": "1022772c9df5cbf55d571c0d77ccd0438816ba42961afac00c7a54d85d7f7417"
+    },
+    "image": null,
+    "nextflow_version": null,
+    "python": "3.14.0",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "fit_exit": 0,
+    "fit_error": null,
+    "fit_runtime": {
+      "r": "4.6.2",
+      "platform": "x86_64-w64-mingw32",
+      "deseq2": "1.54.0",
+      "bioconductor": "3.24.0",
+      "elapsed_seconds": 18.22
+    },
+    "generated_at_utc": "2026-12-01T23:13:52.646657+00:00"
+  }
+}
