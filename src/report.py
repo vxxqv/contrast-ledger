@@ -195,7 +195,7 @@ def number(value, spec=".3g"):
 
 def read_rows(path):
     with path.open(newline="", encoding="utf-8") as stream:
-        return list(csv.DictReader(stream, delimiter="\t"))
+        return list(csv.DictReader(stream, delimiter="\t", quoting=csv.QUOTE_NONE))
 
 
 def pair_card(audit, label, prefix):
