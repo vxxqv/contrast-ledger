@@ -1,0 +1,128 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Contrast Ledger fitted-run comparison",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "status",
+    "scientific_fingerprint_sha256",
+    "tolerance",
+    "raw_inputs_identical",
+    "same_execution_lane",
+    "tables"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "status": {
+      "enum": [
+        "equivalent",
+        "different"
+      ]
+    },
+    "scientific_fingerprint_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "tolerance": {
+      "type": "object",
+      "required": [
+        "relative",
+        "absolute",
+        "exact_integer_columns"
+      ],
+      "properties": {
+        "relative": {
+          "type": "number",
+          "minimum": 0
+        },
+        "absolute": {
+          "type": "number",
+          "minimum": 0
+        },
+        "exact_integer_columns": {
+          "type": "array",
+          "minItems": 0,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "raw_inputs_identical": {
+      "type": "boolean"
+    },
+    "same_execution_lane": {
+      "type": "boolean"
+    },
+    "tables": {
+      "type": "object",
+      "required": [
+        "de_results.tsv",
+        "sample_qc.tsv",
+        "pca_scores.tsv"
+      ],
+      "properties": {
+        "de_results.tsv": {
+          "$ref": "#/$defs/summary"
+        },
+        "sample_qc.tsv": {
+          "$ref": "#/$defs/summary"
+        },
+        "pca_scores.tsv": {
+          "$ref": "#/$defs/summary"
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "summary": {
+      "type": "object",
+      "required": [
+        "rows",
+        "numeric_fields_compared",
+        "max_absolute_delta",
+        "differing_fields",
+        "first_differing_fields"
+      ],
+      "properties": {
+        "rows": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "numeric_fields_compared": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "max_absolute_delta": {
+          "type": "number",
+          "minimum": 0
+        },
+        "differing_fields": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "first_differing_fields": {
+          "type": "array",
+          "minItems": 0,
+          "maxItems": 10,
+          "items": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}
