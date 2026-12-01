@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "kind": "parathyroid",
+  "title": "Paired 48-hour DPN response in primary parathyroid cultures",
+  "accession": "GSE37211",
+  "study_doi": "10.1210/jc.2012-2484",
+  "study_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE37211",
+  "package": "parathyroidSE",
+  "package_version": "1.42.0",
+  "package_license": "LGPL",
+  "package_doi": "10.18129/B9.bioc.parathyroidSE",
+  "construction_vignette": "https://bioconductor.posit.co/packages/3.19/data/experiment/vignettes/parathyroidSE/inst/doc/parathyroidSE.pdf",
+  "archive": {
+    "filename": "parathyroidSE_1.42.0.tar.gz",
+    "url": "https://bioconductor.posit.co/packages/3.19/data/experiment/src/contrib/parathyroidSE_1.42.0.tar.gz",
+    "bytes": 22274689,
+    "md5": "93362237b20d3720298e83f1f4fe9ab9",
+    "sha256": "25db86879db8e5df256c0ac17d1fff39332bf2e7ab72a9ae4557441083f56ca0"
+  },
+  "assay": {
+    "object": "parathyroidGenesSE",
+    "assay": "counts",
+    "member": "parathyroidSE/data/parathyroidGenesSE.RData",
+    "sha256": "ca4ebf41aa1ca7385a68b0287505f928780a8d66713dd93791e62371df77912f",
+    "features": 63193,
+    "runs": 27
+  },
+  "exported_tsv_sha256": {
+    "counts": "d8845691cae198d8423d3b89ed4431d72a3500903d1a411bb878e9195e29bc74",
+    "samples": "492c024a4057d98fc022ab8fb0016565c7d3bda013fc4394f019fabc6269de99"
+  },
+  "time": "48h",
+  "contrast": {
+    "reference": "Control",
+    "target": "DPN"
+  },
+  "sample_mapping": [
+    {
+      "sample_id": "GSM913874",
+      "experiment": "SRX140504",
+      "subject_id": "1",
+      "condition": "Control",
+      "runs": [
+        "SRR479053"
+      ]
+    },
+    {
+      "sample_id": "GSM913876",
+      "experiment": "SRX140506",
+      "subject_id": "1",
+      "condition": "DPN",
+      "runs": [
+        "SRR479055"
+      ]
+    },
+    {
+      "sample_id": "GSM913880",
+      "experiment": "SRX140510",
+      "subject_id": "2",
+      "condition": "Control",
+      "runs": [
+        "SRR479059"
+      ]
+    },
+    {
+      "sample_id": "GSM913882",
+      "experiment": "SRX140512",
+      "subject_id": "2",
+      "condition": "DPN",
+      "runs": [
+        "SRR479062"
+      ]
+    },
+    {
+      "sample_id": "GSM913886",
+      "experiment": "SRX140516",
+      "subject_id": "3",
+      "condition": "Control",
+      "runs": [
+        "SRR479067"
+      ]
+    },
+    {
+      "sample_id": "GSM913888",
+      "experiment": "SRX140518",
+      "subject_id": "3",
+      "condition": "DPN",
+      "runs": [
+        "SRR479069"
+      ]
+    },
+    {
+      "sample_id": "GSM913891",
+      "experiment": "SRX140521",
+      "subject_id": "4",
+      "condition": "Control",
+      "runs": [
+        "SRR479072"
+      ]
+    },
+    {
+      "sample_id": "GSM913893",
+      "experiment": "SRX140523",
+      "subject_id": "4",
+      "condition": "DPN",
+      "runs": [
+        "SRR479074",
+        "SRR479075"
+      ]
+    }
+  ]
+}
