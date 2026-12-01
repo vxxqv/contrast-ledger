@@ -1,8 +1,8 @@
 #!/usr/bin/env Rscript
 
 args <- commandArgs(trailingOnly = TRUE)
-if (length(args) != 1L) {
-    stop("Usage: Rscript --vanilla scripts/install_r_deps.R LIBRARY_DIR", call. = FALSE)
+if (!length(args) || length(args) > 2L || (length(args) == 2L && args[[2L]] != "--sensitivity")) {
+    stop("Usage: Rscript --vanilla scripts/install_r_deps.R LIBRARY_DIR [--sensitivity]", call. = FALSE)
 }
 if (getRversion() < "4.6.0" || getRversion() >= "4.7.0") {
     stop("Use R 4.6 for the Bioconductor 3.24 analysis environment.", call. = FALSE)
@@ -19,6 +19,9 @@ if (library_dir %in% normalizePath(system_dirs, winslash = "/", mustWork = TRUE)
 }
 .libPaths(library_dir, include.site = FALSE)
 expected <- c(BiocVersion = "3.24.0", DESeq2 = "1.54.0", jsonlite = "2.0.0")
+if (length(args) == 2L) {
+    expected <- c(expected, edgeR = "5.0.0", limma = "4.0.0", statmod = "1.5.2")
+}
 installed <- installed.packages(lib.loc = library_dir)
 missing <- setdiff(names(expected), installed[, "Package"])
 present <- intersect(names(expected), installed[, "Package"])
