@@ -141,7 +141,7 @@ def build(case, run, methods, influence, out, truth_path=None, hgnc_path=None):
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--case", choices=["airway", "fixture"], required=True)
+    p.add_argument("--case", choices=["airway", "parathyroid", "fixture"], required=True)
     for name in ("run", "methods", "influence", "out"):
         p.add_argument("--" + name, type=Path, required=True)
     p.add_argument("--truth", type=Path)
