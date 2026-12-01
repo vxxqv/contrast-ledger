@@ -17,7 +17,9 @@ main <- function(args) {
     out <- args[[2L]]
     if (file.exists(out)) stop("Output directory already exists: ", out, call. = FALSE)
     md5 <- function(path) unname(tools::md5sum(path)[[1L]])
-    if (file.info(archive)$size != lock$archive$bytes || md5(archive) != lock$archive$md5) {
+    sha256 <- function(path) unname(tools::sha256sum(path)[[1L]])
+    if (file.info(archive)$size != lock$archive$bytes || md5(archive) != lock$archive$md5 ||
+        sha256(archive) != lock$archive$sha256) {
         stop("The archive does not match the pinned Bioconductor airway release.", call. = FALSE)
     }
 
@@ -28,7 +30,8 @@ main <- function(args) {
     member <- lock$assay$archive_member
     utils::untar(archive, files = member, exdir = scratch)
     original <- file.path(scratch, member)
-    if (!file.exists(original) || md5(original) != lock$assay$archive_member_md5) {
+    if (!file.exists(original) || md5(original) != lock$assay$archive_member_md5 ||
+        sha256(original) != lock$assay$archive_member_sha256) {
         stop("Original airway RData member failed verification.", call. = FALSE)
     }
     # Load the S4 class definitions before deserializing the pinned object.
@@ -78,6 +81,8 @@ main <- function(args) {
         assay = lock$assay,
         archive_md5_verified = TRUE,
         member_md5_verified = TRUE,
+        archive_sha256_verified = TRUE,
+        member_sha256_verified = TRUE,
         contrast = lock$contrast,
         sample_mapping = lock$sample_mapping,
         exported_files_md5 = list(counts = md5(counts_path), samples = md5(samples_path))
