@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "pipeline": "nf-core/differentialabundance",
+  "version": "2.0.0",
+  "revision": "30ed7741fc392127156c2fb10cfa3d69d216b54b",
+  "release": "https://github.com/nf-core/differentialabundance/releases/tag/2.0.0",
+  "execution_parameters": "https://nf-core-awsmegatests.s3.eu-west-1.amazonaws.com/differentialabundance/results-30ed7741fc392127156c2fb10cfa3d69d216b54b/pipeline_info/params_2026-06-23_10-21-00.json",
+  "input_source": "https://github.com/nf-core/test-datasets/tree/96f0de878b5a5758e0ab5d0a461a6a00c5bf24f3",
+  "terms": {
+    "input_repository_license": "https://raw.githubusercontent.com/nf-core/test-datasets/96f0de878b5a5758e0ab5d0a461a6a00c5bf24f3/LICENSE",
+    "pipeline": "https://github.com/nf-core/differentialabundance/blob/2.0.0/LICENSE",
+    "redistribution": "Source inputs and the public run object are fetched on demand. Only checksums, descriptive counts and verification results are included here."
+  },
+  "files": [
+    {
+      "name": "public-run.rds",
+      "bytes": 27520485,
+      "sha256": "0b670ef1d7e4b88e095aa0b424e463f257304dd60854a0a3c858bb0849a33d18",
+      "url": "https://nf-core-awsmegatests.s3.eu-west-1.amazonaws.com/differentialabundance/results-30ed7741fc392127156c2fb10cfa3d69d216b54b/other/deseq2/deseq2_rnaseq_gsea,deseq2_rnaseq_gprofiler2/Condition_treatment_Control_Treated_study.dds.rld.rds"
+    },
+    {
+      "name": "upstream-counts.tsv",
+      "bytes": 4724309,
+      "sha256": "6447dfb1df95ab69c2214be7c38059cefdb8ba693f9808df866320624d3bf6b4",
+      "url": "https://raw.githubusercontent.com/nf-core/test-datasets/96f0de878b5a5758e0ab5d0a461a6a00c5bf24f3/testdata/rnaseq_featurecounts_merged_gene_counts.tsv"
+    },
+    {
+      "name": "upstream-samples.tsv",
+      "bytes": 3353,
+      "sha256": "4fb405c431492dc93223e550c91ca76871c3613b39eff4d2a37f8cbd9c263161",
+      "url": "https://raw.githubusercontent.com/nf-core/test-datasets/96f0de878b5a5758e0ab5d0a461a6a00c5bf24f3/testdata/rnaseq_featurecounts_sample_preparations.tsv"
+    }
+  ]
+}
