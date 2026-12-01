@@ -5,9 +5,18 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 from discoveries import interval, mask
+sys.path.insert(0, str(ROOT / "scripts"))
+from discovery_audit import audit
 
 
 class DiscoveryGroups(unittest.TestCase):
+    def test_released_fixture_uses_common_subject_and_direction(self):
+        result = audit(ROOT / "web/downloads/fixture-tables.zip")
+        ids = [g for v in result["patterns"].values() for g in v["gene_ids"]]
+        self.assertEqual(len(ids), len(set(ids)))
+        self.assertEqual(len(ids) + len(result["unassessed_features"]), result["observed_features"])
+        self.assertEqual(result["observed_features"], 216)
+
     def test_all_eight_disjoint_intersections(self):
         for expected in range(8):
             q = [.05 if expected & (1 << i) else .051 for i in range(3)]
