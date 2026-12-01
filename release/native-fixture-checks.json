@@ -2,90 +2,90 @@
   "schema_version": 1,
   "execution": "native Python and R",
   "status": "passed",
-  "started_at_utc": "2026-12-01T21:52:56.239412+00:00",
+  "started_at_utc": "2026-12-01T23:13:31.784510+00:00",
   "checks": [
     {
       "check": "generate",
       "actual_exit": 0,
       "expected_exit": 0,
-      "elapsed_seconds": 0.249,
+      "elapsed_seconds": 0.373,
       "log": "generate.log"
     },
     {
       "check": "broken",
       "actual_exit": 2,
       "expected_exit": 2,
-      "elapsed_seconds": 0.569,
+      "elapsed_seconds": 0.597,
       "log": "broken.log"
     },
     {
       "check": "first",
       "actual_exit": 0,
       "expected_exit": 0,
-      "elapsed_seconds": 12.271,
+      "elapsed_seconds": 11.794,
       "log": "first.log"
     },
     {
       "check": "repeat",
       "actual_exit": 0,
       "expected_exit": 0,
-      "elapsed_seconds": 11.909,
+      "elapsed_seconds": 11.283,
       "log": "repeat.log"
     },
     {
       "check": "reordered",
       "actual_exit": 0,
       "expected_exit": 0,
-      "elapsed_seconds": 11.836,
+      "elapsed_seconds": 10.506,
       "log": "reordered.log"
     },
     {
       "check": "repeat-parity",
       "actual_exit": 0,
       "expected_exit": 0,
-      "elapsed_seconds": 0.288,
+      "elapsed_seconds": 0.192,
       "log": "repeat-parity.log"
     },
     {
       "check": "reordered-parity",
       "actual_exit": 0,
       "expected_exit": 0,
-      "elapsed_seconds": 0.202,
+      "elapsed_seconds": 0.179,
       "log": "reordered-parity.log"
     },
     {
       "check": "direct-baseline",
       "actual_exit": 0,
       "expected_exit": 0,
-      "elapsed_seconds": 10.81,
+      "elapsed_seconds": 10.523,
       "log": "direct-baseline.log"
     },
     {
       "check": "reverse",
       "actual_exit": 0,
       "expected_exit": 0,
-      "elapsed_seconds": 11.671,
+      "elapsed_seconds": 11.319,
       "log": "reverse.log"
     },
     {
       "check": "opposite-estimand",
       "actual_exit": 2,
       "expected_exit": 2,
-      "elapsed_seconds": 0.178,
+      "elapsed_seconds": 0.184,
       "log": "opposite-estimand.log"
     },
     {
       "check": "label-roundtrip",
       "actual_exit": 0,
       "expected_exit": 0,
-      "elapsed_seconds": 11.148,
+      "elapsed_seconds": 10.902,
       "log": "label-roundtrip.log"
     },
     {
       "check": "tampered-canonical",
       "actual_exit": 1,
       "expected_exit": 1,
-      "elapsed_seconds": 0.507,
+      "elapsed_seconds": 0.361,
       "log": "tampered-canonical.log"
     }
   ]
