@@ -11,7 +11,7 @@ from analysis_tools import compare_definitions
 from compare_runs import compare, read_manifest
 
 
-def build(cases, fixture, benchmark, patch, out):
+def build(cases, fixture, benchmark, patch, out, pair_signal=None):
     contrasts = []
     for right, label in (("repeat", "Repeat fit"), ("reordered", "Reversed input order"), ("reverse", "Reversed contrast")):
         left_dir, right_dir = fixture / "first", fixture / right
@@ -28,6 +28,13 @@ def build(cases, fixture, benchmark, patch, out):
     if len(design["cases"]) != 12 or experiments["data_kind"] != "seeded_benchmark":
         raise ValueError("invalid example or benchmark registry")
     payload = {"cases": design["cases"], "benchmark": experiments, "comparisons": contrasts}
+    if pair_signal:
+        signal = json.loads(pair_signal.read_bytes())
+        scenario = next(row for row in experiments["scenarios"] if row["case"] == "pair-specific")
+        if (signal["truth_sha256"] != scenario["truth_sha256"] or signal["seed"] != scenario["seed"] or
+                len(signal["fits"]) != 4 or signal["data_kind"] != "seeded_benchmark"):
+            raise ValueError("The pair-specific verification differs from the registered benchmark.")
+        payload["pair_signal"] = signal
     value = json.dumps(payload, separators=(",", ":"), ensure_ascii=True, allow_nan=False).replace("<", "\\u003c")
     with out.open("x", encoding="utf-8", newline="\n") as sink:
         sink.write("globalThis.CL_EXAMPLES=" + value + ";\n")
@@ -37,5 +44,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     for key in ("cases", "fixture", "benchmark", "patch", "out"):
         parser.add_argument("--" + key, type=Path, required=True)
+    parser.add_argument("--pair-signal", type=Path, help="Measured planted-pair deletion receipt")
     args = parser.parse_args()
-    build(args.cases, args.fixture, args.benchmark, args.patch, args.out)
+    build(args.cases, args.fixture, args.benchmark, args.patch, args.out, args.pair_signal)
