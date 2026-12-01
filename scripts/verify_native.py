@@ -95,21 +95,44 @@ def verify(out, rscript):
         if any(normal[name] * reverse[name] >= 0 for name in (f"fixture-{i:03d}" for i in range(1, 49))):
             raise RuntimeError("a planted effect did not change sign when the contrast was reversed")
 
-        punctuation = out / "punctuation-input"
-        punctuation.mkdir()
-        shutil.copyfile(fixture / "counts.tsv", punctuation / "counts.tsv")
+        label_case = out / "label-roundtrip-input"
+        label_case.mkdir()
+        old_sample, new_sample = "pair-03-control", "échantillon-β"
+        old_gene, new_gene = "fixture-001", "gène-α"
+        counts_text = (fixture / "counts.tsv").read_text(encoding="utf-8")
+        (label_case / "counts.tsv").write_text(
+            counts_text.replace(old_sample, new_sample).replace(old_gene, new_gene),
+            encoding="utf-8", newline="\n",
+        )
         original_samples = (fixture / "samples.tsv").read_text(encoding="utf-8")
         changed_samples = original_samples.replace("\tpair-01\t", "\tvisit.A\t").replace("\tpair-02\t", "\tvisit-A\t")
         changed_samples = changed_samples.replace("\tcontrol\n", "\tphase.A\n").replace("\ttreated\n", "\tphase-A\n")
-        (punctuation / "samples.tsv").write_text(changed_samples, encoding="utf-8", newline="\n")
-        local("punctuation", punctuation, reference="phase.A", target="phase-A")
-        updated = signed_effects(out / "punctuation/fit/de_results.tsv")
+        changed_samples = changed_samples.replace(old_sample, new_sample).replace("\tpair-03\t", "\tسلسلة-α\t")
+        (label_case / "samples.tsv").write_text(changed_samples, encoding="utf-8", newline="\n")
+        local("label-roundtrip", label_case, reference="phase.A", target="phase-A")
+        updated = signed_effects(out / "label-roundtrip/fit/de_results.tsv")
+        updated[old_gene] = updated.pop(new_gene)
         if updated.keys() != normal.keys() or any(not math.isclose(updated[key], normal[key], rel_tol=1e-5, abs_tol=1e-6)
                                                   for key in normal):
-            raise RuntimeError("renaming subject and condition labels changed the fitted effects")
-        qc = (out / "punctuation/fit/sample_qc.tsv").read_text(encoding="utf-8")
-        if not all(label in qc for label in ("visit.A", "visit-A", "phase.A", "phase-A")):
+            raise RuntimeError("renaming input labels changed the fitted effects")
+        qc = (out / "label-roundtrip/fit/sample_qc.tsv").read_text(encoding="utf-8")
+        if not all(label in qc for label in ("visit.A", "visit-A", new_sample, "سلسلة-α", "phase.A", "phase-A")):
             raise RuntimeError("sample QC did not preserve the original labels")
+
+        tampered = out / "tampered-design"
+        shutil.copytree(out / "first/design", tampered)
+        path = tampered / "counts.tsv"
+        rows = path.read_text(encoding="utf-8").splitlines()
+        cells = rows[1].split("\t")
+        cells[1] = str(int(cells[1]) + 1)
+        rows[1] = "\t".join(cells)
+        path.write_text("\n".join(rows) + "\n", encoding="utf-8", newline="\n")
+        run("tampered-canonical", [rscript, "--vanilla", ROOT / "src/fit_deseq2.R",
+                                   tampered, out / "tampered-fit"], expect=1)
+        if (out / "tampered-fit").exists() or "failed SHA-256 verification" not in (
+            out / "tampered-canonical.log"
+        ).read_text(encoding="utf-8"):
+            raise RuntimeError("the fitter did not reject the modified count bytes before fitting")
         status = "passed"
     finally:
         receipt = {"schema_version": 1, "execution": "native Python and R", "status": status,
