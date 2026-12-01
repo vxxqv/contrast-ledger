@@ -62,10 +62,12 @@ workflow {
     def optional_audit = params.comparison_audit ? [params.comparison_audit] : []
     def implementation = [
         'main.nf', 'nextflow.config', 'modules/validate.nf', 'modules/fit.nf', 'modules/report.nf',
-        'containers/Dockerfile', 'src/validate.py', 'src/fit_deseq2.R', 'src/report.py', 'scripts/run_local.py'
+        'containers/Dockerfile', 'src/validate.py', 'src/fit_deseq2.R', 'src/report.py', 'scripts/run_local.py',
+        'data/airway/source.json', 'scripts/export_airway.R'
     ].collect { item -> projectDir.resolve(item) }
 
-    VALIDATE(params.counts, params.samples, source, validator, params.reference, params.target)
+    VALIDATE(params.counts, params.samples, source, validator, projectDir.resolve('data/airway/source.json'),
+             params.reference, params.target)
     FIT(VALIDATE.out.design, fitter)
     REPORT(VALIDATE.out.design, FIT.out.fit, optional_audit, [reporter, validator], implementation,
            params.container_image, params.revision, nextflow.version.toString())
