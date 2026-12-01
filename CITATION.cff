@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "Please cite this software and the data and methods used for your case."
+type: software
+title: Contrast Ledger
+version: 0.1.0
+authors:
+  - family-names: Patni
+    given-names: Vivaan
+license: MIT
+abstract: "A reproducible paired RNA-seq workflow that checks counts, pairing and contrast direction before a DESeq2 fit."
+keywords:
+  - paired design
+  - RNA-seq
+  - differential expression
+  - reproducibility
+references:
+  - type: article
+    title: Moderated estimation of fold change and dispersion for RNA-seq data with DESeq2
+    authors:
+      - {family-names: Love, given-names: Michael I.}
+      - {family-names: Huber, given-names: Wolfgang}
+      - {family-names: Anders, given-names: Simon}
+    year: 2014
+    doi: 10.1186/s13059-014-0550-8
