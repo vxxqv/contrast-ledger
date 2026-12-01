@@ -203,6 +203,15 @@ def read_source(path, counts_record, samples_record, counts_md5, samples_md5, is
                 raise ValueError("inputs or source metadata differ from the locked original airway assay")
             expected = source["exported_files_md5"]
             observed = {"counts": counts_md5, "samples": samples_md5}
+        elif source.get("kind") == "parathyroid":
+            lock_path = Path(__file__).resolve().parents[1] / "data/parathyroid/source.json"
+            lock = json.loads(lock_path.read_bytes())
+            keys = ("accession", "study_doi", "package_version", "archive", "assay", "sample_mapping", "time", "contrast")
+            if (any(source.get(key) != lock[key] for key in keys) or
+                    source.get("exported_files_sha256") != lock["exported_tsv_sha256"]):
+                raise ValueError("source metadata differ from the registered 48-hour parathyroid case")
+            expected = lock["exported_tsv_sha256"]
+            observed = {"counts": (counts_record or {}).get("sha256"), "samples": (samples_record or {}).get("sha256")}
         elif source.get("kind") == "nfcore_differentialabundance":
             if (source.get("upstream_pipeline") != "nf-core/differentialabundance" or
                     source.get("supported_upstream_version") != "2.0.0" or source.get("adapter_version") != 1 or
