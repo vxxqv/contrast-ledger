@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "execution": "native Python and R",
+  "status": "passed",
+  "started_at_utc": "2026-12-01T21:32:31.356477+00:00",
+  "checks": [
+    {
+      "check": "generate",
+      "actual_exit": 0,
+      "expected_exit": 0,
+      "elapsed_seconds": 0.258,
+      "log": "generate.log"
+    },
+    {
+      "check": "broken",
+      "actual_exit": 2,
+      "expected_exit": 2,
+      "elapsed_seconds": 0.565,
+      "log": "broken.log"
+    },
+    {
+      "check": "first",
+      "actual_exit": 0,
+      "expected_exit": 0,
+      "elapsed_seconds": 13.214,
+      "log": "first.log"
+    },
+    {
+      "check": "repeat",
+      "actual_exit": 0,
+      "expected_exit": 0,
+      "elapsed_seconds": 13.219,
+      "log": "repeat.log"
+    },
+    {
+      "check": "reordered",
+      "actual_exit": 0,
+      "expected_exit": 0,
+      "elapsed_seconds": 12.48,
+      "log": "reordered.log"
+    },
+    {
+      "check": "repeat-parity",
+      "actual_exit": 0,
+      "expected_exit": 0,
+      "elapsed_seconds": 0.198,
+      "log": "repeat-parity.log"
+    },
+    {
+      "check": "reordered-parity",
+      "actual_exit": 0,
+      "expected_exit": 0,
+      "elapsed_seconds": 0.192,
+      "log": "reordered-parity.log"
+    },
+    {
+      "check": "direct-baseline",
+      "actual_exit": 0,
+      "expected_exit": 0,
+      "elapsed_seconds": 11.337,
+      "log": "direct-baseline.log"
+    },
+    {
+      "check": "reverse",
+      "actual_exit": 0,
+      "expected_exit": 0,
+      "elapsed_seconds": 12.715,
+      "log": "reverse.log"
+    },
+    {
+      "check": "opposite-estimand",
+      "actual_exit": 2,
+      "expected_exit": 2,
+      "elapsed_seconds": 0.298,
+      "log": "opposite-estimand.log"
+    },
+    {
+      "check": "label-roundtrip",
+      "actual_exit": 0,
+      "expected_exit": 0,
+      "elapsed_seconds": 11.997,
+      "log": "label-roundtrip.log"
+    },
+    {
+      "check": "tampered-canonical",
+      "actual_exit": 1,
+      "expected_exit": 1,
+      "elapsed_seconds": 0.55,
+      "log": "tampered-canonical.log"
+    }
+  ]
+}
