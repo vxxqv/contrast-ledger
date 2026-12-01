@@ -41,7 +41,7 @@ def write_json(path, data):
 
 def write_tsv(path, header, rows):
     with path.open("x", newline="", encoding="utf-8") as stream:
-        writer = csv.writer(stream, delimiter="\t", lineterminator="\n", quoting=csv.QUOTE_NONE)
+        writer = csv.writer(stream, delimiter="\t", lineterminator="\n", quoting=csv.QUOTE_NONE, quotechar=None)
         writer.writerow(header)
         writer.writerows(rows)
 
@@ -52,7 +52,10 @@ def read_table(path, table, issues):
     try:
         if not path.is_file() or path.stat().st_size > MAX_TABLE_BYTES:
             raise ValueError("expected a regular TSV of at most 128 MiB")
-        raw = path.read_bytes()
+        with path.open("rb") as stream:
+            raw = stream.read(MAX_TABLE_BYTES + 1)
+        if len(raw) > MAX_TABLE_BYTES:
+            raise ValueError("TSV exceeds 128 MiB")
         record = {"filename": path.name, "bytes": len(raw), "sha256": sha256(raw).hexdigest()}
         digest_md5 = md5(raw, usedforsecurity=False).hexdigest()
         text = io.StringIO(raw.decode("utf-8-sig"), newline="")
@@ -182,7 +185,7 @@ def read_source(path, counts_record, samples_record, counts_md5, samples_md5, is
             raise ValueError("expected a source receipt JSON of at most 128 KiB")
         raw = path.read_bytes()
         record = {"filename": path.name, "bytes": len(raw), "sha256": sha256(raw).hexdigest()}
-        source = json.loads(raw.decode("utf-8"))
+        source = json.loads(raw.decode("utf-8"), parse_constant=reject_json_constant)
         if not isinstance(source, dict) or source.get("schema_version") != 1:
             raise ValueError("expected a version 1 source receipt")
         if source.get("kind") == "fixture":
@@ -200,6 +203,10 @@ def read_source(path, counts_record, samples_record, counts_md5, samples_md5, is
         issues.add("SOURCE_RECEIPT_MISMATCH", str(error), "source")
         return None, None
     return source, record
+
+
+def reject_json_constant(value):
+    raise ValueError(f"{value} is not a valid JSON value in a source receipt")
 
 
 def validate(counts_path, samples_path, reference, target, out, source_path=None):
