@@ -36,7 +36,7 @@ def case(groups, ids, universe, selected):
                                                           for r in observed]}
 
 
-def build(hgnc, airway, fixture, truth, out):
+def build(hgnc, airway, fixture, truth, out, parathyroid=None):
     labels = locked_mapping(hgnc)
     groups = defaultdict(set)
     with hgnc.open(encoding="utf-8", newline="") as stream:
@@ -52,6 +52,8 @@ def build(hgnc, airway, fixture, truth, out):
             fgroups["Planted " + row["planted_direction"]].add(gene)
             fgroups["Alternating " + ("odd" if i % 2 == 0 else "even")].add(gene)
     payload = {"airway": case(groups,*measured(airway)), "fixture": case(fgroups,*measured(fixture))}
+    if parathyroid:
+        payload["parathyroid"] = case(groups, *measured(parathyroid))
     text = json.dumps(payload, allow_nan=False, separators=(",", ":"), ensure_ascii=True).replace("<", "\\u003c")
     with out.open("x", encoding="utf-8", newline="\n") as file:
         file.write("globalThis.CL_FAMILIES=" + text + ";\n")
@@ -63,5 +65,6 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     for name in ("hgnc", "airway", "fixture", "truth", "out"):
         p.add_argument("--"+name, type=Path, required=True)
+    p.add_argument("--parathyroid", type=Path, help="Second public study DESeq2 results")
     a=p.parse_args()
-    build(a.hgnc, a.airway, a.fixture, a.truth, a.out)
+    build(a.hgnc, a.airway, a.fixture, a.truth, a.out, a.parathyroid)
