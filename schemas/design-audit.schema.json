@@ -1,0 +1,131 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:contrast-ledger:design-audit:1",
+  "title": "Contrast Ledger design audit",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version", "status", "contrast", "dimensions", "pair_grid", "sample_alignment",
+    "inputs", "source", "canonical_inputs", "issue_count", "suppressed_issue_count", "issues"
+  ],
+  "properties": {
+    "schema_version": {"const": 1},
+    "status": {"enum": ["accepted", "rejected"]},
+    "contrast": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["reference", "target", "design"],
+      "properties": {
+        "reference": {"type": "string"},
+        "target": {"type": "string"},
+        "design": {"const": "~ subject_id + condition"}
+      }
+    },
+    "dimensions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["features_in_counts", "samples_in_counts", "samples_in_sheet", "subjects", "complete_pairs"],
+      "properties": {
+        "features_in_counts": {"$ref": "#/$defs/count"},
+        "samples_in_counts": {"$ref": "#/$defs/count"},
+        "samples_in_sheet": {"$ref": "#/$defs/count"},
+        "subjects": {"$ref": "#/$defs/count"},
+        "complete_pairs": {"$ref": "#/$defs/count"}
+      }
+    },
+    "pair_grid": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["subject_id", "reference_sample_ids", "target_sample_ids", "other_conditions", "status"],
+        "properties": {
+          "subject_id": {"type": "string", "minLength": 1},
+          "reference_sample_ids": {"$ref": "#/$defs/strings"},
+          "target_sample_ids": {"$ref": "#/$defs/strings"},
+          "other_conditions": {"$ref": "#/$defs/strings"},
+          "status": {"enum": ["complete", "incomplete"]}
+        }
+      }
+    },
+    "sample_alignment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["counts_order", "sheet_order", "counts_only", "sheet_only", "canonical_order",
+                   "reordered_counts", "reordered_sheet"],
+      "properties": {
+        "counts_order": {"$ref": "#/$defs/strings"},
+        "sheet_order": {"$ref": "#/$defs/strings"},
+        "counts_only": {"$ref": "#/$defs/strings"},
+        "sheet_only": {"$ref": "#/$defs/strings"},
+        "canonical_order": {"anyOf": [{"type": "null"}, {"$ref": "#/$defs/strings"}]},
+        "reordered_counts": {"type": "boolean"},
+        "reordered_sheet": {"type": "boolean"}
+      }
+    },
+    "inputs": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["counts", "samples", "source"],
+      "properties": {
+        "counts": {"$ref": "#/$defs/optionalFile"},
+        "samples": {"$ref": "#/$defs/optionalFile"},
+        "source": {"$ref": "#/$defs/optionalFile"}
+      }
+    },
+    "source": {"type": ["object", "null"]},
+    "canonical_inputs": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "required": ["counts", "samples"],
+      "properties": {
+        "counts": {"$ref": "#/$defs/file"},
+        "samples": {"$ref": "#/$defs/file"}
+      }
+    },
+    "issue_count": {"$ref": "#/$defs/count"},
+    "suppressed_issue_count": {"$ref": "#/$defs/count"},
+    "issues": {
+      "type": "array",
+      "maxItems": 100,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["code", "message", "table"],
+        "properties": {
+          "code": {"type": "string", "pattern": "^[A-Z_]+$"},
+          "message": {"type": "string"},
+          "table": {"enum": ["counts", "samples", "inputs", "contrast", "source"]},
+          "line": {"type": "integer", "minimum": 1},
+          "gene_id": {"type": "string"},
+          "sample_id": {"type": "string"},
+          "subject_id": {"type": "string"},
+          "condition": {"type": "string"}
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"status": {"const": "accepted"}}},
+      "then": {"properties": {"canonical_inputs": {"type": "object"}, "issue_count": {"const": 0},
+                               "suppressed_issue_count": {"const": 0}, "issues": {"maxItems": 0}}},
+      "else": {"properties": {"canonical_inputs": {"type": "null"}, "issue_count": {"minimum": 1}}}
+    }
+  ],
+  "$defs": {
+    "count": {"type": "integer", "minimum": 0},
+    "strings": {"type": "array", "items": {"type": "string"}},
+    "file": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["filename", "bytes", "sha256"],
+      "properties": {
+        "filename": {"type": "string", "minLength": 1},
+        "bytes": {"$ref": "#/$defs/count"},
+        "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+      }
+    },
+    "optionalFile": {"anyOf": [{"type": "null"}, {"$ref": "#/$defs/file"}]}
+  }
+}
