@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "software": {
+    "name": "Contrast Ledger",
+    "version": "0.1.0"
+  },
+  "status": "design_rejected",
+  "data_kind": "provided",
+  "source_receipt": null,
+  "raw_inputs": {
+    "counts": {
+      "filename": "missing_pair_counts.tsv",
+      "bytes": 8817,
+      "sha256": "347c4b776e82852e8120b60083f11ee2a86eab5e77288e5fe093aaac2ab2b833"
+    },
+    "samples": {
+      "filename": "missing_pair_samples.tsv",
+      "bytes": 255,
+      "sha256": "324455b8fa5af1e5a1cb7a850f8055f0aeba7262ee12cfc39e74d48ee3f40dbc"
+    },
+    "source": null
+  },
+  "design_audit": {
+    "filename": "design_audit.json",
+    "bytes": 2492,
+    "sha256": "6d7bf8c4adf41cbf468f4f7c570cb4bf85f2598f13aab3f1f12583277734b350"
+  },
+  "rejected_example_audit": null,
+  "scientific_definition": null,
+  "scientific_fingerprint_sha256": null,
+  "results": {},
+  "execution": {
+    "runner": "native",
+    "workflow_revision": "043684550f4f95ee6033335b1ff56ed20d62a643",
+    "workflow_source_sha256": "4769d0ac9ce6a5475d3f3ec7b90ef799d320663f13719e1accf4b25dfc148dfc",
+    "workflow_files": {
+      "main.nf": "43df44ecf9afd1de417f2b4b94567e0794b42ace08a1e4d2dea34294a6e1d41e",
+      "nextflow.config": "c9d1aa2dfa9e01ea24228256c6833fce60c6263c912135c84ccd199599baa6b1",
+      "validate.nf": "d64949d2b695c58497397f1e394ad87b663fab80fa12b959e59cf37a2d2a3ab1",
+      "fit.nf": "c245a7356d67cb2b2c662521d4fd9d553049c48fbed754025990b3e0285c05f7",
+      "report.nf": "d97618bc4403db9a14e63493e580b4fb11cc67f6e783810d8782672313723770",
+      "Dockerfile": "f04cc0ff9aa4d248da041fe590bb4507ae27ac7113f6f8827dbf35760037c056",
+      "validate.py": "862944ef8f38a04b7e24691907cfaeaab87b114ac10d965105b489ee0ac9da4d",
+      "fit_deseq2.R": "a32e92437eb74c5a863bf1bf49f58c2945c11bd47f6e82e0fa22a939a5b2f567",
+      "report.py": "0160c1cb65bed1752a146c2e8ffa1aa9dce39553b80c2481ba8ed4a14b16233e",
+      "run_local.py": "a53ac044c57493037c3a866745ab452c71ff8b8167db8e379c1190cd7f8eb200"
+    },
+    "image": null,
+    "nextflow_version": null,
+    "python": "3.14.0",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "fit_exit": null,
+    "fit_error": null,
+    "fit_runtime": null,
+    "generated_at_utc": "2026-12-01T21:27:49.948821+00:00"
+  }
+}
