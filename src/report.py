@@ -305,6 +305,7 @@ def render_html(audit, companion, manifest, fit, fit_dir, downloads):
     source = audit["source"] or {}
     kind = source.get("kind", "provided")
     badges = {"fixture": "Synthetic paired-count fixture", "airway": "Public airway RNA-seq · GSE52778",
+              "nfcore_differentialabundance": "nf-core/differentialabundance 2.0.0 · original counts",
               "provided": "Paired-count input"}
     brief = {
         "fitted": "The design passed and the paired contrast was fitted.",
