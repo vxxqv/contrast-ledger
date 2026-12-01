@@ -1,0 +1,254 @@
+{
+  "schema_version": 1,
+  "software": {
+    "name": "Contrast Ledger",
+    "version": "0.1.0"
+  },
+  "status": "fitted",
+  "data_kind": "airway",
+  "source_receipt": {
+    "schema_version": 1,
+    "kind": "airway",
+    "title": "Airway smooth muscle cells exposed to dexamethasone",
+    "accession": "GSE52778",
+    "geo_record": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE52778",
+    "study_doi": "10.1371/journal.pone.0099625",
+    "package_doi": "10.18129/B9.bioc.airway",
+    "package_version": "1.34.0",
+    "package_license": "LGPL",
+    "archive": {
+      "filename": "airway_1.34.0.tar.gz",
+      "url": "https://bioconductor.org/packages/3.24/data/experiment/src/contrib/airway_1.34.0.tar.gz",
+      "bytes": 24756330,
+      "md5": "c8b73452b88cf4fb77dd8117e1ca5d4c",
+      "sha256": "e317068add8ee4e27089712e4c131dbee21452622781700fb08ce2a946e189bd"
+    },
+    "assay": {
+      "archive_member": "airway/data/airway.RData",
+      "archive_member_md5": "b94d7026634bcb1d4277c014d0816a24",
+      "archive_member_sha256": "98d05e82867ae4bed92295eb8863ab6c1aa694876f2b29b455c30a559f801cd0",
+      "object": "airway",
+      "name": "counts",
+      "storage": "integer",
+      "features": 63677,
+      "samples": 8,
+      "total_counts": 175516423,
+      "feature_id_namespace": "Original Ensembl gene identifiers"
+    },
+    "archive_md5_verified": true,
+    "member_md5_verified": true,
+    "archive_sha256_verified": true,
+    "member_sha256_verified": true,
+    "contrast": {
+      "subject_column": "cell",
+      "condition_column": "dex",
+      "reference": "untrt",
+      "target": "trt"
+    },
+    "sample_mapping": [
+      {
+        "sample_id": "SRR1039508",
+        "geo_sample": "GSM1275862",
+        "subject_id": "N61311",
+        "condition": "untrt",
+        "library_size": 20637971
+      },
+      {
+        "sample_id": "SRR1039509",
+        "geo_sample": "GSM1275863",
+        "subject_id": "N61311",
+        "condition": "trt",
+        "library_size": 18809481
+      },
+      {
+        "sample_id": "SRR1039512",
+        "geo_sample": "GSM1275866",
+        "subject_id": "N052611",
+        "condition": "untrt",
+        "library_size": 25348649
+      },
+      {
+        "sample_id": "SRR1039513",
+        "geo_sample": "GSM1275867",
+        "subject_id": "N052611",
+        "condition": "trt",
+        "library_size": 15163415
+      },
+      {
+        "sample_id": "SRR1039516",
+        "geo_sample": "GSM1275870",
+        "subject_id": "N080611",
+        "condition": "untrt",
+        "library_size": 24448408
+      },
+      {
+        "sample_id": "SRR1039517",
+        "geo_sample": "GSM1275871",
+        "subject_id": "N080611",
+        "condition": "trt",
+        "library_size": 30818215
+      },
+      {
+        "sample_id": "SRR1039520",
+        "geo_sample": "GSM1275874",
+        "subject_id": "N061011",
+        "condition": "untrt",
+        "library_size": 19126151
+      },
+      {
+        "sample_id": "SRR1039521",
+        "geo_sample": "GSM1275875",
+        "subject_id": "N061011",
+        "condition": "trt",
+        "library_size": 21164133
+      }
+    ],
+    "exported_files_md5": {
+      "counts": "211c1826d00034d345a8bd3f45f06733",
+      "samples": "f5da47497171879a871fd2388422be90"
+    }
+  },
+  "raw_inputs": {
+    "counts": {
+      "filename": "counts.tsv",
+      "bytes": 2287691,
+      "sha256": "407b9f8dfe619580b3b0bbaa0464aad7943e10deff4bae0e57c8a42f63ba5bb6"
+    },
+    "samples": {
+      "filename": "samples.tsv",
+      "bytes": 221,
+      "sha256": "5bea63dbe158dabfa082e3e7d6c20c12b148aab4ba44e73990979e5936870715"
+    },
+    "source": {
+      "filename": "source_receipt.json",
+      "bytes": 2986,
+      "sha256": "5fb20f7439fdd5fb79aa89e81ffe8cedc685001b5e3ffb713ceb3d09a28bf87d"
+    }
+  },
+  "design_audit": {
+    "filename": "design_audit.json",
+    "bytes": 5943,
+    "sha256": "c91f5259d858a0b9b922d41b138d29707c24e5d1dde7f7a334a79c9d73dcdd87"
+  },
+  "rejected_example_audit": null,
+  "scientific_definition": {
+    "canonical_sha256": {
+      "counts": "2b911db051603afe75b44c1d900c1718c890920b69e99ad1ad212b20e0e37082",
+      "samples": "1996f0b93460ec5782278380278d362f4a7963e85bbdd5c5b14c5f0c40592def"
+    },
+    "contrast": {
+      "reference": "untrt",
+      "target": "trt",
+      "design": "~ subject_id + condition"
+    },
+    "model": {
+      "formula": "~ subject_id + condition",
+      "rank": 5,
+      "matrix_columns": 5,
+      "residual_df": 3,
+      "coefficients": [
+        "Intercept",
+        "subject_id_subject_0002_vs_subject_0001",
+        "subject_id_subject_0003_vs_subject_0001",
+        "subject_id_subject_0004_vs_subject_0001",
+        "condition_target_vs_reference"
+      ],
+      "engine_contrast": [
+        "condition",
+        "target",
+        "reference"
+      ],
+      "condition_levels": {
+        "reference": "untrt",
+        "target": "trt"
+      },
+      "subject_levels": {
+        "subject_0001": "N052611",
+        "subject_0002": "N061011",
+        "subject_0003": "N080611",
+        "subject_0004": "N61311"
+      }
+    },
+    "settings": {
+      "count_filter": {
+        "min_count": 10,
+        "min_samples": 2
+      },
+      "test": "Wald",
+      "normalization": "median of ratios",
+      "dispersion_requested": "parametric",
+      "dispersion_used": "parametric",
+      "cooks_cutoff": 28.237080837755,
+      "independent_filtering": true,
+      "p_adjustment": "BH",
+      "alpha": 0.05,
+      "lfc_threshold": 0,
+      "outlier_count_replacement": false,
+      "shrinkage": false
+    }
+  },
+  "scientific_fingerprint_sha256": "771bb9a97f4b5121e5ef346a367c285a78a2d686952c7e2ed00614c9ed9befb8",
+  "results": {
+    "de_results.tsv": {
+      "filename": "de_results.tsv",
+      "bytes": 2348656,
+      "sha256": "85ea66c6d9b36fc55c334ba0322138d825b9e3d26e85bc508900878525a9d28c"
+    },
+    "pca_scores.tsv": {
+      "filename": "pca_scores.tsv",
+      "bytes": 539,
+      "sha256": "192c7a0e1a8a43c3ce094047d67f085c5fdb22a9ec2022d94e0e98c1ecd4dab1"
+    },
+    "sample_qc.tsv": {
+      "filename": "sample_qc.tsv",
+      "bytes": 570,
+      "sha256": "2a722b8da4bf05deaec20a22bed09e1dabe8206fc37a89255107fcd686f9d08f"
+    },
+    "fit_summary.json": {
+      "filename": "fit_summary.json",
+      "bytes": 2065,
+      "sha256": "e2556e4af629fcfd84a31a2ed3fbdd733d7e1a3b9208ba715583278a8537d436"
+    },
+    "session_info.txt": {
+      "filename": "session_info.txt",
+      "bytes": 1435,
+      "sha256": "76b9534ebb086d56746e9726778a4a07e857bb978a542e88307c477687dd8580"
+    },
+    "pca_scores.png": {
+      "filename": "pca_scores.png",
+      "bytes": 7215,
+      "sha256": "622e81e09779976833ff7ec4e3a05a2cefe878ecc4b60529de245c3d9c968e6c"
+    }
+  },
+  "execution": {
+    "runner": "native",
+    "workflow_revision": "043684550f4f95ee6033335b1ff56ed20d62a643",
+    "workflow_source_sha256": "4769d0ac9ce6a5475d3f3ec7b90ef799d320663f13719e1accf4b25dfc148dfc",
+    "workflow_files": {
+      "main.nf": "43df44ecf9afd1de417f2b4b94567e0794b42ace08a1e4d2dea34294a6e1d41e",
+      "nextflow.config": "c9d1aa2dfa9e01ea24228256c6833fce60c6263c912135c84ccd199599baa6b1",
+      "validate.nf": "d64949d2b695c58497397f1e394ad87b663fab80fa12b959e59cf37a2d2a3ab1",
+      "fit.nf": "c245a7356d67cb2b2c662521d4fd9d553049c48fbed754025990b3e0285c05f7",
+      "report.nf": "d97618bc4403db9a14e63493e580b4fb11cc67f6e783810d8782672313723770",
+      "Dockerfile": "f04cc0ff9aa4d248da041fe590bb4507ae27ac7113f6f8827dbf35760037c056",
+      "validate.py": "862944ef8f38a04b7e24691907cfaeaab87b114ac10d965105b489ee0ac9da4d",
+      "fit_deseq2.R": "a32e92437eb74c5a863bf1bf49f58c2945c11bd47f6e82e0fa22a939a5b2f567",
+      "report.py": "0160c1cb65bed1752a146c2e8ffa1aa9dce39553b80c2481ba8ed4a14b16233e",
+      "run_local.py": "a53ac044c57493037c3a866745ab452c71ff8b8167db8e379c1190cd7f8eb200"
+    },
+    "image": null,
+    "nextflow_version": null,
+    "python": "3.14.0",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "fit_exit": 0,
+    "fit_error": null,
+    "fit_runtime": {
+      "r": "4.6.2",
+      "platform": "x86_64-w64-mingw32",
+      "deseq2": "1.54.0",
+      "bioconductor": "3.24.0",
+      "elapsed_seconds": 16.4
+    },
+    "generated_at_utc": "2026-12-01T21:28:08.175962+00:00"
+  }
+}
