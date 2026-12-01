@@ -1,0 +1,72 @@
+name: Contrast Ledger validation
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validation:
+    runs-on: ubuntu-24.04
+    strategy:
+      matrix:
+        python: ["3.12", "3.14"]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m unittest discover -s tests -v
+      - name: Verify the source inventory for a release
+        if: github.ref_type == 'tag'
+        run: python scripts/verify_release.py
+
+  paired-workflow:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: "3.12"
+      - name: Install the pinned Nextflow and Java runtimes
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          curl -fsSL --retry 3 https://github.com/nextflow-io/nextflow/releases/download/v26.10.7/nextflow-26.10.7-dist -o nextflow
+          echo 'c54cd4b7be058e8954180b378a8efa6d61085bc433d7d9b06ec2cad2ad6580a6  nextflow' | sha256sum -c -
+          chmod 755 nextflow
+          curl -fsSL --retry 3 https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jre_x64_linux_hotspot_21.0.13.1_2.tar.gz -o java.tar.gz
+          echo '18f44fab9065217f3ba61d0eef8a7b5f3c3713aa7293001b0d4ac10ede3850f0  java.tar.gz' | sha256sum -c -
+          mkdir -p java-runtime
+          tar -xzf java.tar.gz --strip-components=1 -C java-runtime
+          echo "JAVA_HOME=$RUNNER_TEMP/java-runtime" >> "$GITHUB_ENV"
+          echo "NXF_JAVA_HOME=$RUNNER_TEMP/java-runtime" >> "$GITHUB_ENV"
+          echo "$RUNNER_TEMP/java-runtime/bin" >> "$GITHUB_PATH"
+          echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
+      - name: Validate the three workflow stages
+        run: nextflow lint .
+      - name: Build the analysis image and record its immutable ID
+        run: |
+          mkdir -p .cache
+          docker build --iidfile .cache/contrast-image.id -f containers/Dockerfile .
+      - name: Check cold, resumed, rebuilt and rejected runs
+        run: bash scripts/verify_nextflow.sh runs/linux-fixture ci_image "$(cat .cache/contrast-image.id)"
+      - name: Retain traces, analysis reports and failure evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: paired-workflow-evidence
+          if-no-files-found: warn
+          retention-days: 7
+          path: |
+            runs/linux-fixture/*.log
+            runs/linux-fixture/*.tsv
+            runs/linux-fixture/*.json
+            runs/linux-fixture/*.html
+            runs/linux-fixture/ledger_cold/report/
+            runs/linux-fixture/rejected/design_audit.json
+            runs/linux-fixture/work-a/**/design/design_audit.json
