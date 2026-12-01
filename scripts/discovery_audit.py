@@ -38,7 +38,10 @@ def audit(archive, alpha=.05, magnitude=0., direction="any", confidence=.95, mar
         primary = json.loads(bundle.read("run_manifest.json"))
         secondary = json.loads(bundle.read("method_manifest.json"))
         definition = primary["scientific_definition"]
-        if primary["status"] != "fitted" or any(secondary[k] != definition[k] for k in ("contrast", "canonical_sha256")):
+        directions = {k: definition["contrast"][k] for k in ("reference", "target")}
+        if (primary["status"] != "fitted" or secondary["contrast"] != directions or
+                secondary["canonical_sha256"] != definition["canonical_sha256"] or
+                secondary["model"] != definition["model"]["formula"]):
             raise ValueError("Methods require the same canonical inputs and contrast.")
         ds = verified_table(bundle, "de_results.tsv", primary["results"]["de_results.tsv"]["sha256"])
         rest = verified_table(bundle, "method_results.tsv", secondary["results_sha256"]["method_results.tsv"])
