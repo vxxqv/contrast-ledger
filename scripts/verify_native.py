@@ -4,6 +4,7 @@ import argparse
 import csv
 from datetime import datetime, timezone
 import json
+import math
 from pathlib import Path
 import shutil
 import subprocess
@@ -93,6 +94,22 @@ def verify(out, rscript):
         reverse = signed_effects(out / "reverse/fit/de_results.tsv")
         if any(normal[name] * reverse[name] >= 0 for name in (f"fixture-{i:03d}" for i in range(1, 49))):
             raise RuntimeError("a planted effect did not change sign when the contrast was reversed")
+
+        punctuation = out / "punctuation-input"
+        punctuation.mkdir()
+        shutil.copyfile(fixture / "counts.tsv", punctuation / "counts.tsv")
+        original_samples = (fixture / "samples.tsv").read_text(encoding="utf-8")
+        changed_samples = original_samples.replace("\tpair-01\t", "\tvisit.A\t").replace("\tpair-02\t", "\tvisit-A\t")
+        changed_samples = changed_samples.replace("\tcontrol\n", "\tphase.A\n").replace("\ttreated\n", "\tphase-A\n")
+        (punctuation / "samples.tsv").write_text(changed_samples, encoding="utf-8", newline="\n")
+        local("punctuation", punctuation, reference="phase.A", target="phase-A")
+        updated = signed_effects(out / "punctuation/fit/de_results.tsv")
+        if updated.keys() != normal.keys() or any(not math.isclose(updated[key], normal[key], rel_tol=1e-5, abs_tol=1e-6)
+                                                  for key in normal):
+            raise RuntimeError("renaming subject and condition labels changed the fitted effects")
+        qc = (out / "punctuation/fit/sample_qc.tsv").read_text(encoding="utf-8")
+        if not all(label in qc for label in ("visit.A", "visit-A", "phase.A", "phase-A")):
+            raise RuntimeError("sample QC did not preserve the original labels")
         status = "passed"
     finally:
         receipt = {"schema_version": 1, "execution": "native Python and R", "status": status,
