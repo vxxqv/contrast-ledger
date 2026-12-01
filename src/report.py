@@ -1,6 +1,7 @@
 """Render a standalone paired-design report and an auditable run manifest."""
 
 import argparse
+from base64 import b64encode
 import csv
 from datetime import datetime, timezone
 from decimal import Decimal
@@ -51,12 +52,18 @@ p{margin:.5em 0 1em}
 .stamp{display:inline-block;border-radius:4px;padding:2px 7px;font-size:.8rem;font-weight:720;background:var(--mint);color:var(--teal)}
 .bad{background:var(--blush);color:var(--red)}
 .tabular{max-width:100%;overflow-x:auto}
+.tabular:focus-visible{outline:3px solid #168264;outline-offset:2px}
 table{width:100%;border-collapse:collapse;font-size:.92rem}
 caption{text-align:left;padding:.3em 0 .6em;color:var(--muted);font-size:.9rem}
 th,td{padding:8px 8px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}
 thead th{background:#ecf2ec;color:var(--ink);font-weight:700}
 .num{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
 .failure{background:#fff5f0}
+.pair-table th:first-child,.pair-table td:last-child,.pair-table th:last-child{white-space:nowrap;overflow-wrap:normal}
+.pair-table th:first-child{width:15%}
+.pca{margin:0 0 17px;max-width:800px}
+.pca img{display:block;width:100%;height:auto}
+.pca figcaption{font-size:.9rem;color:var(--muted);margin-top:.35rem}
 code{font: .88em Consolas,"Courier New",monospace;overflow-wrap:anywhere}
 .note{font-size:.91rem;color:var(--muted)}
 details{margin:12px 0}summary{cursor:pointer;font-weight:650}
@@ -123,6 +130,8 @@ def manifest_for(audit, audit_path, fit_dir, runner, revision, workflow_paths,
             if fit["canonical_md5"][table] != expected:
                 raise ValueError(f"the fit was produced with different canonical {table}")
         results = {name: file_record(fit_dir / name) for name in RESULT_FILES}
+        if fit["pca"].get("image") == "pca_scores.png":
+            results["pca_scores.png"] = file_record(fit_dir / "pca_scores.png")
 
     definition = None
     if audit["status"] == "accepted":
@@ -212,7 +221,7 @@ def pair_card(audit, label, prefix):
     issues = "<ul>" + "".join(diagnoses) + "</ul>" if diagnoses else ""
     return (
         f'<article class="card"><h3>{e(label)}</h3><span class="stamp{" bad" if is_rejected else ""}">'
-        f'{e(audit["status"].capitalize())}</span><div class="tabular"><table>'
+        f'{e(audit["status"].capitalize())}</span><div class="tabular"><table class="pair-table">'
         f'<caption>{integer(audit["dimensions"]["complete_pairs"])} complete pairs</caption>'
         f'<thead><tr><th scope="col">Subject</th><th scope="col">{e(heading["reference"])}</th>'
         f'<th scope="col">{e(heading["target"])}</th><th scope="col">Pair</th></tr></thead>'
@@ -242,22 +251,39 @@ def fit_sections(fit, fit_dir):
     )
     rank = fit["model"]
     var = fit["pca"]["variance_percent"]
+    count_filter = fit["settings"]["count_filter"]
+    figure = ""
+    if fit["pca"].get("image") == "pca_scores.png":
+        with (fit_dir / "pca_scores.png").open("rb") as plot:
+            png = plot.read(1_048_577)
+        if not png.startswith(b"\x89PNG\r\n\x1a\n") or len(png) > 1_048_576:
+            raise ValueError("invalid or oversized PCA image")
+        image = b64encode(png).decode("ascii")
+        figure = (
+            '<figure class="pca"><img width="950" height="560" alt="PC1 and PC2 sample scores. '
+            'A line connects the reference and target samples for each subject." '
+            f'src="data:image/png;base64,{image}"><figcaption>Open points show {e(fit["contrast"][2])}. '
+            f'Filled points show {e(fit["contrast"][1])}. Lines connect matched samples.</figcaption></figure>'
+        )
     return (
         '<section id="fit"><h2>Paired DESeq2 fit</h2>'
         f'<p class="lede">Model <code>{e(rank["formula"])}</code> · matrix rank '
         f'{rank["rank"]}/{rank["matrix_columns"]} · {rank["residual_df"]} residual degrees of freedom.</p>'
-        f'<div class="card"><p>{integer(counts["retained"])} of {integer(counts["raw"])} genes passed the '
-        f'count filter. {integer(counts["padj_at_or_below_alpha"])} had BH-adjusted p ≤ {alpha:g}. '
+        f'<div class="card"><p>{integer(counts["retained"])} of {integer(counts["raw"])} genes had at least '
+        f'{count_filter["min_count"]} counts in at least {count_filter["min_samples"]} samples. '
+        f'{integer(counts["padj_at_or_below_alpha"])} had BH-adjusted p ≤ {alpha:g}. '
         f'{integer(counts["missing_padj"])} retained genes have an adjusted p-value recorded as NA.</p>'
-        '<div class="tabular"><table><caption>First 12 genes by adjusted p-value, p-value and absolute effect</caption>'
+        '<div class="tabular" role="region" aria-label="Ranked gene effects" tabindex="0"><table>'
+        '<caption>First 12 genes by adjusted p-value, p-value and absolute effect</caption>'
         '<thead><tr><th scope="col">Gene ID</th><th class="num" scope="col">log₂ fold change</th>'
         '<th class="num" scope="col">Base mean</th><th class="num" scope="col">Adjusted p</th>'
         f'</tr></thead><tbody>{table}</tbody></table></div></div></section>'
-        '<section id="qc"><h2>Sample QC</h2><div class="card"><div class="tabular"><table>'
+        f'<section id="qc"><h2>Sample QC</h2><div class="card">{figure}'
+        '<div class="tabular" role="region" aria-label="Sample QC scores" tabindex="0"><table>'
         f'<caption>Principal component scores from {integer(fit["pca"]["features"])} variable genes. '
         f'PC1 explains {number(var[0], ".1f")}%, PC2 explains {number(var[1], ".1f")}%.'
         '</caption><thead><tr><th scope="col">Sample</th><th scope="col">Condition</th>'
-        '<th class="num" scope="col">Raw reads</th><th class="num" scope="col">Size factor</th>'
+        '<th class="num" scope="col">Raw gene counts</th><th class="num" scope="col">Size factor</th>'
         f'<th class="num" scope="col">PC1</th><th class="num" scope="col">PC2</th></tr></thead>'
         f'<tbody>{sample_rows}</tbody></table></div></div></section>'
     )
