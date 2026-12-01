@@ -1,4 +1,4 @@
-"""Check the three shipped documents against their recorded executions without R or internet."""
+"""Check the shipped documents against their recorded executions without R or internet."""
 
 from hashlib import sha256
 import json
@@ -12,7 +12,7 @@ from report import WORKFLOW_FILES
 
 class PackagedExamples(unittest.TestCase):
     def test_downloads_and_source_files_remain_traceable(self):
-        for case in ("fixture", "missing-pair", "airway"):
+        for case in ("fixture", "missing-pair", "airway", "parathyroid"):
             with self.subTest(case=case):
                 directory = ROOT / "examples" / case
                 receipt = (directory / "run_manifest.json").read_bytes()
@@ -40,6 +40,9 @@ class PackagedExamples(unittest.TestCase):
                 if case == "airway":
                     self.assertEqual(manifest["data_kind"], "airway")
                     self.assertEqual(manifest["source_receipt"]["assay"]["features"], 63677)
+                if case == "parathyroid":
+                    self.assertEqual(manifest["data_kind"], "parathyroid")
+                    self.assertEqual(manifest["source_receipt"]["assay"]["features"], 63193)
 
 
 if __name__ == "__main__":
