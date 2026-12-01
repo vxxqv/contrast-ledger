@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "data_kind": "seeded_benchmark",
+  "scenario": "pair-specific",
+  "seed": 666,
+  "known_responder": "S1",
+  "effects_planted": 40,
+  "fits": [
+    {
+      "omitted_pair": "S1",
+      "measured_features": 40,
+      "median_abs_log2fc": 0.22418193655852275
+    },
+    {
+      "omitted_pair": "S2",
+      "measured_features": 40,
+      "median_abs_log2fc": 1.0969315895735032
+    },
+    {
+      "omitted_pair": "S3",
+      "measured_features": 40,
+      "median_abs_log2fc": 1.110205138907599
+    },
+    {
+      "omitted_pair": "S4",
+      "measured_features": 40,
+      "median_abs_log2fc": 1.1772736180601198
+    }
+  ],
+  "truth_sha256": "326f488eba6f6eb68d16b407f1e84fde0aacaf9273a9967eddc3c387e1319e2d",
+  "source_fingerprint": "c1ab4c19b324b8f67ccce2ad156ea158f11f5f42070fe23231a7eb86fe76c995",
+  "refits_sha256": "52a51f6991dce6ab2b8f60ec8f9663e217714d6dc64fdb4219370a562b91067d"
+}
