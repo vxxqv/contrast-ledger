@@ -31,8 +31,8 @@
   "results": {},
   "execution": {
     "runner": "native",
-    "workflow_revision": "02197333bbc00e2a9f0d38c4cf75e19b12af2d0c",
-    "workflow_source_sha256": "92c514ee06224aeb4caca0d5e1c05f36d2016f8ee3ec6cc1f729dc2b5ddd07e7",
+    "workflow_revision": null,
+    "workflow_source_sha256": "623f60f6e4429793b2b33ebb5d849cef6b56b3aeb44df025f3b70cda0c3d7d6d",
     "workflow_files": {
       "main.nf": "c07bcaea4d859af9acf2e0ec0d4a202735958e66180711e701c0b4dd6d96bf5f",
       "nextflow.config": "c9d1aa2dfa9e01ea24228256c6833fce60c6263c912135c84ccd199599baa6b1",
@@ -42,7 +42,7 @@
       "Dockerfile": "f04cc0ff9aa4d248da041fe590bb4507ae27ac7113f6f8827dbf35760037c056",
       "validate.py": "940a769e4cd8d0b1d9b5ef104c5465e4cb9913de2c8b6721e773c35a3901f157",
       "fit_deseq2.R": "f08af476703d54594c81082158dab10758ac4201890c22ebc3c87692dabd5225",
-      "report.py": "24b2eac5abbf7a9be243b5768cdc2fc8cffa22ac1a2e923b873bd947602c436c",
+      "report.py": "62df012c8ea9b1a5543efea12c72ec7336ec25d1b3ea88ec1bc6b5d45a4d7b63",
       "run_local.py": "a53ac044c57493037c3a866745ab452c71ff8b8167db8e379c1190cd7f8eb200",
       "source.json": "45830f9f14e725c16944de3bde356ae2b5e9565d0664fe4b72c290b2d73b4088",
       "export_airway.R": "7fab2e4dab89854c63ede643e537cac9d1cd9d10b0ca6af38a88a2b29531c262",
@@ -55,6 +55,6 @@
     "fit_exit": null,
     "fit_error": null,
     "fit_runtime": null,
-    "generated_at_utc": "2026-12-01T23:13:32.730693+00:00"
+    "generated_at_utc": "2026-12-02T00:06:26.457298+00:00"
   }
 }
