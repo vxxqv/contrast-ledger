@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "version": "0.1.0",
+  "version": "0.1.1",
   "files": {
     ".dockerignore": {
       "bytes": 38,
@@ -19,12 +19,12 @@
       "sha256": "f785e24ab406ac48a64772375fef60904e5fcf1147c1e94777f4e665038abb17"
     },
     "CHANGELOG.md": {
-      "bytes": 1624,
-      "sha256": "c73cacfeff163a8acb6cc2464f8c9b3e96454eece095e95c5b0e35d13a6d8325"
+      "bytes": 1847,
+      "sha256": "3af53231b341ff18009a1b373978939ab1398270666285aa79fed785978cb8d1"
     },
     "CITATION.cff": {
       "bytes": 777,
-      "sha256": "2e4254d15cb2f00d47019b3dee7c681ba38032688172cd068968001d24ad4f77"
+      "sha256": "34100bf66c9a80ab5d10e03c0789e04f6c8dbf81761af6f08fd8362d24d6ce65"
     },
     "DATA_SOURCES.md": {
       "bytes": 3671,
@@ -35,8 +35,8 @@
       "sha256": "954e1d0c480f0f528b8a0e866d6acce9b9b7174ee44122fdcd9a863b234bf76e"
     },
     "README.md": {
-      "bytes": 5014,
-      "sha256": "bfb5d35bdfb70a47775bfcb2ad1eca583e3ae3a907b61cd1cf46b866a55328c3"
+      "bytes": 5084,
+      "sha256": "fdc88a473886e8882651d202e538f340b813b257bdd297ea4a336d2fb6741b01"
     },
     "benchmarks/paired_design.py": {
       "bytes": 4662,
@@ -127,16 +127,16 @@
       "sha256": "c245a7356d67cb2b2c662521d4fd9d553049c48fbed754025990b3e0285c05f7"
     },
     "modules/report.nf": {
-      "bytes": 749,
-      "sha256": "d97618bc4403db9a14e63493e580b4fb11cc67f6e783810d8782672313723770"
+      "bytes": 734,
+      "sha256": "2ca52d8ce8dfda02c90ead4e1573d1b772c76e931d98d1ba1fe5c6b43deca948"
     },
     "modules/validate.nf": {
-      "bytes": 747,
-      "sha256": "875478e9ecd1c1549add13f41af6c017bcef907aad5f81995c56a100eafc000f"
+      "bytes": 732,
+      "sha256": "0f6509042f600465e7915485ee030a88dc4f2d75dc72fa4dc8f76132a52de441"
     },
     "nextflow.config": {
       "bytes": 1111,
-      "sha256": "c9d1aa2dfa9e01ea24228256c6833fce60c6263c912135c84ccd199599baa6b1"
+      "sha256": "80d6688d1164fb5e18a8577507ebb117ad22f587b45eaa95bbf55f7b5f8a119a"
     },
     "release/airway-r-patch-comparison.json": {
       "bytes": 1672,
@@ -224,7 +224,7 @@
     },
     "scripts/fetch_airway.py": {
       "bytes": 2356,
-      "sha256": "a9ed9e8e74823987411878c604786e44fa5fc4ae46ebd23927d65ac744ec09bc"
+      "sha256": "010420755aa7659216c06a08697872c25855c119dcf41a45e3ed4057b96b2d42"
     },
     "scripts/import_nfcore.py": {
       "bytes": 2406,
@@ -292,7 +292,7 @@
     },
     "scripts/verify_release.py": {
       "bytes": 3787,
-      "sha256": "5e0b4ba221e9394641b8533781832d67aba1a22bee6254376c160219ab157ce5"
+      "sha256": "0220ccf33de0b78a516d663d71a898a26b3431399abdd48a65b00a7205bd1236"
     },
     "src/adapters/export_nfcore.R": {
       "bytes": 3499,
@@ -328,7 +328,7 @@
     },
     "src/report.py": {
       "bytes": 23188,
-      "sha256": "62df012c8ea9b1a5543efea12c72ec7336ec25d1b3ea88ec1bc6b5d45a4d7b63"
+      "sha256": "565f9501b82205e0967d8a81dfee8f30637bd1a63cba05c8aae096ab11a119a0"
     },
     "src/validate.py": {
       "bytes": 16665,
