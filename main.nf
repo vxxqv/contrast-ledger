@@ -8,8 +8,8 @@ params {
     reference: String
     target: String
     outdir: String = 'runs/workflow'
-    source: Path = null
-    comparison_audit: Path = null
+    source: Path? = null
+    comparison_audit: Path? = null
     container_image: String = ''
     revision: String = ''
 }
