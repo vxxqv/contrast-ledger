@@ -53,6 +53,7 @@ ROUTES = {
     "stability": "Refit discovery stability",
     "ranks": "Cross-study rank overlap",
     "cultures": "Culture study design", "treatment": "Treatment effect profiles",
+    "treatmentpanel": "Treatment gene panels",
 }
 
 
@@ -168,6 +169,27 @@ def exercise(page, tmp):
     chosen = next(v for v in data if v["Time"]=="48h" and v["Target − reference"]=="DPN − Control")
     check(len(data)==6 and math.isclose(float(chosen["Log₂ effect"]),float(fit["log2FoldChange"]),rel_tol=1e-7),
           "Culture profile differs from the native 48-hour fit")
+    open_route(page, "treatmentpanel", ROUTES["treatmentpanel"])
+    page.locator("#culture-panel-input").fill("ENSG00000000003, ENSG00000152266 ENSG00000000003 UNKNOWN999")
+    page.get_by_role("button", name="Compare gene panel").click()
+    expect(page.get_by_role("status")).to_contain_text("UNKNOWN999")
+    with download(page, 'a[download="culture-panel.tsv"]', tmp).open(encoding="utf-8") as stream:
+        panel_rows = list(csv.DictReader(stream, delimiter="\t"))
+    check(len(panel_rows) == 12, "Repeated or unresolved genes changed the six-contrast panel")
+    with ZipFile(ROOT/"web/downloads/culture-comparisons.zip") as packed:
+        for row in panel_rows:
+            member = (row["Time"]+"-"+row["Target"]+"-vs-"+row["Reference"]).lower()+"-de.tsv"
+            native_rows = csv.DictReader(StringIO(packed.read(member).decode()), delimiter="\t")
+            source_row = next((r for r in native_rows if r["gene_id"] == row["Gene ID"]), None)
+            for field, column in (("Log2 fold change","log2FoldChange"),("Standard error","lfcSE"),("Adjusted p","padj")):
+                expected = source_row[column] if source_row is not None else "NA"
+                if expected == "NA":
+                    check(row[field] == "NA", "Missing native result became a number")
+                else:
+                    check(math.isclose(float(row[field]),float(expected),rel_tol=1e-7), "Panel entry differs from "+member)
+    page.locator("#culture-panel-input").fill(" ".join(["invalid"]*33))
+    page.get_by_role("button", name="Compare gene panel").click()
+    expect(page.get_by_role("status")).to_contain_text("up to 32")
     open_route(page, "composition", ROUTES["composition"])
     expect(page.locator("#workspace")).to_contain_text("GSM913893")
     open_route(page, "matching", ROUTES["matching"])
@@ -196,7 +218,7 @@ def exercise(page, tmp):
             "verify normalized factors against native output", "reconcile every signed method transition",
             "inspect all 24 possible target-library assignments", "count changed calls against all omitted-pair TSVs",
             "rebuild the selected asymmetric rank overlap", "compare missing patient cells across treatments",
-            "check the six-fit gene profile against native estimates"]
+            "check the six-fit gene profile against native estimates", "verify every exported treatment panel field against its fitted table"]
 
 
 def main():
