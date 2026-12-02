@@ -34,6 +34,7 @@ a:focus-visible,summary:focus-visible{outline:3px solid #168264;outline-offset:4
 .wrap{width:min(1120px,100% - 40px);margin-inline:auto}
 header{background:var(--night);color:#fffdf4;padding:48px 0 35px}
 header p{max-width:720px;margin:10px 0;color:#d0e4dc}
+header p a{color:#c9fae2}
 .kicker{font-size:.86rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:#bce9d6}
 h1{font-weight:760;letter-spacing:-.048em;font-size:clamp(2.5rem,7vw,4.55rem);line-height:1.05;margin:8px 0}
 nav{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:22px}
