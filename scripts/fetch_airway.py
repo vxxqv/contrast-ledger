@@ -30,7 +30,7 @@ def fetch(out, source=SOURCE):
         verify_archive(target.read_bytes(), lock)
         return target
 
-    request = Request(lock["url"], headers={"User-Agent": "Contrast-Ledger/0.1.0"})
+    request = Request(lock["url"], headers={"User-Agent": "Contrast-Ledger/0.1.1"})
     with urlopen(request, timeout=45) as response:
         if not response.geturl().startswith("https://"):
             raise ValueError("archive download requires HTTPS")
