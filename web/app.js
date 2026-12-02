@@ -25,6 +25,7 @@
       "M3 6h15 M7 3v6 M6 13h15 M16 10v6 M3 19h15",
       LedgerCultures.profiles,
     ],
+    treatmentpanel: ["Treatment gene panels", "M3 4h18v15H3z M3 9h18 M9 4v15 M15 4v15", LedgerCulturePanel.view],
     methods: [
       "Method agreement",
       "M3 4v16h18 M6 16l12-10 M7 12h1 M12 9h1 M16 13h1 M19 7h1",
@@ -143,6 +144,7 @@
       "Inspect the patient and sequencing-run evidence behind six time-specific treatment comparisons.",
     treatment:
       "Compare signed estimates and their uncertainty for one gene across the original culture study.",
+    treatmentpanel: "Compare a chosen set of genes across six patient-adjusted treatment and time contrasts.",
     design: "Locate missing samples, inspect canonical order, and test an edited sample sheet.",
     expression:
       "Inspect the count in each biological pair and trace the fitted effect back to the measured samples.",
@@ -170,7 +172,7 @@
     const c = ctx(),
       name = active === "overview" ? studies[caseId].title : pages[active][0];
     const desc = active === "overview" ? studies[caseId].description : descriptions[active];
-    const culture = active === "cultures" || active === "treatment";
+    const culture = ["cultures", "treatment", "treatmentpanel"].includes(active);
     const joint = active === "ranks" || active === "atlas";
     const fixed = document.getElementById("fixed-dataset");
     fixed.hidden = !(culture || joint);
@@ -305,6 +307,13 @@
     }
   }
   document.addEventListener("submit", (ev) => {
+    if (ev.target.id === "culture-panel-form") {
+      ev.preventDefault();
+      state.culturePanel = document.getElementById("culture-panel-input").value.trim();
+      render();
+      document.getElementById("culture-panel-input").focus();
+      return;
+    }
     if (ev.target.id === "culture-form") {
       ev.preventDefault();
       const result = LedgerCultures.resolve(document.getElementById("culture-query").value);
