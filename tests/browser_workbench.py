@@ -148,6 +148,8 @@ def exercise(page, tmp):
     check([r["Gene ID"] for r in ranked] == [r[0] for r in a if r[0] in b],
           "The set of selected genes differs from the independent ranking of the exported effects")
     open_route(page, "cultures", ROUTES["cultures"])
+    expect(page.locator("#fixed-dataset")).to_have_text("Parathyroid culture study")
+    expect(page.locator("#dataset")).to_be_hidden()
     page.locator('[data-setting="cultureCase"]').select_option("24h-dpn-vs-control")
     expect(page.get_by_role("table").first.locator("tbody tr").last).to_contain_text("Incomplete pair")
     page.locator('[data-setting="cultureCase"]').select_option("24h-oht-vs-dpn")
