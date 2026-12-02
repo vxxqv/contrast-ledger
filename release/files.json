@@ -119,8 +119,8 @@
       "sha256": "8b04d59763e95ae10f12f3e4050dc04e09b438c40e95264a3197e94d5569ea19"
     },
     "main.nf": {
-      "bytes": 3370,
-      "sha256": "c07bcaea4d859af9acf2e0ec0d4a202735958e66180711e701c0b4dd6d96bf5f"
+      "bytes": 3372,
+      "sha256": "3868d21840d44db0044d86d354d0bbe441ce33e2e0c3b2da2dacd22d41fbc753"
     },
     "modules/fit.nf": {
       "bytes": 254,
