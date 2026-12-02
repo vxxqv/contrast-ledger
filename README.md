@@ -2,7 +2,11 @@
 
 Check a paired RNA-seq design before fitting it. Contrast Ledger shows the sample in each subject–condition cell, identifies incomplete pairs, and carries the exact contrast and input hashes through a DESeq2 result.
 
-In the seeded example, removing the treated sample for `pair-04` stops the fit and identifies the missing cell. Restoring it lets DESeq2 recover the direction of all 48 planted effects. The complete fixture fit and report took 13.2 seconds with the dependencies installed on the Windows reference machine. [Fixture execution record](release/native-fixture-checks.json)
+In the seeded example, removing the treated sample for `pair-04` stops the fit and identifies the missing cell. Restoring it lets DESeq2 recover the direction of all 48 planted effects. The complete fixture fit and report took 11.8 seconds with the dependencies installed on the Windows reference machine. [Fixture execution record](release/native-fixture-checks.json)
+
+**[Open the offline analysis workbench](web/index.html)** · [Explore the tools](docs/workbench.md) · [Run the two public studies](docs/reproduce.md)
+
+[![Contrast Ledger showing the signed airway contrast and its paired libraries](docs/images/workbench.webp)](web/index.html)
 
 ## Open a report
 
@@ -13,6 +17,11 @@ These HTML files open directly in a browser after downloading or cloning the pro
 | [Complete fixture](examples/fixture/report.html) | Compare the accepted and rejected pairing grids side by side. Follow a missing sample to its pair. |
 | [Rejected design](examples/missing-pair/report.html) | Inspect the missing treatment and the receipt from the stopped run. |
 | [Original airway RNA-seq](examples/airway/report.html) | Follow four matched cell lines from the integer assay through the dexamethasone contrast and sample QC. |
+| [Parathyroid cultures at 48 hours](examples/parathyroid/report.html) | Compare DPN with vehicle in four patients after aggregating nine sequencing runs into eight biological samples. |
+
+All three fitted cases include DESeq2, edgeR quasi-likelihood, limma-voom and four leave-one-subject-out refits. The interface links each displayed feature to its counts, contrast and available uncertainty. The cross-study view contains 14,779 shared Ensembl feature IDs. [Study comparison and library measurements](web/downloads/study-tools.zip)
+
+For the broader public experiment, **Culture study design** shows which of 23 biological samples support six comparisons. **Treatment effect profiles** lets you examine one gene across both times and all three treatment contrasts. The [six-fit archive](web/downloads/culture-comparisons.zip) contains every full-precision table. Exact signed Wald rankings for gene-set software are available for the three main cases. [Ranked lists and input receipts](web/downloads/ranked-enrichment-inputs.zip)
 
 ## Quickstart
 
