@@ -360,26 +360,24 @@ globalThis.LedgerExpression = (() => {
       "</div>"
     );
   }
+  function correlationCell(value) {
+    if (value == null) return "—";
+    const intensity = Math.pow(Math.max(0, value), 10);
+    const rgb = [228 - 173 * intensity, 239 - 111 * intensity, 220 - 119 * intensity].map(Math.round);
+    const linear = rgb.map((v) => {
+      const channel = v / 255;
+      return channel <= 0.04045 ? channel / 12.92 : Math.pow((channel + 0.055) / 1.055, 2.4);
+    });
+    const light = 0.2126 * linear[0] + 0.7152 * linear[1] + 0.0722 * linear[2];
+    const ink = light > 0.179 ? "#000" : "#fff";
+    return '<span class="matrix-cell" style="background:rgb(' + rgb.join(",") + ');color:' + ink + '">' + value.toFixed(3) + "</span>";
+  }
   function samples(ctx) {
     const { d } = ctx,
       ids = d.samples.map((x) => x.sample_id);
     const heat = d.correlations.map((r, i) => [
       e(ids[i]),
-      ...r.map((v) =>
-        v == null
-          ? "—"
-          : '<span class="matrix-cell" style="background:rgb(' +
-            [
-              Math.round(228 - 173 * Math.pow(Math.max(0, v), 10)),
-              Math.round(239 - 111 * Math.pow(Math.max(0, v), 10)),
-              Math.round(220 - 119 * Math.pow(Math.max(0, v), 10)),
-            ].join(",") +
-            ");color:" +
-            (v > 0.925 ? "white" : "#173b29") +
-            '">' +
-            v.toFixed(3) +
-            "</span>",
-      ),
+      ...r.map(correlationCell),
     ]);
     return (
       '<div class="grid2">' +
