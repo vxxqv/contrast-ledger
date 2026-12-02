@@ -3,6 +3,11 @@ on:
   push:
   pull_request:
   workflow_dispatch:
+    inputs:
+      culture_panel:
+        description: Fit the six public culture contrasts and independently reconstruct their count matrices
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -18,10 +23,22 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
         with:
           python-version: ${{ matrix.python }}
+      - run: python -m pip install jsonschema==4.26.0
       - run: python -m unittest discover -s tests -v
       - name: Verify the source inventory for a release
         if: github.ref_type == 'tag'
         run: python scripts/verify_release.py
+
+  offline-workbench:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: "3.12"
+      - run: python -m pip install playwright==1.65.2
+      - run: python -m playwright install --with-deps chromium
+      - run: python tests/browser_workbench.py
 
   paired-workflow:
     runs-on: ubuntu-24.04
@@ -55,6 +72,20 @@ jobs:
           docker build --iidfile .cache/contrast-image.id -f containers/Dockerfile .
       - name: Check cold, resumed, rebuilt and rejected runs
         run: bash scripts/verify_nextflow.sh runs/linux-fixture ci_image "$(cat .cache/contrast-image.id)"
+      - name: Check the optional public treatment panel
+        if: github.event_name == 'workflow_dispatch' && inputs.culture_panel
+        shell: bash
+        run: |
+          set -euo pipefail
+          python scripts/fetch_airway.py --case parathyroid --out .cache/parathyroid
+          docker run --rm --network none --user "$(id -u):$(id -g)" -e HOME=/tmp -v "$PWD:/analysis" -w /analysis "$(cat .cache/contrast-image.id)" bash -euc '
+            raw=.cache/parathyroid/parathyroidSE_1.42.0.tar.gz
+            Rscript --vanilla scripts/export_parathyroid.R "$raw" runs/panel-primary-input
+            python3 scripts/run_local.py --counts runs/panel-primary-input/counts.tsv --samples runs/panel-primary-input/samples.tsv --source runs/panel-primary-input/source_receipt.json --reference Control --target DPN --outdir runs/panel-primary
+            python3 scripts/run_culture_panel.py --archive "$raw" --out runs/cultures
+            Rscript --vanilla tests/check_culture_panel.R "$raw" runs/cultures runs/culture-check.json
+            python3 scripts/export_culture_workbench.py --run runs/cultures --baseline runs/panel-primary --verification runs/culture-check.json --out runs/culture-site
+          '
       - name: Retain traces, analysis reports and failure evidence
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
@@ -68,5 +99,6 @@ jobs:
             runs/linux-fixture/*.json
             runs/linux-fixture/*.html
             runs/linux-fixture/ledger_cold/report/
+            runs/culture-site/culture-comparisons.zip
             runs/linux-fixture/rejected/design_audit.json
             runs/linux-fixture/work-a/**/design/design_audit.json
