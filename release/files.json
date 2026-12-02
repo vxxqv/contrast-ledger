@@ -35,8 +35,8 @@
       "sha256": "954e1d0c480f0f528b8a0e866d6acce9b9b7174ee44122fdcd9a863b234bf76e"
     },
     "README.md": {
-      "bytes": 5084,
-      "sha256": "fdc88a473886e8882651d202e538f340b813b257bdd297ea4a336d2fb6741b01"
+      "bytes": 5109,
+      "sha256": "e8980232c3c5bdbef7904250c9489b51154df93731fded372462fd15916280bd"
     },
     "benchmarks/paired_design.py": {
       "bytes": 4662,
@@ -158,9 +158,17 @@
       "bytes": 912,
       "sha256": "822531d99cc6cfb413d5fe1d1c08e28eef4c50ba051a71c843bf4a162aae9e9a"
     },
+    "release/v0.1.0-example-sources.json": {
+      "bytes": 1880,
+      "sha256": "018c8e71918e10791a13327b3c92b8d40eed54ef4feacd1e819881f004973855"
+    },
     "release/v0.1.0.md": {
       "bytes": 3967,
       "sha256": "067472740e74385677e38094756dff410c24231dc05c46ad3e9bc43b6d37e828"
+    },
+    "release/v0.1.1.md": {
+      "bytes": 796,
+      "sha256": "ce30e8fc689021743bcf1dfe173e88694fb9f564ee9497bfd1633a673f99f638"
     },
     "schemas/design-audit.schema.json": {
       "bytes": 4888,
@@ -279,8 +287,8 @@
       "sha256": "fb0c3e56f240e5ee8239767075383857dd0d288b23563aa8d4d9abae3baebf44"
     },
     "scripts/verify_nextflow.sh": {
-      "bytes": 4810,
-      "sha256": "cdc64dcbafbc9740cb9aa27f0906eb25e4151012c5f9018807158b47270b3d7a"
+      "bytes": 5774,
+      "sha256": "f1033b50b44b78f2add24e31461070894736a40ef8bb07821ea67f17fea7c721"
     },
     "scripts/verify_nfcore.py": {
       "bytes": 3982,
@@ -379,8 +387,8 @@
       "sha256": "24c1ea2225048409e66186b5154a6a704b444d21abfc1e52503940cd84ef46c1"
     },
     "tests/test_examples.py": {
-      "bytes": 2551,
-      "sha256": "0f672ba1fd6f413079b39a43796237d5fc4308cef0db1136b58aa7c9087c5a9b"
+      "bytes": 3639,
+      "sha256": "ac4f76e6467d84f80432365d4676104b89237be3889013bdbdf37934174dbbc4"
     },
     "tests/test_gene_sets.py": {
       "bytes": 1548,
