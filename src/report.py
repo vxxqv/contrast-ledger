@@ -17,7 +17,7 @@ import subprocess
 from validate import file_record, write_json
 
 
-VERSION = "0.1.0"
+VERSION = "0.1.1"
 RESULT_FILES = ("de_results.tsv", "pca_scores.tsv", "sample_qc.tsv", "fit_summary.json", "session_info.txt")
 WORKFLOW_FILES = ("main.nf", "nextflow.config", "modules/validate.nf", "modules/fit.nf", "modules/report.nf",
                   "containers/Dockerfile", "src/validate.py", "src/fit_deseq2.R", "src/report.py",
