@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <title>Contrast Ledger · Paired RNA-seq workbench</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script defer src="data-airway.js"></script>
+    <script defer src="data-parathyroid.js"></script>
+    <script defer src="data-fixture.js"></script>
+    <script defer src="studies.js"></script>
+    <script defer src="cases.js"></script>
+    <script defer src="charts.js"></script>
+    <script defer src="design.js"></script>
+    <script defer src="expression.js"></script>
+    <script defer src="evidence.js"></script>
+    <script defer src="families.js"></script>
+    <script defer src="family-tools.js"></script>
+    <script defer src="paired-tools.js"></script>
+    <script defer src="discoveries.js"></script>
+    <script defer src="study-tools.js"></script>
+    <script defer src="sensitivity.js"></script>
+    <script defer src="matching.js"></script>
+    <script defer src="omission-decisions.js"></script>
+    <script defer src="refits.js"></script>
+    <script defer src="rank-overlap.js"></script>
+    <script defer src="culture-data.js"></script>
+    <script defer src="cultures.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#workspace">Skip to analysis</a>
+    <header class="mast">
+      <div class="brand">
+        <span class="ledger-mark" aria-hidden="true"><i></i><i></i><i></i></span
+        ><span>Contrast Ledger</span>
+      </div>
+      <div class="mast-controls">
+        <span id="fixed-dataset" class="field" hidden></span>
+        <label class="field"
+          >Dataset<select id="dataset">
+            <option value="airway">Airway study</option>
+            <option value="parathyroid">Parathyroid study</option>
+            <option value="fixture">Seeded paired counts</option>
+          </select></label
+        >
+        <a class="mast-link" href="#downloads">Download results <span aria-hidden="true">↓</span></a>
+      </div>
+    </header>
+    <div class="shell">
+      <aside class="sidebar">
+        <span class="nav-label">Workbench</span>
+        <nav id="nav" aria-label="Analysis tools"></nav>
+        <div class="side-foot"><strong>Contrast Ledger</strong><span>Local edition · v0.1.0</span></div>
+      </aside>
+      <div class="mobile-nav">
+        <label for="tool-select">Analysis tool</label
+        ><select id="tool-select"></select>
+      </div>
+      <main id="workspace" tabindex="-1" aria-labelledby="page-title"></main>
+    </div>
+    <div id="announcer" class="sr-only" aria-live="polite"></div>
+    <noscript
+      ><h1>Contrast Ledger reports</h1>
+      <p>
+        Open the standalone <a href="../examples/airway/report.html">airway report</a>,
+        <a href="../examples/parathyroid/report.html">parathyroid report</a>,
+        <a href="../examples/fixture/report.html">seeded fit</a> or
+        <a href="../examples/missing-pair/report.html">rejected design</a>.
+      </p></noscript
+    >
+  </body>
+</html>
