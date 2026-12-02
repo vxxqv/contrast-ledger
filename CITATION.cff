@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "Please cite this software and the data and methods used for your case."
 type: software
 title: Contrast Ledger
-version: 0.1.0
+version: 0.1.1
 authors:
   - family-names: Patni
     given-names: Vivaan
