@@ -35,3 +35,14 @@ Open [the offline workbench](../web/index.html) after extracting the checkout. T
 The discovery threshold applies within the named method. DESeq2, edgeR quasi-likelihood and limma-voom fit the same signed paired design and common prefilter with their respective normalization and uncertainty models. A missing adjusted p-value remains missing through filtering and export. Pointwise Wald intervals describe per-gene uncertainty under the DESeq2 fit. The sign-flip analysis uses within-pair log-normalized differences, so its statistic differs from the fitted coefficient. With four pairs, the 16 signs limit resolution.
 
 A Gini or Lorenz result is based on all submitted counts. The paired similarity diagnostic uses the filtered expression table and DESeq2 factors. Its rank changes with the feature profile, treatment response and subject structure. A high alternative score is a reason to inspect the recorded metadata. The tool leaves the registered design intact. [Model and input rules](methods.md)
+
+## Check the offline interface
+
+Install Playwright 1.65.2 and Chromium, then run the interface tests from the project root. The first command exercises the tools with networking disabled. The second validates the audit script's SHA-256 and checks every workbench view and example report. The JSON lists automated findings and rules that need human judgment.
+
+```bash
+python -m pip install playwright==1.65.2
+python -m playwright install chromium
+python tests/browser_workbench.py
+python tests/check_accessibility.py --fetch-axe --width 390 --width 1366 --out accessibility.json
+```
