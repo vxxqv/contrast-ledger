@@ -30,6 +30,8 @@ Open [the offline workbench](../web/index.html) after extracting the checkout. T
 
 ## Statistical interpretation
 
+**Treatment gene panels** accepts up to 32 identifiers or mapped symbols. Each row compares a gene across all six culture fits. Try one of the individual profile genes, add a second and export the underlying estimates, standard errors, adjusted p-values and patient counts. Unknown symbols are identified separately and repeated names resolve to a single gene. [Open the panel](../web/index.html#treatmentpanel)
+
 The discovery threshold applies within the named method. DESeq2, edgeR quasi-likelihood and limma-voom fit the same signed paired design and common prefilter with their respective normalization and uncertainty models. A missing adjusted p-value remains missing through filtering and export. Pointwise Wald intervals describe per-gene uncertainty under the DESeq2 fit. The sign-flip analysis uses within-pair log-normalized differences, so its statistic differs from the fitted coefficient. With four pairs, the 16 signs limit resolution.
 
 A Gini or Lorenz result is based on all submitted counts. The paired similarity diagnostic uses the filtered expression table and DESeq2 factors. Its rank changes with the feature profile, treatment response and subject structure. A high alternative score is a reason to inspect the recorded metadata. The tool leaves the registered design intact. [Model and input rules](methods.md)
