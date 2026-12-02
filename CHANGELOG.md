@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.1
+
+- Allow the Nextflow validator to accept an optional source receipt and the report to accept an optional comparison audit. Nextflow 26.10.7 rejected the previous input declarations during process initialization.
+
 ## 0.1.0
 
 - Validate paired integer counts, identify incomplete pair cells and preserve the submitted and canonical sample order.
