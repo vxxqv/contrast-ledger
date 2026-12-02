@@ -1,0 +1,26 @@
+{
+  "source_tag": "v0.1.0",
+  "annotated_tag_object": "458c01c6e417d41c3c26a699fd16c0b94a08f564",
+  "source_commit": "6d8f597d5e1a73a84cdc28266a8a34beee7b3f17",
+  "workflow_files": {
+    "containers/Dockerfile": "f04cc0ff9aa4d248da041fe590bb4507ae27ac7113f6f8827dbf35760037c056",
+    "data/airway/source.json": "45830f9f14e725c16944de3bde356ae2b5e9565d0664fe4b72c290b2d73b4088",
+    "main.nf": "c07bcaea4d859af9acf2e0ec0d4a202735958e66180711e701c0b4dd6d96bf5f",
+    "modules/fit.nf": "c245a7356d67cb2b2c662521d4fd9d553049c48fbed754025990b3e0285c05f7",
+    "modules/report.nf": "d97618bc4403db9a14e63493e580b4fb11cc67f6e783810d8782672313723770",
+    "modules/validate.nf": "875478e9ecd1c1549add13f41af6c017bcef907aad5f81995c56a100eafc000f",
+    "nextflow.config": "c9d1aa2dfa9e01ea24228256c6833fce60c6263c912135c84ccd199599baa6b1",
+    "scripts/export_airway.R": "7fab2e4dab89854c63ede643e537cac9d1cd9d10b0ca6af38a88a2b29531c262",
+    "scripts/export_parathyroid.R": "1022772c9df5cbf55d571c0d77ccd0438816ba42961afac00c7a54d85d7f7417",
+    "scripts/run_local.py": "a53ac044c57493037c3a866745ab452c71ff8b8167db8e379c1190cd7f8eb200",
+    "src/fit_deseq2.R": "f08af476703d54594c81082158dab10758ac4201890c22ebc3c87692dabd5225",
+    "src/report.py": "62df012c8ea9b1a5543efea12c72ec7336ec25d1b3ea88ec1bc6b5d45a4d7b63",
+    "src/validate.py": "940a769e4cd8d0b1d9b5ef104c5465e4cb9913de2c8b6721e773c35a3901f157"
+  },
+  "run_manifests": {
+    "examples/airway/run_manifest.json": "fe544f459cec04d81a9b4c5dcaf13fc2108062b120b89b9781b0dd49e810dffa",
+    "examples/fixture/run_manifest.json": "e05caaae55bcc11427b6608bd13925c0a5be667e836bc0aa4cf0405fcd99a494",
+    "examples/missing-pair/run_manifest.json": "804ecc1fa78cb53097281cced4cd34fc58c6fa3d5007edcb41e308e5c7ef08be",
+    "examples/parathyroid/run_manifest.json": "8b04d59763e95ae10f12f3e4050dc04e09b438c40e95264a3197e94d5569ea19"
+  }
+}
