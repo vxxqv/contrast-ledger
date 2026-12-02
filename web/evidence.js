@@ -382,7 +382,7 @@ globalThis.LedgerEvidence = (() => {
           e(caseId) +
           '/run_manifest.json">Run manifest (JSON)</a><a href="../examples/' +
           e(caseId) +
-          '/report.html">Standalone fitted report</a><a href="../examples/missing-pair/report.html">Rejected design report</a></div>',
+          '/report.html">Standalone fitted report</a><a href="../examples/missing-pair/report.html">Rejected design report</a><a download href="downloads/ranked-enrichment-inputs.zip">GSEA-compatible signed Wald rankings and manifests</a><a download href="downloads/culture-comparisons.zip">All six time-specific culture fits</a></div>',
       ) +
       panel(
         "Run definition",
