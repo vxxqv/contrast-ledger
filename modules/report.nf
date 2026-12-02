@@ -4,7 +4,7 @@ process REPORT {
     input:
     path design, stageAs: 'design'
     path fitted, stageAs: 'fit'
-    path comparison, stageAs: 'comparison-audit.json', arity: '0..1'
+    path comparison, stageAs: 'comparison-audit.json'
     path reporting_tools, stageAs: 'tools/*'
     path workflow_source, stageAs: 'workflow/*'
     val image
