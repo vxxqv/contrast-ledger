@@ -4,7 +4,7 @@ Check a paired RNA-seq design before fitting it. Contrast Ledger shows the sampl
 
 In the seeded example, removing the treated sample for `pair-04` stops the fit and identifies the missing cell. Restoring it lets DESeq2 recover the direction of all 48 planted effects. The complete fixture fit and report took 11.8 seconds with the dependencies installed on the Windows reference machine. [Fixture execution record](release/native-fixture-checks.json)
 
-**[Open the offline analysis workbench](web/index.html)** · [Explore the tools](docs/workbench.md) · [Run the two public studies](docs/reproduce.md)
+**[Open the live analysis workbench](https://vxxqv.github.io/contrast-ledger/web/)** · [Open the offline copy](web/index.html) · [Explore the tools](docs/workbench.md) · [Run the two public studies](docs/reproduce.md)
 
 [![Contrast Ledger showing the signed airway contrast and its paired libraries](docs/images/workbench.webp)](web/index.html)
 
