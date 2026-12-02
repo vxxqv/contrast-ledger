@@ -1,0 +1,410 @@
+{
+  "version": "0.1.0",
+  "scope": "Observed local executions on Windows. Times and software metadata are separate from scientific fingerprints.",
+  "test_counts_by_python": {
+    "3.12": 61,
+    "3.14": 61
+  },
+  "browser": {
+    "browser": "137.0.7151.69",
+    "routes": 27,
+    "viewport_widths": [
+      390,
+      768,
+      1024,
+      1440
+    ],
+    "javascript_errors": [],
+    "external_requests": [],
+    "checks": [
+      "switch between deposited and seeded data",
+      "diagnose and repair a pair",
+      "reject duplicate sample IDs",
+      "export the selected design and gene",
+      "enumerate label assignments",
+      "resolve a second gene",
+      "compare signed contrasts and uploaded receipts",
+      "export all 467 gene sets",
+      "download and hash the results",
+      "compare whole-library concentration",
+      "export two genes by four paired differences",
+      "switch to the parathyroid case",
+      "filter the joint two-study call set",
+      "verify normalized factors against native output",
+      "reconcile every signed method transition",
+      "inspect all 24 possible target-library assignments",
+      "count changed calls against all omitted-pair TSVs",
+      "rebuild the selected asymmetric rank overlap",
+      "compare missing patient cells across treatments",
+      "check the six-fit gene profile against native estimates",
+      "verify every exported treatment panel field against its fitted table"
+    ]
+  },
+  "accessibility": {
+    "engine": "axe-core 4.10.3",
+    "script_sha256": "880970c081707360e64f34cea25ff91892f5bc95675b0776925b9709dd8a68bb",
+    "page_viewport_checks": 62,
+    "widths": [
+      390,
+      1366
+    ],
+    "reported_violations": 0,
+    "manual_review_rule_ids": [
+      "color-contrast"
+    ],
+    "criteria": [
+      "wcag2a",
+      "wcag2aa",
+      "wcag21a",
+      "wcag21aa"
+    ],
+    "command": "python tests/check_accessibility.py --fetch-axe --width 390 --width 1366"
+  },
+  "checks": {
+    "validation": [
+      {
+        "id": "cl-fixture-design-accepted",
+        "started_at_utc": "2026-12-01T20:48:29.916861+00:00",
+        "seconds": 0.185,
+        "expected_exit": 0,
+        "actual_exit": 0
+      },
+      {
+        "id": "cl-fixture-design-rejected",
+        "started_at_utc": "2026-12-01T20:48:30.277137+00:00",
+        "seconds": 0.181,
+        "expected_exit": 2,
+        "actual_exit": 2
+      },
+      {
+        "id": "cl-airway-reject-one-byte-tamper",
+        "started_at_utc": "2026-12-01T21:18:42.495354+00:00",
+        "seconds": 0.513,
+        "expected_exit": 1,
+        "actual_exit": 1
+      },
+      {
+        "id": "cl-audit-schema-observed",
+        "started_at_utc": "2026-12-01T21:15:27.677426+00:00",
+        "seconds": 0.37,
+        "expected_exit": 0,
+        "actual_exit": 0
+      },
+      {
+        "id": "cl-design-debugger-cases",
+        "started_at_utc": "2026-12-01T21:50:20.816188+00:00",
+        "seconds": 1.192,
+        "expected_exit": 0,
+        "actual_exit": 0
+      },
+      {
+        "id": "cl-paired-upstream-adapter",
+        "started_at_utc": "2026-12-01T22:55:18.894681+00:00",
+        "seconds": 24.934,
+        "expected_exit": 0,
+        "actual_exit": 0
+      },
+      {
+        "id": "cl-nfcore-public-raw-assay",
+        "started_at_utc": "2026-12-01T22:44:56.054203+00:00",
+        "seconds": 12.151,
+        "expected_exit": 0,
+        "actual_exit": 0
+      }
+    ],
+    "native_models": [
+      {
+        "id": "cl-delivery-native-fixture",
+        "started_at_utc": "2026-12-01T23:13:31.532590+00:00",
+        "seconds": 68.506,
+        "expected_exit": 0,
+        "actual_exit": 0
+      },
+      {
+        "id": "cl-delivery-fit-airway-locked-input",
+        "started_at_utc": "2026-12-01T23:15:19.477625+00:00",
+        "seconds": 14.322,
+        "expected_exit": 0,
+        "actual_exit": 0
+      },
+      {
+        "id": "cl-delivery-independent-airway",
+        "started_at_utc": "2026-12-01T23:15:37.513860+00:00",
+        "seconds": 13.398,
+        "expected_exit": 0,
+        "actual_exit": 0
+      },
+      {
+        "id": "cl-delivery-fit-parathyroid",
+        "started_at_utc": "2026-12-01T23:13:31.515378+00:00",
+        "seconds": 21.239,
+        "expected_exit": 0,
+        "actual_exit": 0
+      },
+      {
+        "id": "cl-independent-source-counts-parathyroid",
+        "started_at_utc": "2026-12-01T23:18:29.352758+00:00",
+        "seconds": 11.621,
+        "expected_exit": 0,
+        "actual_exit": 0
+      },
+      {
+        "id": "cl-final-release-parathyroid-baseline",
+        "started_at_utc": "2026-12-01T23:18:41.217456+00:00",
+        "seconds": 17.325,
+        "expected_exit": 0,
+        "actual_exit": 0
+      },
+      {
+        "id": "cl-same-r462-fresh-airway-repro",
+        "started_at_utc": "2026-12-01T21:20:44.731204+00:00",
+        "seconds": 0.415,
+        "expected_exit": 0,
+        "actual_exit": 0
+      }
+    ],
+    "sensitivity": [
+      {
+        "id": "cl-fixture-ql-voom",
+        "started_at_utc": "2026-12-01T21:53:34.950393+00:00",
+        "seconds": 1.213,
+        "expected_exit": 0,
+        "actual_exit": 0
+      },
+      {
+        "id": "cl-airway-ql-voom",
+        "started_at_utc": "2026-12-01T21:53:34.924305+00:00",
+        "seconds": 7.918,
+        "expected_exit": 0,
+        "actual_exit": 0
+      },
+      {
+        "id": "cl-parathyroid-method-triangulation",
+        "started_at_utc": "2026-12-01T22:58:55.832681+00:00",
+        "seconds": 8.162,
+        "expected_exit": 0,
+        "actual_exit": 0
+      },
+      {
+        "id": "cl-fixture-pair-refits",
+        "started_at_utc": "2026-12-01T21:54:29.211500+00:00",
+        "seconds": 48.703,
+        "expected_exit": 0,
+        "actual_exit": 0
+      },
+      {
+        "id": "cl-airway-pair-refits",
+        "started_at_utc": "2026-12-01T21:54:29.236050+00:00",
+        "seconds": 80.108,
+        "expected_exit": 0,
+        "actual_exit": 0
+      },
+      {
+        "id": "cl-parathyroid-patient-omissions",
+        "started_at_utc": "2026-12-01T22:58:55.828005+00:00",
+        "seconds": 57.858,
+        "expected_exit": 0,
+        "actual_exit": 0
+      },
+      {
+        "id": "cl-all-omission-decisions",
+        "started_at_utc": "2026-12-01T23:32:13.193609+00:00",
+        "seconds": 1.883,
+        "expected_exit": 0,
+        "actual_exit": 0
+      },
+      {
+        "id": "cl-all-pairings-registered-studies",
+        "started_at_utc": "2026-12-01T23:24:33.741196+00:00",
+        "seconds": 4.442,
+        "expected_exit": 0,
+        "actual_exit": 0
+      },
+      {
+        "id": "cl-six-seeded-benchmarks",
+        "started_at_utc": "2026-12-01T21:58:20.071238+00:00",
+        "seconds": 72.965,
+        "expected_exit": 0,
+        "actual_exit": 0
+      },
+      {
+        "id": "cl-planted-pair-recovery",
+        "started_at_utc": "2026-12-01T22:55:18.865226+00:00",
+        "seconds": 0.262,
+        "expected_exit": 0,
+        "actual_exit": 0
+      },
+      {
+        "id": "cl-final-public-gene-families",
+        "started_at_utc": "2026-12-01T23:01:20.961492+00:00",
+        "seconds": 1.444,
+        "expected_exit": 0,
+        "actual_exit": 0
+      }
+    ],
+    "culture_and_interchange": [
+      {
+        "id": "cl-six-culture-contrasts",
+        "started_at_utc": "2026-12-01T23:42:29.608936+00:00",
+        "seconds": 130.96,
+        "expected_exit": 0,
+        "actual_exit": 0
+      },
+      {
+        "id": "cl-six-independent-reconstruction",
+        "started_at_utc": "2026-12-01T23:45:28.125468+00:00",
+        "seconds": 11.349,
+        "expected_exit": 0,
+        "actual_exit": 0
+      },
+      {
+        "id": "cl-six-reference-and-export",
+        "started_at_utc": "2026-12-01T23:45:39.690645+00:00",
+        "seconds": 1.898,
+        "expected_exit": 0,
+        "actual_exit": 0
+      },
+      {
+        "id": "cl-two-public-study-atlas",
+        "started_at_utc": "2026-12-01T23:06:08.635502+00:00",
+        "seconds": 1.017,
+        "expected_exit": 0,
+        "actual_exit": 0
+      },
+      {
+        "id": "cl-native-ranked-exchange",
+        "started_at_utc": "2026-12-01T23:54:27.173420+00:00",
+        "seconds": 0.667,
+        "expected_exit": 0,
+        "actual_exit": 0
+      }
+    ],
+    "release_and_interface": [
+      {
+        "id": "cl-clean-checkout-input",
+        "started_at_utc": "2026-12-01T23:52:26.605945+00:00",
+        "seconds": 0.771,
+        "expected_exit": 0,
+        "actual_exit": 0
+      },
+      {
+        "id": "cl-clean-checkout-native",
+        "started_at_utc": "2026-12-01T23:52:27.754372+00:00",
+        "seconds": 56.454,
+        "expected_exit": 0,
+        "actual_exit": 0
+      },
+      {
+        "id": "cl-final-two-study-dsl-syntax",
+        "started_at_utc": "2026-12-01T23:18:29.293896+00:00",
+        "seconds": 4.255,
+        "expected_exit": 0,
+        "actual_exit": 0
+      },
+      {
+        "id": "cl-final-workflow-harness-shell",
+        "started_at_utc": "2026-12-01T21:18:45.848944+00:00",
+        "seconds": 0.1,
+        "expected_exit": 0,
+        "actual_exit": 0
+      },
+      {
+        "id": "cl-portable-ci-lint",
+        "started_at_utc": "2026-12-02T00:08:36.253221+00:00",
+        "seconds": 0.508,
+        "expected_exit": 0,
+        "actual_exit": 0
+      },
+      {
+        "id": "cl-rebuild-accessible-reports",
+        "started_at_utc": "2026-12-02T00:06:17.327646+00:00",
+        "seconds": 9.347,
+        "expected_exit": 0,
+        "actual_exit": 0
+      },
+      {
+        "id": "cl-delivery-tests-312",
+        "started_at_utc": "2026-12-02T00:06:52.255055+00:00",
+        "seconds": 16.615,
+        "expected_exit": 0,
+        "actual_exit": 0
+      },
+      {
+        "id": "cl-delivery-tests-314",
+        "started_at_utc": "2026-12-02T00:06:52.231639+00:00",
+        "seconds": 16.58,
+        "expected_exit": 0,
+        "actual_exit": 0
+      },
+      {
+        "id": "cl-delivery-browser",
+        "started_at_utc": "2026-12-02T00:06:52.134788+00:00",
+        "seconds": 17.388,
+        "expected_exit": 0,
+        "actual_exit": 0
+      },
+      {
+        "id": "cl-portable-accessibility",
+        "started_at_utc": "2026-12-02T00:08:36.277272+00:00",
+        "seconds": 17.022,
+        "expected_exit": 0,
+        "actual_exit": 0
+      },
+      {
+        "id": "delivery-site-and-report-layouts",
+        "started_at_utc": "2026-12-02T00:06:52.153160+00:00",
+        "seconds": 14.458,
+        "expected_exit": 0,
+        "actual_exit": 0
+      }
+    ]
+  },
+  "scientific_rechecks": {
+    "airway": {
+      "compared_archive_members": 14,
+      "scientific_fingerprint": "771bb9a97f4b5121e5ef346a367c285a78a2d686952c7e2ed00614c9ed9befb8"
+    },
+    "parathyroid": {
+      "compared_archive_members": 14,
+      "scientific_fingerprint": "563efa50d30b0afd3f805fff92f9c63416223a81e90b9b7099e7284e9449ccf9"
+    },
+    "fixture": {
+      "compared_archive_members": 13,
+      "scientific_fingerprint": "a8f1d6fb558adbc6995509577d25b08898e207c440e4211ee914f2d442879055"
+    },
+    "missing-pair": {
+      "scientific_fingerprint": null,
+      "status": "design_rejected"
+    }
+  },
+  "native_negative_cases": [
+    {
+      "check": "broken",
+      "actual_exit": 2,
+      "expected_exit": 2,
+      "elapsed_seconds": 0.597,
+      "log": "broken.log"
+    },
+    {
+      "check": "opposite-estimand",
+      "actual_exit": 2,
+      "expected_exit": 2,
+      "elapsed_seconds": 0.184,
+      "log": "opposite-estimand.log"
+    },
+    {
+      "check": "tampered-canonical",
+      "actual_exit": 1,
+      "expected_exit": 1,
+      "elapsed_seconds": 0.361,
+      "log": "tampered-canonical.log"
+    }
+  ],
+  "patch_version_comparison": "release/airway-r-patch-comparison.json",
+  "pending": [
+    "Run scripts/verify_nextflow.sh on Linux for cold, resumed and fresh runs.",
+    "Build the final image and use its immutable ID with the Linux verifier.",
+    "Hosted CI requires separate publication authorization.",
+    "Independent human usability trial."
+  ]
+}
