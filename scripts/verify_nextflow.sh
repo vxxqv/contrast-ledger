@@ -105,3 +105,20 @@ if audit["status"] != "rejected" or "UNEXPECTED_CONDITION" not in {issue["code"]
     raise SystemExit("missing the expected condition diagnosis")
 print("Changed sample-sheet value invalidated validation and blocked the fit.")
 PY
+
+# An ordinary user can supply only counts and a sample sheet. Exercise the
+# empty optional path lists through all three processes, including reporting.
+"$engine" -log ledger_provided.nextflow.log run "$repo/main.nf" -name ledger_provided -profile "$profile" \
+  -work-dir "$test_root/work-a" --counts input/counts.tsv --samples input/samples.tsv \
+  --reference control --target treated --outdir "$test_root/ledger_provided" \
+  --revision "$revision" --container_image "$image"
+python3 - <<'PY'
+import json
+from pathlib import Path
+
+manifest = json.loads(Path("ledger_provided/report/run_manifest.json").read_bytes())
+if manifest["status"] != "fitted" or manifest["data_kind"] != "provided":
+    raise SystemExit("The workflow did not report the supplied count matrix as a completed fit.")
+if manifest["source_receipt"] is not None or manifest["rejected_example_audit"] is not None:
+    raise SystemExit("An omitted optional input was recorded as present.")
+PY
