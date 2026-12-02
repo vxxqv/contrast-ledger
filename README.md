@@ -52,6 +52,6 @@ Supply one UTF-8 tab-separated count matrix beginning with `gene_id` and a sampl
 
 ## Release evidence
 
-The local v0.1.0 record includes executed native checks, the checks awaiting a Linux runner and a source-file inventory. Run `python scripts/verify_release.py` from a release checkout to verify the files. [Release notes](release/v0.1.0.md) · [Changelog](CHANGELOG.md)
+The [v0.1.1 release notes](release/v0.1.1.md) describe the Nextflow input fix. The four example reports include their original [v0.1.0 execution record](release/v0.1.0.md). Run `python scripts/verify_release.py` from the extracted release to check its file inventory. [Changelog](CHANGELOG.md)
 
 Original software is available under the MIT license. Data and method citations accompany the example. [Source terms](DATA_SOURCES.md) · [Software citation](CITATION.cff) · [License](LICENSE)
