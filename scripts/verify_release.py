@@ -81,7 +81,7 @@ def main():
             files.pop(INVENTORY, None)
             output = ROOT / INVENTORY
             output.parent.mkdir(exist_ok=True)
-            manifest = {"schema_version": 1, "version": "0.1.0", "files": dict(sorted(files.items()))}
+            manifest = {"schema_version": 1, "version": "0.1.1", "files": dict(sorted(files.items()))}
             output.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8", newline="\n")
             print(f"Recorded {len(files)} committed files.")
         else:
